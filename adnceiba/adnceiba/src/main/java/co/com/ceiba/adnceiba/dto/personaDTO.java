@@ -4,7 +4,7 @@ import java.time.LocalDate;
 
 public class PersonaDTO {
 
-    private Long id;
+    //private Long id;
     private String nombre;
     private String apellido;
     private String email;
@@ -16,21 +16,21 @@ public class PersonaDTO {
 
     // Constructor con parámetros
     public PersonaDTO(Long id, String nombre, String apellido, String email, LocalDate fechaNacimiento) {
-        this.id = id;
+        //this.id = id;
         this.nombre = nombre;
         this.apellido = apellido;
         this.email = email;
         this.fechaNacimiento = fechaNacimiento;
     }
 
-    // Getters y Setters
+    /* Getters y Setters
     public Long getId() {
         return id;
     }
 
     public void setId(Long id) {
         this.id = id;
-    }
+    }*/
 
     public String getNombre() {
         return nombre;

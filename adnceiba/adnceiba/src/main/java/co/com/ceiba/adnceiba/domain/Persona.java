@@ -9,6 +9,7 @@ public class Persona {
     private String apellido;
     private String email;
     private LocalDate fechaNacimiento;
+    //private int edad;
 
     // Constructor vacío
     public Persona() {
@@ -21,6 +22,7 @@ public class Persona {
         this.apellido = apellido;
         this.email = email;
         this.fechaNacimiento = fechaNacimiento;
+       // this.nombreCompleto = nombre + apellido;
     }
 
     // Getters y Setters
