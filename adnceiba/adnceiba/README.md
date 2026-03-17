@@ -23,3 +23,7 @@ API REST para gestión de personas desarrollada con Spring Boot como parte del p
 |--------|------|-------------|
 | GET | /api/health | Health check de la API |
 | GET | /api/welcome/{nombre} | Saludo personalizado |
+
+## Consultar API
+| Postman | Puerto 8080 |
+|---------|-------------|
