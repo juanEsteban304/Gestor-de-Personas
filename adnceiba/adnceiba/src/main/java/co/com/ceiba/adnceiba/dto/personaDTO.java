@@ -10,7 +10,7 @@ import jakarta.validation.constraints.Past;
 
 public class PersonaDTO {
 
-    //private Long id;
+    private Long id;
 
     @NotBlank(message = "El nombre es obligatorio")
     private String nombre;
@@ -31,7 +31,7 @@ public class PersonaDTO {
 
     // Constructor con parámetros
     public PersonaDTO(Long id, String nombre, String apellido, String email, LocalDate fechaNacimiento) {
-        //this.id = id;
+        this.id = id;
         this.nombre = nombre;
         this.apellido = apellido;
         this.email = email;
@@ -39,13 +39,13 @@ public class PersonaDTO {
     }
 
     //Getters y Setters
-    /*public Long getId() {
+    public Long getId() {
         return id;
     }
 
     public void setId(Long id) {
         this.id = id;
-    }*/
+    }
 
     public String getNombre() {
         return nombre;
