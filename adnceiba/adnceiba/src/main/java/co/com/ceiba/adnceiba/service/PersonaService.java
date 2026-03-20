@@ -9,7 +9,7 @@ import co.com.ceiba.adnceiba.repository.PersonaRepository;
 @Service //Logiaca del negocio
 public class PersonaService {
 
-private final PersonaRepository personaRepository;
+    private final PersonaRepository personaRepository;
 
     // Inyección de dependencias por constructor (buena práctica)
     public PersonaService(PersonaRepository personaRepository) {
@@ -18,18 +18,16 @@ private final PersonaRepository personaRepository;
 
     public PersonaDTO crearPersona(PersonaDTO personaDTO) {//metodo para crear una perosna recibe y retorna DTO
         // 1. Convertir DTO → Entity
-        Persona persona = new Persona(
-            null,
-            personaDTO.getNombre(),
-            personaDTO.getApellido(),
-            personaDTO.getEmail(),
-            personaDTO.getFechaNacimiento()
-        );
+        Persona persona = optenerPersona(personaDTO);
 
         // 2. Guardar en base de datos
         Persona personaGuardada = personaRepository.save(persona);
 
         // 3. Convertir Entity → DTO para retornar
+        return mapearPersonaADTO(personaGuardada);
+    }
+
+    private PersonaDTO mapearPersonaADTO(Persona personaGuardada) {
         return new PersonaDTO(
             personaGuardada.getId(),
             personaGuardada.getNombre(),
@@ -37,6 +35,16 @@ private final PersonaRepository personaRepository;
             personaGuardada.getEmail(),
             personaGuardada.getFechaNacimiento()
             // se hace doble conversión por temas de Seguridad, Control y Escalabilidad
+        );
+    }
+
+    private Persona optenerPersona(PersonaDTO personaDTO) {
+        return new Persona(
+            null,
+            personaDTO.getNombre(),
+            personaDTO.getApellido(),
+            personaDTO.getEmail(),
+            personaDTO.getFechaNacimiento()
         );
     }
 }

@@ -16,7 +16,7 @@ import org.springframework.web.bind.annotation.RestController;
 import co.com.ceiba.adnceiba.dto.PersonaDTO;
 import co.com.ceiba.adnceiba.service.PersonaService;
 import jakarta.validation.Valid;
-//import jakarta.validation.ConstraintViolationException;
+//import jakarta.validation.ConstraintViolationException;S
 
 @RestController
 @RequestMapping("/api/personas")
@@ -35,28 +35,14 @@ public class PersonaController {
         return new ResponseEntity<>(personaCreada, HttpStatus.CREATED);// devuelve datos creados y estado de http
     }
 
-    //Manejo de errores
-   /* @ExceptionHandler(ConstraintViolationException.class)
-    public ResponseEntity<Map<String, String>> handleConstraintViolation(
-        ConstraintViolationException ex){
-    Map<String, String> errores = new HashMap<>();//crea un JSON tipo mensaje
-    ex.getConstraintViolations().forEach(violation ->{
-        errores.put(
-            violation.getPropertyPath().toString(),
-            violation.getMessage()
-        );
-    });
-    return new ResponseEntity<>(errores, HttpStatus.BAD_REQUEST);
-        }*/
-
-    @ExceptionHandler(MethodArgumentNotValidException.class)
+    @ExceptionHandler(MethodArgumentNotValidException.class)// cuando ocurra una error ejecuta este metodo
     public ResponseEntity<Map<String, String>> handleValidationErrors(
-            MethodArgumentNotValidException ex){
+            MethodArgumentNotValidException ex){ //estos son los errores
         
-        Map<String, String> errores = new HashMap<>();
-        ex.getBindingResult().getFieldErrors().forEach(error ->{
-            errores.put(error.getField(), error.getDefaultMessage());
+        Map<String, String> errores = new HashMap<>();// se crea un mapa tipo clave valor
+        ex.getBindingResult().getFieldErrors().forEach(error ->{ // estos son los detalles de porque fallo los optiene
+            errores.put(error.getField(), error.getDefaultMessage());//guarda error en el mapa
         });
-        return new ResponseEntity<>(errores, HttpStatus.BAD_REQUEST);
+        return new ResponseEntity<>(errores, HttpStatus.BAD_REQUEST);//retorna respuesta JSON y http
         }
 }
