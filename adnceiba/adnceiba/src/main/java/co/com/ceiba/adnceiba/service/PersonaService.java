@@ -2,8 +2,40 @@ package co.com.ceiba.adnceiba.service;
 
 import org.springframework.stereotype.Service;
 
+import co.com.ceiba.adnceiba.domain.Persona;
+import co.com.ceiba.adnceiba.dto.PersonaDTO;
+import co.com.ceiba.adnceiba.repository.PersonaRepository;
+
 @Service
 public class PersonaService {
 
+private final PersonaRepository personaRepository;
 
+    // Inyección de dependencias por constructor (buena práctica)
+    public PersonaService(PersonaRepository personaRepository) {
+        this.personaRepository = personaRepository;
+    }
+
+    public PersonaDTO crearPersona(PersonaDTO personaDTO) {
+        // 1. Convertir DTO → Entity
+        Persona persona = new Persona(
+            null,
+            personaDTO.getNombre(),
+            personaDTO.getApellido(),
+            personaDTO.getEmail(),
+            personaDTO.getFechaNacimiento()
+        );
+
+        // 2. Guardar en base de datos
+        Persona personaGuardada = personaRepository.save(persona);
+
+        // 3. Convertir Entity → DTO para retornar
+        return new PersonaDTO(
+            personaGuardada.getId(),
+            personaGuardada.getNombre(),
+            personaGuardada.getApellido(),
+            personaGuardada.getEmail(),
+            personaGuardada.getFechaNacimiento()
+        );
+    }
 }
