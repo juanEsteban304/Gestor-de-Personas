@@ -2,7 +2,7 @@ package co.com.ceiba.adnceiba.dto;
 
 import java.time.LocalDate;
 
-import com.fasterxml.jackson.annotation.JsonFormat;
+import com.fasterxml.jackson.annotation.JsonFormat;//como se ven las fechas en JSON
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;

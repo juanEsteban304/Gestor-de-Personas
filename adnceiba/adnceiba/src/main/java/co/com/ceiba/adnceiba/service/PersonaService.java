@@ -6,7 +6,7 @@ import co.com.ceiba.adnceiba.domain.Persona;
 import co.com.ceiba.adnceiba.dto.PersonaDTO;
 import co.com.ceiba.adnceiba.repository.PersonaRepository;
 
-@Service
+@Service //Logiaca del negocio
 public class PersonaService {
 
 private final PersonaRepository personaRepository;
@@ -16,7 +16,7 @@ private final PersonaRepository personaRepository;
         this.personaRepository = personaRepository;
     }
 
-    public PersonaDTO crearPersona(PersonaDTO personaDTO) {
+    public PersonaDTO crearPersona(PersonaDTO personaDTO) {//metodo para crear una perosna recibe y retorna DTO
         // 1. Convertir DTO → Entity
         Persona persona = new Persona(
             null,
@@ -36,6 +36,7 @@ private final PersonaRepository personaRepository;
             personaGuardada.getApellido(),
             personaGuardada.getEmail(),
             personaGuardada.getFechaNacimiento()
+            // se hace doble conversión por temas de Seguridad, Control y Escalabilidad
         );
     }
 }

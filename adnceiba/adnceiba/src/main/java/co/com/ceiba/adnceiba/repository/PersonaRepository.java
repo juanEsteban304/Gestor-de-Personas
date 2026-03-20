@@ -1,7 +1,7 @@
 package co.com.ceiba.adnceiba.repository;
 
-import org.springframework.data.jpa.repository.JpaRepository;
-import org.springframework.stereotype.Repository;
+import org.springframework.data.jpa.repository.JpaRepository;// interfaz de Spring que trae metodos listos para usar
+import org.springframework.stereotype.Repository;//Spring la detecta automaticamente
 
 import co.com.ceiba.adnceiba.domain.Persona;
 
