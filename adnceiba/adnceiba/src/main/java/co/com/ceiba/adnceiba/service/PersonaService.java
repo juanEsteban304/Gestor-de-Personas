@@ -1,5 +1,9 @@
 package co.com.ceiba.adnceiba.service;
 
+import java.util.ArrayList;
+import java.util.List;
+
+import org.springframework.data.domain.Sort;
 import org.springframework.lang.NonNull;
 import org.springframework.stereotype.Service;
 
@@ -47,5 +51,27 @@ public class PersonaService {
             personaDTO.getEmail(),
             personaDTO.getFechaNacimiento()
         );
+    }
+    
+
+    public List<PersonaDTO> listarPersonas() {
+        // Esta parte lo que hace es tare a todas las perosnas de la BD ordenadas de A-Z
+        List<Persona> personas = personaRepository.findAll(
+            Sort.by(Sort.Direction.ASC, "apellido")
+        );
+
+        // Esta parte lo que hace es convertir cada persona a PersonaDTO
+        List<PersonaDTO> personasDTO = new ArrayList<>();
+        for (Persona persona : personas) {
+            personasDTO.add(new PersonaDTO(
+                persona.getId(),
+                persona.getNombre(),
+                persona.getApellido(),
+                persona.getEmail(),
+                persona.getFechaNacimiento()
+            ));
+        }
+
+        return personasDTO;
     }
 }

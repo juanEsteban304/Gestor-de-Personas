@@ -8,6 +8,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -16,6 +17,7 @@ import org.springframework.web.bind.annotation.RestController;
 import co.com.ceiba.adnceiba.dto.PersonaDTO;
 import co.com.ceiba.adnceiba.service.PersonaService;
 import jakarta.validation.Valid;
+import java.util.List;
 //import jakarta.validation.ConstraintViolationException;S
 
 @RestController
@@ -45,4 +47,10 @@ public class PersonaController {
         });
         return new ResponseEntity<>(errores, HttpStatus.BAD_REQUEST);//retorna respuesta JSON y http
         }
+
+    @GetMapping
+    public ResponseEntity<List<PersonaDTO>> listarPersonas() {
+        List<PersonaDTO> personas = personaService.listarPersonas();
+        return new ResponseEntity<>(personas, HttpStatus.OK);
+    }
 }
