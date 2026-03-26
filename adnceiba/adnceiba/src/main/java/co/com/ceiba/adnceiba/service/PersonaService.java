@@ -1,5 +1,6 @@
 package co.com.ceiba.adnceiba.service;
 
+import org.springframework.lang.NonNull;
 import org.springframework.stereotype.Service;
 
 import co.com.ceiba.adnceiba.domain.Persona;
@@ -37,7 +38,7 @@ public class PersonaService {
             // se hace doble conversión por temas de Seguridad, Control y Escalabilidad
         );
     }
-
+    @NonNull
     private Persona optenerPersona(PersonaDTO personaDTO) {
         return new Persona(
             null,
