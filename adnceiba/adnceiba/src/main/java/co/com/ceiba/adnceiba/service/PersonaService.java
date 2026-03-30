@@ -1,7 +1,6 @@
 package co.com.ceiba.adnceiba.service;
-
-import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
 import org.springframework.data.domain.Sort;
 import org.springframework.lang.NonNull;
@@ -32,13 +31,13 @@ public class PersonaService {
         return mapearPersonaADTO(personaGuardada);
     }
 
-    private PersonaDTO mapearPersonaADTO(Persona personaGuardada) {
+    private PersonaDTO mapearPersonaADTO(Persona persona) {
         return new PersonaDTO(
-            personaGuardada.getId(),
-            personaGuardada.getNombre(),
-            personaGuardada.getApellido(),
-            personaGuardada.getEmail(),
-            personaGuardada.getFechaNacimiento()
+            persona.getId(),
+            persona.getNombre(),
+            persona.getApellido(),
+            persona.getEmail(),
+            persona.getFechaNacimiento()
             // se hace doble conversión por temas de Seguridad, Control y Escalabilidad
         );
     }
@@ -52,26 +51,18 @@ public class PersonaService {
             personaDTO.getFechaNacimiento()
         );
     }
-    
 
-    public List<PersonaDTO> listarPersonas() {
-        // Esta parte lo que hace es tare a todas las perosnas de la BD ordenadas de A-Z
-        List<Persona> personas = personaRepository.findAll(
+    public List<PersonaDTO> listarPersonas(){
+        List<Persona> listaPersonasEntidad = personaRepository.findAll(
             Sort.by(Sort.Direction.ASC, "apellido")
         );
 
-        // Esta parte lo que hace es convertir cada persona a PersonaDTO
-        List<PersonaDTO> personasDTO = new ArrayList<>();
-        for (Persona persona : personas) {
-            personasDTO.add(new PersonaDTO(
-                persona.getId(),
-                persona.getNombre(),
-                persona.getApellido(),
-                persona.getEmail(),
-                persona.getFechaNacimiento()
-            ));
-        }
+        return listaPersonasEntidad.stream()
+                .map(this::mapearPersonaADTO)
+                .collect(Collectors.toList());
 
-        return personasDTO;
     }
+    
+
+   
 }
