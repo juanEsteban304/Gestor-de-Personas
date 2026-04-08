@@ -5,8 +5,10 @@ import java.util.stream.Collectors;
 import org.springframework.data.domain.Sort;
 import org.springframework.lang.NonNull;
 import org.springframework.stereotype.Service;
+
 import co.com.ceiba.adnceiba.domain.Persona;
 import co.com.ceiba.adnceiba.dto.PersonaDTO;
+import co.com.ceiba.adnceiba.exception.DataNotFoundException;
 import co.com.ceiba.adnceiba.repository.PersonaRepository;
 
 @Service //Logiaca del negocio
@@ -51,6 +53,7 @@ public class PersonaService {
         );
     }
 
+    //Listar Personas
     public List<PersonaDTO> listarPersonas(){
         List<Persona> listaPersonasEntidad = personaRepository.findAll(
             Sort.by(Sort.Direction.ASC, "apellido")
@@ -61,7 +64,11 @@ public class PersonaService {
                 .collect(Collectors.toList());
 
     }
-    
 
-   
+    //Buscar po id
+    public PersonaDTO buscarPersonaPorId(@NonNull Long id){
+        Persona persona = personaRepository.findById(id)
+                .orElseThrow(() -> new DataNotFoundException("Persona no encontrada"));
+        return mapearPersonaADTO(persona);
+    }
 }
