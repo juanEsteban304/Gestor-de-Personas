@@ -5,7 +5,6 @@ import java.util.stream.Collectors;
 import org.springframework.data.domain.Sort;
 import org.springframework.lang.NonNull;
 import org.springframework.stereotype.Service;
-
 import co.com.ceiba.adnceiba.domain.Persona;
 import co.com.ceiba.adnceiba.dto.PersonaDTO;
 import co.com.ceiba.adnceiba.repository.PersonaRepository;
