@@ -1,14 +1,17 @@
 package co.com.ceiba.adnceiba.controller;
 
 import java.util.HashMap;
-import java.util.Map;// maneja respuestas tipo JSON
+import java.util.List;// maneja respuestas tipo JSON
+import java.util.Map; //200, 201, 400...
+import java.util.Optional;
 
-import org.springframework.http.HttpStatus; //200, 201, 400...
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -17,7 +20,6 @@ import org.springframework.web.bind.annotation.RestController;
 import co.com.ceiba.adnceiba.dto.PersonaDTO;
 import co.com.ceiba.adnceiba.service.PersonaService;
 import jakarta.validation.Valid;
-import java.util.List;
 //import jakarta.validation.ConstraintViolationException;S
 
 @RestController
@@ -53,4 +55,10 @@ public class PersonaController {
         List<PersonaDTO> personas = personaService.listarPersonas();
         return new ResponseEntity<>(personas, HttpStatus.OK);
     }
+
+    @GetMapping ("/{id}")
+    public Optional<PersonaDTO> buscarPersonas(@PathVariable long id){
+        return buscarPersonas(id);
+    }
+    
 }
