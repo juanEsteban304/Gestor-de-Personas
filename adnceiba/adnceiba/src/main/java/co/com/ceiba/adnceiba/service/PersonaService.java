@@ -65,7 +65,7 @@ public class PersonaService {
 
     }
 
-    //Buscar po id
+    //Buscar por id
     public PersonaDTO buscarPersonaPorId(@NonNull Long id){
         Persona persona = personaRepository.findById(id)
                 .orElseThrow(() -> new DataNotFoundException("Persona no encontrada"));
