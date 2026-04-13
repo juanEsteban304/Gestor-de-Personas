@@ -60,6 +60,6 @@ public class ManejadorExcepciones {
     public ResponseEntity<Map<String, String>> manejarTipoInvalido(MethodArgumentTypeMismatchException ex){
         Map<String, String> error = new HashMap<>();
         error.put("error", "El ID debe ser un numero entero valido");
-        return ResponseEntity.status(HttpStatus.CONFLICT).body(error);
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(error);
     }
 }
