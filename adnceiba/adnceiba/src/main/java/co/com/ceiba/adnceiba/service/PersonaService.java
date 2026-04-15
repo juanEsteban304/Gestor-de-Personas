@@ -10,6 +10,7 @@ import co.com.ceiba.adnceiba.domain.Persona;
 import co.com.ceiba.adnceiba.dto.PersonaDTO;
 import co.com.ceiba.adnceiba.exception.DataNotFoundException;
 import co.com.ceiba.adnceiba.repository.PersonaRepository;
+//import jakarta.validation.constraints.NotNull;
 
 @Service //Logiaca del negocio
 public class PersonaService {

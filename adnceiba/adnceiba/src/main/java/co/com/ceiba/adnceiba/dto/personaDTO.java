@@ -2,7 +2,6 @@ package co.com.ceiba.adnceiba.dto;
 
 import java.time.LocalDate;
 
-
 import com.fasterxml.jackson.annotation.JsonFormat;//como se ven las fechas en JSON
 
 import jakarta.validation.constraints.Email;
@@ -23,7 +22,7 @@ public class PersonaDTO {
 
     @Email(message = "El email debe tener un formato válido")
     //@Pattern(regexp = "^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$", 
-    //      message = "El email no puede contener caracteres especiales como la ñ o tildes")
+    //message = "El email no puede contener caracteres especiales como la ñ o tildes")
     private String email;
 
     @Past(message = "La fecha de nacimiento no puede ser futura")
