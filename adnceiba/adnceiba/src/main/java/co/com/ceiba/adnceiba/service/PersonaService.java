@@ -9,7 +9,9 @@ import org.springframework.stereotype.Service;
 import co.com.ceiba.adnceiba.domain.Persona;
 import co.com.ceiba.adnceiba.dto.PersonaDTO;
 import co.com.ceiba.adnceiba.exception.DataNotFoundException;
+import co.com.ceiba.adnceiba.exception.EmailException;
 import co.com.ceiba.adnceiba.repository.PersonaRepository;
+//import jakarta.validation.constraints.NotNull;
 
 @Service //Logiaca del negocio
 public class PersonaService {
@@ -65,10 +67,31 @@ public class PersonaService {
 
     }
 
-    //Buscar po id
+    //Buscar por id
     public PersonaDTO buscarPersonaPorId(@NonNull Long id){
         Persona persona = personaRepository.findById(id)
                 .orElseThrow(() -> new DataNotFoundException("Persona no encontrada"));
         return mapearPersonaADTO(persona);
+    }
+
+    //Actualizar Lista
+    public PersonaDTO actualizarPersona(@NonNull Long id,PersonaDTO personaDTO){
+        Persona persona = personaRepository.findById(id)
+                .orElseThrow(()-> new DataNotFoundException("Persona no encontrata: " + id));
+            
+                boolean emailEnUso = personaRepository.existsByEmailAndIdNot(
+                    personaDTO.getEmail(), id);
+
+                    if (emailEnUso){
+                        throw  new EmailException("El Email ya esta en uso");
+                    }
+                    persona.setNombre(personaDTO.getNombre());
+                    persona.setApellido(personaDTO.getApellido());
+                    persona.setEmail(personaDTO.getEmail());
+                    persona.setFechaNacimiento(personaDTO.getFechaNacimiento());
+
+                Persona personaActualizada = personaRepository.save(persona);
+
+         return mapearPersonaADTO(personaActualizada);
     }
 }

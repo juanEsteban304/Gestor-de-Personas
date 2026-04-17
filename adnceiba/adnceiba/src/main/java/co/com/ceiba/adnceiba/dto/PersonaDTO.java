@@ -2,28 +2,31 @@ package co.com.ceiba.adnceiba.dto;
 
 import java.time.LocalDate;
 
-
 import com.fasterxml.jackson.annotation.JsonFormat;//como se ven las fechas en JSON
 
-import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Past;
-//import jakarta.validation.constraints.Pattern;
+import jakarta.validation.constraints.Pattern;
 public class PersonaDTO {
 
     private Long id;
 
     @NotBlank(message = "El nombre es obligatorio")
-    //@Pattern(regexp = "^[a-zA-Z]+$", message = "El nombre solo puede contener letras (A-Z, a-z)")
+    @Pattern(
+        regexp = "^[a-zA-ZáéíóúÁÉÍÓÚñÑ ]+$",
+        message = "El nombre solo puede contener letras (a-z, A-z)")
     private String nombre;
 
     @NotBlank(message = "El apellido es obligatorio")
-    //@Pattern(regexp = "^[a-zA-Z]{ñ}+$", message = "El Apellido solo puede contener letras (A-Z, a-z)")
+    @Pattern(
+        regexp = "^[a-zA-ZáéíóúÁÉÍÓÚñÑ ]+$",
+        message = "El apellido solo puede contener letras (a-z, A-Z)")
     private String apellido;
 
-    @Email(message = "El email debe tener un formato válido")
-    //@Pattern(regexp = "^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$", 
-    //      message = "El email no puede contener caracteres especiales como la ñ o tildes")
+    @NotBlank(message = "El email no puede estar vacío")
+    @Pattern(
+        regexp = "^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$",
+        message = "El email debe tener un formato válido y sin caracteres especiales")
     private String email;
 
     @Past(message = "La fecha de nacimiento no puede ser futura")

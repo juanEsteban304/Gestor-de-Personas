@@ -1,13 +1,14 @@
 package co.com.ceiba.adnceiba.exception;
 
+import java.util.HashMap;
+import java.util.Map;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
-
-import java.util.HashMap;
-import java.util.Map;
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 
 @RestControllerAdvice
 public class ManejadorExcepciones {
@@ -44,5 +45,21 @@ public class ManejadorExcepciones {
         Map<String, String> error = new HashMap<>();
         error.put("error", ex.getMessage());
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(error);
+    }
+
+    //Maneja Errors de Email
+    @ExceptionHandler(EmailException.class)
+    public ResponseEntity<Map<String, String>> manejarEmailException(EmailException ex) {
+        Map<String, String> error = new HashMap<>();
+        error.put("error", ex.getMessage());
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(error);
+    }
+
+    //Maneja errores si el ID no es un numero valido 
+    @ExceptionHandler(MethodArgumentTypeMismatchException.class)
+    public ResponseEntity<Map<String, String>> manejarTipoInvalido(MethodArgumentTypeMismatchException ex){
+        Map<String, String> error = new HashMap<>();
+        error.put("error", "El ID debe ser un numero entero valido");
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(error);
     }
 }
