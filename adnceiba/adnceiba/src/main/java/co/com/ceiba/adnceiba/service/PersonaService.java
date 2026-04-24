@@ -76,8 +76,10 @@ public class PersonaService {
 
     //Actualizar Lista
     public PersonaDTO actualizarPersona(@NonNull Long id,PersonaDTO personaDTO){
-        Persona persona = personaRepository.findById(id)
-                .orElseThrow(()-> new DataNotFoundException("Persona no encontrata: " + id));
+        Persona persona;
+        
+        persona = personaRepository.findById(id)
+                .orElseThrow(()-> new DataNotFoundException("Persona no encontrata con el id: " + id));
             
                 boolean emailEnUso = personaRepository.existsByEmailAndIdNot(
                     personaDTO.getEmail(), id);
@@ -93,5 +95,13 @@ public class PersonaService {
                 Persona personaActualizada = personaRepository.save(persona);
 
          return mapearPersonaADTO(personaActualizada);
+    }
+
+    //Eliminar Persona
+    public void eliminarPersona(@NonNull Long id){
+
+        personaRepository.findById(id)
+            .orElseThrow(()-> new DataNotFoundException("La Persona con id " + id + " no se puede eliminar porque no existe"));
+        personaRepository.deleteById(id);
     }
 }
