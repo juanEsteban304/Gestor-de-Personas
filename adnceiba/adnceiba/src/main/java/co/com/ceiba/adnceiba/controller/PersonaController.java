@@ -51,6 +51,7 @@ public class PersonaController {
         return ResponseEntity.ok(persona);
     }
     
+    // Actualizar persona
     @PutMapping ("/{id}")
     public ResponseEntity<PersonaDTO> actualizarPersona(@PathVariable @NonNull Long id, @Valid @RequestBody PersonaDTO personaDTO){
         PersonaDTO personaActualizada = personaService.actualizarPersona(id, personaDTO);
