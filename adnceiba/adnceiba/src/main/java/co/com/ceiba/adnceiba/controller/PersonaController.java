@@ -6,6 +6,7 @@ import org.springframework.http.HttpStatus;// maneja respuestas tipo JSON
 import org.springframework.http.ResponseEntity; //200, 201, 400...
 import org.springframework.lang.NonNull;
 import org.springframework.validation.annotation.Validated;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -51,10 +52,18 @@ public class PersonaController {
         return ResponseEntity.ok(persona);
     }
     
+    // Actualizar persona
     @PutMapping ("/{id}")
     public ResponseEntity<PersonaDTO> actualizarPersona(@PathVariable @NonNull Long id, @Valid @RequestBody PersonaDTO personaDTO){
         PersonaDTO personaActualizada = personaService.actualizarPersona(id, personaDTO);
         return ResponseEntity.ok(personaActualizada);
 
+    }
+
+     //Eliminar Persona
+    @DeleteMapping ("/{id}")
+    public ResponseEntity<Void> eliminarPersona(@PathVariable @NonNull Long id){
+        personaService.eliminarPersona(id);
+        return ResponseEntity.noContent().build();
     }
 }
