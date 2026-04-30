@@ -27,23 +27,18 @@ public class Persona {
     private String email;
 
     private LocalDate fechaNacimiento;
-    //private int edad;
 
-    // Constructor vacío
     public Persona() {
     }
 
-    // Constructor con parámetros
     public Persona(Long id, String nombre, String apellido, String email, LocalDate fechaNacimiento) {
         this.id = id;
         this.nombre = nombre;
         this.apellido = apellido;
         this.email = email;
         this.fechaNacimiento = fechaNacimiento;
-       // this.nombreCompleto = nombre + apellido;
     }
 
-    // Getters y Setters
     public Long getId() {
         return id;
     }

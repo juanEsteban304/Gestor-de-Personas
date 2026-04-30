@@ -10,6 +10,7 @@ public abstract class BaseExceptionHandler {
 
     private static final String CLAVE_ERROR = "error";
 
+    @SuppressWarnings("null")
     protected ResponseEntity<Map<String, String>>
             construirRespuestaError(
                 String mensaje, HttpStatus status) {

@@ -8,7 +8,7 @@ import co.com.ceiba.adnceiba.dto.PersonaDTO;
 @Component
 public class PersonaMapeador {
 
-    // DTO → Entidad (para CREAR nueva persona)
+    //crear nueva persona
     public Persona convertirAEntidad(PersonaDTO dto) {
         return new Persona(
             null,
@@ -19,7 +19,7 @@ public class PersonaMapeador {
         );
     }
 
-    // Entidad → DTO (para retornar al cliente)
+    // Retorna al cliente DTO
     public PersonaDTO convertirADTO(Persona persona) {
         return new PersonaDTO(
             persona.getId(),
@@ -30,7 +30,6 @@ public class PersonaMapeador {
         );
     }
 
-    // DTO → Entidad existente (para ACTUALIZAR persona)
     public void actualizarEntidadDesdeDTO(
             Persona persona, PersonaDTO dto) {
         persona.setNombre(dto.getNombre());

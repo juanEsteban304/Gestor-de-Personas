@@ -2,7 +2,7 @@ package co.com.ceiba.adnceiba.dto;
 
 import java.time.LocalDate;
 
-import com.fasterxml.jackson.annotation.JsonFormat;//como se ven las fechas en JSON
+import com.fasterxml.jackson.annotation.JsonFormat;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Past;
@@ -33,11 +33,9 @@ public class PersonaDTO {
     @JsonFormat(pattern= "yyyy-MM-dd")
     private LocalDate fechaNacimiento;
 
-    // Constructor vacío
     public PersonaDTO() {
     }
 
-    // Constructor con parámetros
     public PersonaDTO(Long id, String nombre, String apellido, String email, LocalDate fechaNacimiento) {
         this.id = id;
         this.nombre = nombre;
@@ -46,7 +44,6 @@ public class PersonaDTO {
         this.fechaNacimiento = fechaNacimiento;
     }
 
-    //Getters y Setters
     public Long getId() {
         return id;
     }
