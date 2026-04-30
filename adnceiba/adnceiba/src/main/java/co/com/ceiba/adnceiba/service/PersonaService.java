@@ -16,6 +16,8 @@ import co.com.ceiba.adnceiba.repository.PersonaRepository;
 @Service //Logiaca del negocio
 public class PersonaService {
 
+    private static final String MENSAJE_ERROR_PERSONA_NO_ENCONTRADA = "Persona no encontrada";
+    private static final String SORTEAR_POR_APELLIDO = "apellido";
     private final PersonaRepository personaRepository;
 
     // Inyección de dependencias por constructor (buena práctica)
@@ -23,6 +25,7 @@ public class PersonaService {
         this.personaRepository = personaRepository;
     }
 
+    //Crear persona
     public PersonaDTO crearPersona(PersonaDTO personaDTO) {//metodo para crear una perosna recibe y retorna DTO
         // 1. Convertir DTO → Entity
         Persona persona = optenerPersona(personaDTO);
@@ -58,7 +61,7 @@ public class PersonaService {
     //Listar Personas
     public List<PersonaDTO> listarPersonas(){
         List<Persona> listaPersonasEntidad = personaRepository.findAll(
-            Sort.by(Sort.Direction.ASC, "apellido")
+            Sort.by(Sort.Direction.ASC, SORTEAR_POR_APELLIDO)
         );
 
         return listaPersonasEntidad.stream()
@@ -70,7 +73,7 @@ public class PersonaService {
     //Buscar por id
     public PersonaDTO buscarPersonaPorId(@NonNull Long id){
         Persona persona = personaRepository.findById(id)
-                .orElseThrow(() -> new DataNotFoundException("Persona no encontrada"));
+                .orElseThrow(() -> new DataNotFoundException(MENSAJE_ERROR_PERSONA_NO_ENCONTRADA));
         return mapearPersonaADTO(persona);
     }
 
