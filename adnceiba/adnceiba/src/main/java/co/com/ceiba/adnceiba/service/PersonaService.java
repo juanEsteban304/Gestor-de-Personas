@@ -22,6 +22,7 @@ public class PersonaService {
     private static final String MENSAJE_EMAIL_YA_EN_USO = "El Email ya esta en uso";
     private final PersonaRepository personaRepository;
     private final PersonaMapeador personaMapeador;
+    @SuppressWarnings("null") //anotación para ignorar las recomendaciones
     private Persona buscarPersonaOLanzarExcepcion(Long id) {            
         return personaRepository.findById(id)                            
              .orElseThrow(() -> new DataNotFoundException(MENSAJE_ERROR_PERSONA_NO_ENCONTRADA)); 
@@ -33,7 +34,7 @@ public class PersonaService {
         this.personaMapeador = personaMapeador;
     }
 
-    @SuppressWarnings("null")// se puso esta anotación para ignorar las recomendaciones
+    @SuppressWarnings("null")//anotación para ignorar las recomendaciones
     public PersonaDTO crearPersona(PersonaDTO personaDTO) {
         Persona persona = personaMapeador.convertirAEntidad(personaDTO); 
         Persona personaGuardada = personaRepository.save(persona);
@@ -74,7 +75,7 @@ public class PersonaService {
     }
 
     public void eliminarPersona(@NonNull Long id){
-        Persona persona = buscarPersonaOLanzarExcepcion(id);
+        buscarPersonaOLanzarExcepcion(id);
         personaRepository.deleteById(id);
     }
 }
