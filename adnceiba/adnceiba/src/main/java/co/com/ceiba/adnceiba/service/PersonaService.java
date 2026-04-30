@@ -1,7 +1,6 @@
 package co.com.ceiba.adnceiba.service;
 
 import java.util.List;
-import java.util.stream.Collectors;
 
 import org.springframework.data.domain.Sort;
 import org.springframework.lang.NonNull;
@@ -17,7 +16,7 @@ import co.com.ceiba.adnceiba.repository.PersonaRepository;
 @Service
 public class PersonaService {
 
-    private static final String MENSAJE_ERROR_PERSONA_NO_ENCONTRADA = "Persona no encontrada con el ID ingresado";
+    private static final String MENSAJE_ERROR_PERSONA_NO_ENCONTRADA = "Persona no encontrada con el ID ingresado: ";
     private static final String SORTEAR_POR_APELLIDO = "apellido";
     private static final String MENSAJE_EMAIL_YA_EN_USO = "El Email ya esta en uso";
     private final PersonaRepository personaRepository;
@@ -25,7 +24,14 @@ public class PersonaService {
     @SuppressWarnings("null") //anotación para ignorar las recomendaciones
     private Persona buscarPersonaOLanzarExcepcion(Long id) {            
         return personaRepository.findById(id)                            
-             .orElseThrow(() -> new DataNotFoundException(MENSAJE_ERROR_PERSONA_NO_ENCONTRADA)); 
+             .orElseThrow(() -> new DataNotFoundException(MENSAJE_ERROR_PERSONA_NO_ENCONTRADA + id)); 
+    }
+
+    private  void validarEmailUnico(String email, long idExcluido){
+        if (personaRepository.existsByEmailAndIdNot(
+                email, idExcluido)){
+            throw  new EmailException(MENSAJE_EMAIL_YA_EN_USO);
+         }
     }
 
     // Inyección de dependencias
@@ -47,7 +53,7 @@ public class PersonaService {
         );
         return listaPersonasEntidad.stream()
                 .map(personaMapeador::convertirADTO)
-                .collect(Collectors.toList());
+                .toList();
     }
 
     public PersonaDTO buscarPersonaPorId(@NonNull Long id){
@@ -55,23 +61,13 @@ public class PersonaService {
         return personaMapeador.convertirADTO(persona);
     }
 
+    @SuppressWarnings("null")
     public PersonaDTO actualizarPersona(@NonNull Long id,PersonaDTO personaDTO){ 
         Persona persona = buscarPersonaOLanzarExcepcion(id);
-            
-                boolean emailEnUso = personaRepository.existsByEmailAndIdNot(
-                    personaDTO.getEmail(), id);
-
-                    if (emailEnUso){
-                        throw  new EmailException(MENSAJE_EMAIL_YA_EN_USO);
-                    }
-                    persona.setNombre(personaDTO.getNombre());
-                    persona.setApellido(personaDTO.getApellido());
-                    persona.setEmail(personaDTO.getEmail());
-                    persona.setFechaNacimiento(personaDTO.getFechaNacimiento());
-
-                Persona personaActualizada = personaRepository.save(persona);
-
-         return personaMapeador.convertirADTO(personaActualizada);
+        validarEmailUnico(personaDTO.getEmail(), id);
+        personaMapeador.actualizarEntidadDesdeDTO(persona, personaDTO);
+        Persona personaActualizada = personaRepository.save(persona);
+        return personaMapeador.convertirADTO(personaActualizada);
     }
 
     public void eliminarPersona(@NonNull Long id){
