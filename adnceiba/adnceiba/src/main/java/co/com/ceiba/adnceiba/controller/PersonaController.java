@@ -16,7 +16,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import co.com.ceiba.adnceiba.dto.PersonaDTO;
-import co.com.ceiba.adnceiba.service.PersonaService;
+import co.com.ceiba.adnceiba.service.PersonaServicioPuerto;
 import jakarta.validation.Valid;
 
 @RestController
@@ -24,10 +24,10 @@ import jakarta.validation.Valid;
 @Validated
 public class PersonaController {
 
-    private final PersonaService personaService;
+    private final PersonaServicioPuerto personaService;
 
     //inyectamos el servicio de personaService
-    public PersonaController(PersonaService personaService) {
+    public PersonaController(PersonaServicioPuerto personaService) {
         this.personaService = personaService;
     }
 

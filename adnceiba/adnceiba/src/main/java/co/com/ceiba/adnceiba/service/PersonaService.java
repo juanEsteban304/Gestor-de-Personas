@@ -14,7 +14,7 @@ import co.com.ceiba.adnceiba.mapeador.PersonaMapeador;
 import co.com.ceiba.adnceiba.repository.PersonaRepository;
 
 @Service
-public class PersonaService {
+public class PersonaService implements PersonaServicioPuerto {
 
     private static final String MENSAJE_ERROR_PERSONA_NO_ENCONTRADA = "Persona no encontrada con el ID ingresado: ";
     private static final String SORTEAR_POR_APELLIDO = "apellido";
@@ -40,6 +40,7 @@ public class PersonaService {
         this.personaMapeador = personaMapeador;
     }
 
+    @Override
     @SuppressWarnings("null")//anotación para ignorar las recomendaciones
     public PersonaDTO crearPersona(PersonaDTO personaDTO) {
         Persona persona = personaMapeador.convertirAEntidad(personaDTO); 
@@ -47,6 +48,7 @@ public class PersonaService {
         return personaMapeador.convertirADTO(personaGuardada);           
     }
     
+    @Override
     public List<PersonaDTO> listarPersonas(){
         List<Persona> listaPersonasEntidad = personaRepository.findAll(
             Sort.by(Sort.Direction.ASC, SORTEAR_POR_APELLIDO)
@@ -56,11 +58,13 @@ public class PersonaService {
                 .toList();
     }
 
-    public PersonaDTO buscarPersonaPorId(@NonNull Long id){
+    @Override
+    public PersonaDTO buscarPersonaPorId(Long id){
         Persona persona = buscarPersonaOLanzarExcepcion(id);
         return personaMapeador.convertirADTO(persona);
     }
 
+    @Override
     @SuppressWarnings("null")
     public PersonaDTO actualizarPersona(@NonNull Long id,PersonaDTO personaDTO){ 
         Persona persona = buscarPersonaOLanzarExcepcion(id);
@@ -70,7 +74,9 @@ public class PersonaService {
         return personaMapeador.convertirADTO(personaActualizada);
     }
 
-    public void eliminarPersona(@NonNull Long id){
+    @Override
+    @SuppressWarnings("null")
+    public void eliminarPersona(Long id){
         buscarPersonaOLanzarExcepcion(id);
         personaRepository.deleteById(id);
     }
