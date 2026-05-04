@@ -1,6 +1,6 @@
 package co.com.ceiba.adnceiba.service;
+
 import java.util.List;
-import java.util.stream.Collectors;
 
 import org.springframework.data.domain.Sort;
 import org.springframework.lang.NonNull;
@@ -10,98 +10,74 @@ import co.com.ceiba.adnceiba.domain.Persona;
 import co.com.ceiba.adnceiba.dto.PersonaDTO;
 import co.com.ceiba.adnceiba.exception.DataNotFoundException;
 import co.com.ceiba.adnceiba.exception.EmailException;
+import co.com.ceiba.adnceiba.mapeador.PersonaMapeador;
 import co.com.ceiba.adnceiba.repository.PersonaRepository;
-//import jakarta.validation.constraints.NotNull;
 
-@Service //Logiaca del negocio
-public class PersonaService {
+@Service
+public class PersonaService implements PersonaServicioPuerto {
 
+    private static final String MENSAJE_ERROR_PERSONA_NO_ENCONTRADA = "Persona no encontrada con el ID ingresado: ";
+    private static final String SORTEAR_POR_APELLIDO = "apellido";
+    private static final String MENSAJE_EMAIL_YA_EN_USO = "El Email ya esta en uso";
     private final PersonaRepository personaRepository;
+    private final PersonaMapeador personaMapeador;
+    @SuppressWarnings("null") //anotación para ignorar las recomendaciones
+    private Persona buscarPersonaOLanzarExcepcion(Long id) {            
+        return personaRepository.findById(id)                            
+             .orElseThrow(() -> new DataNotFoundException(MENSAJE_ERROR_PERSONA_NO_ENCONTRADA + id)); 
+    }
 
-    // Inyección de dependencias por constructor (buena práctica)
-    public PersonaService(PersonaRepository personaRepository) {
+    private  void validarEmailUnico(String email, long idExcluido){
+        if (personaRepository.existsByEmailAndIdNot(
+                email, idExcluido)){
+            throw  new EmailException(MENSAJE_EMAIL_YA_EN_USO);
+         }
+    }
+
+    // Inyección de dependencias
+    public PersonaService(PersonaRepository personaRepository, PersonaMapeador personaMapeador) {
         this.personaRepository = personaRepository;
+        this.personaMapeador = personaMapeador;
     }
 
-    public PersonaDTO crearPersona(PersonaDTO personaDTO) {//metodo para crear una perosna recibe y retorna DTO
-        // 1. Convertir DTO → Entity
-        Persona persona = optenerPersona(personaDTO);
-
-        // 2. Guardar en base de datos
+    @Override
+    @SuppressWarnings("null")//anotación para ignorar las recomendaciones
+    public PersonaDTO crearPersona(PersonaDTO personaDTO) {
+        Persona persona = personaMapeador.convertirAEntidad(personaDTO); 
         Persona personaGuardada = personaRepository.save(persona);
-
-        // 3. Convertir Entity → DTO para retornar
-        return mapearPersonaADTO(personaGuardada);
+        return personaMapeador.convertirADTO(personaGuardada);           
     }
-
-    private PersonaDTO mapearPersonaADTO(Persona persona) {
-        return new PersonaDTO(
-            persona.getId(),
-            persona.getNombre(),
-            persona.getApellido(),
-            persona.getEmail(),
-            persona.getFechaNacimiento()
-            // se hace doble conversión por temas de Seguridad, Control y Escalabilidad
-        );
-    }
-    @NonNull
-    private Persona optenerPersona(PersonaDTO personaDTO) {
-        return new Persona(
-            null,
-            personaDTO.getNombre(),
-            personaDTO.getApellido(),
-            personaDTO.getEmail(),
-            personaDTO.getFechaNacimiento()
-        );
-    }
-
-    //Listar Personas
+    
+    @Override
     public List<PersonaDTO> listarPersonas(){
         List<Persona> listaPersonasEntidad = personaRepository.findAll(
-            Sort.by(Sort.Direction.ASC, "apellido")
+            Sort.by(Sort.Direction.ASC, SORTEAR_POR_APELLIDO)
         );
-
         return listaPersonasEntidad.stream()
-                .map(this::mapearPersonaADTO)
-                .collect(Collectors.toList());
-
+                .map(personaMapeador::convertirADTO)
+                .toList();
     }
 
-    //Buscar por id
-    public PersonaDTO buscarPersonaPorId(@NonNull Long id){
-        Persona persona = personaRepository.findById(id)
-                .orElseThrow(() -> new DataNotFoundException("Persona no encontrada"));
-        return mapearPersonaADTO(persona);
+    @Override
+    public PersonaDTO buscarPersonaPorId(Long id){
+        Persona persona = buscarPersonaOLanzarExcepcion(id);
+        return personaMapeador.convertirADTO(persona);
     }
 
-    //Actualizar Lista
-    public PersonaDTO actualizarPersona(@NonNull Long id,PersonaDTO personaDTO){
-        Persona persona;
-        
-        persona = personaRepository.findById(id)
-                .orElseThrow(()-> new DataNotFoundException("Persona no encontrata con el id: " + id));
-            
-                boolean emailEnUso = personaRepository.existsByEmailAndIdNot(
-                    personaDTO.getEmail(), id);
-
-                    if (emailEnUso){
-                        throw  new EmailException("El Email ya esta en uso");
-                    }
-                    persona.setNombre(personaDTO.getNombre());
-                    persona.setApellido(personaDTO.getApellido());
-                    persona.setEmail(personaDTO.getEmail());
-                    persona.setFechaNacimiento(personaDTO.getFechaNacimiento());
-
-                Persona personaActualizada = personaRepository.save(persona);
-
-         return mapearPersonaADTO(personaActualizada);
+    @Override
+    @SuppressWarnings("null")
+    public PersonaDTO actualizarPersona(@NonNull Long id,PersonaDTO personaDTO){ 
+        Persona persona = buscarPersonaOLanzarExcepcion(id);
+        validarEmailUnico(personaDTO.getEmail(), id);
+        personaMapeador.actualizarEntidadDesdeDTO(persona, personaDTO);
+        Persona personaActualizada = personaRepository.save(persona);
+        return personaMapeador.convertirADTO(personaActualizada);
     }
 
-    //Eliminar Persona
-    public void eliminarPersona(@NonNull Long id){
-
-        personaRepository.findById(id)
-            .orElseThrow(()-> new DataNotFoundException("La Persona con id " + id + " no se puede eliminar porque no existe"));
+    @Override
+    @SuppressWarnings("null")
+    public void eliminarPersona(Long id){
+        buscarPersonaOLanzarExcepcion(id);
         personaRepository.deleteById(id);
     }
 }
