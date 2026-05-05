@@ -14,13 +14,14 @@ import co.com.ceiba.adnceiba.mapeador.PersonaMapeador;
 import co.com.ceiba.adnceiba.repository.PersonaRepository;
 
 @Service
-public class PersonaService implements PersonaServicioPuerto {
+public class PersonaService implements PersonaServicioPuerto{
 
     private static final String MENSAJE_ERROR_PERSONA_NO_ENCONTRADA = "Persona no encontrada con el ID ingresado: ";
     private static final String SORTEAR_POR_APELLIDO = "apellido";
     private static final String MENSAJE_EMAIL_YA_EN_USO = "El Email ya esta en uso";
     private final PersonaRepository personaRepository;
     private final PersonaMapeador personaMapeador;
+
     @SuppressWarnings("null") //anotación para ignorar las recomendaciones
     private Persona buscarPersonaOLanzarExcepcion(Long id) {            
         return personaRepository.findById(id)                            
@@ -80,4 +81,5 @@ public class PersonaService implements PersonaServicioPuerto {
         buscarPersonaOLanzarExcepcion(id);
         personaRepository.deleteById(id);
     }
+
 }
