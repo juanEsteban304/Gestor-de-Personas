@@ -11,7 +11,7 @@ public class PersonaTestDataBuilder {
     private String nombre = "Juan";
     private String apellido = "García";
     private String email = "juan.garcia@ceiba.com.co";
-    private LocalDate fechaNacimiento = LocalDate.of(2000, 1, 15);
+    private LocalDate fechaNacimiento = LocalDate.of(2000, 01, 15);
 
     public PersonaTestDataBuilder conId(Long id) {
         this.id = id;
