@@ -7,6 +7,7 @@ import java.util.Optional;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -79,7 +80,7 @@ class PersonaServiceTest {
     @SuppressWarnings("null")
     @Test
     @DisplayName("Debe de crear Persona, guardar en la base de datos y retornar PersonaDTO")
-    void debeRetornarPersonaDTO_cuandoCreePersona (){
+    void debeCrearPersona_cuandoDatosSonValidos (){
 
         PersonaDTO dtoEntrada = unaPersona().buildDTO();
         Persona personaConvertirAEntidad = unaPersona().build();
@@ -115,6 +116,19 @@ class PersonaServiceTest {
 
         assertNotNull(resultado);
         assertEquals(2, resultado.size());
+    }
+
+    @SuppressWarnings("null")
+    @Test
+    @DisplayName("Debe de retornar una lista vacia")
+    void debeRetornarPersonaDTOVacio_cuandoNoRetornaNada(){
+
+        List<Persona> listaPersona = List.of();
+        when(personaRepository.findAll(any(Sort.class))).thenReturn(listaPersona);
+
+        List<PersonaDTO> resultado = personaService.listarPersonas();
+
+        assertTrue(resultado.isEmpty());
     }
 
     @SuppressWarnings("null")

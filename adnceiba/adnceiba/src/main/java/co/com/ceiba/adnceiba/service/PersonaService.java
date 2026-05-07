@@ -44,6 +44,7 @@ public class PersonaService implements PersonaServicioPuerto{
     @Override
     @SuppressWarnings("null")//anotación para ignorar las recomendaciones
     public PersonaDTO crearPersona(PersonaDTO personaDTO) {
+        validarEmailUnico(personaDTO.getEmail(), 0L);
         Persona persona = personaMapeador.convertirAEntidad(personaDTO); 
         Persona personaGuardada = personaRepository.save(persona);
         return personaMapeador.convertirADTO(personaGuardada);           
