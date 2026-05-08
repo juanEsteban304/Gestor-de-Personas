@@ -27,8 +27,9 @@ public class PersonaController {
     private final PersonaServicioPuerto personaService;
 
     //inyectamos el servicio de personaService
-    public PersonaController(PersonaServicioPuerto personaService) {
-        this.personaService = personaService;
+    public PersonaController(PersonaServicioPuerto servicio) {
+        this.personaService = servicio;
+
     }
 
     @PostMapping
