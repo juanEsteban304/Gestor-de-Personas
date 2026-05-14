@@ -23,29 +23,24 @@ class PersonaMapeadorTest {
     @Test
     @DisplayName("Debe convertir Entidad a DTO con todos los campos correctos")
     void debeRetornarDTO_cuandoEntidadTieneTodosLosCampos() {
-        // Arrange
-        Persona persona = unaPersona().conId(5L).conNombre("Ana").build();
+        Persona personaEsperada = unaPersona().conId(5L).conNombre("Ana").build();
 
-        // Act
-        PersonaDTO resultado = personaMapeador.convertirADTO(persona);
+        PersonaDTO personaActualizadaDTO = personaMapeador.convertirADTO(personaEsperada);
 
-        // Assert
-        assertEquals(5L, resultado.getId());
-        assertEquals("Ana", resultado.getNombre());
-        assertEquals("García", resultado.getApellido());
-        assertEquals("juan.garcia@ceiba.com.co", resultado.getEmail());
+        assertEquals(personaEsperada.getId(), personaActualizadaDTO.getId());
+        assertEquals(personaEsperada.getNombre(), personaActualizadaDTO.getNombre());
+        assertEquals(personaEsperada.getApellido(), personaActualizadaDTO.getApellido());
+        assertEquals(personaEsperada.getEmail(), personaActualizadaDTO.getEmail());
     }
 
     @Test
     @DisplayName("Debe convertir DTO a Entidad sin ID (para creación)")
     void debeRetornarEntidadSinId_cuandoConvierteDTOParaCreacion() {
-        // Arrange
         PersonaDTO dto = unaPersona().buildDTO();
 
-        // Act
         Persona resultado = personaMapeador.convertirAEntidad(dto);
 
-        // Assert
+
         assertNull(resultado.getId());
         assertEquals(dto.getNombre(), resultado.getNombre());
         assertEquals(dto.getApellido(), resultado.getApellido());
@@ -61,6 +56,7 @@ class PersonaMapeadorTest {
 
         personaMapeador.actualizarEntidadDesdeDTO(resultado, resultadoActualizar);
 
+        assertEquals(resultado.getId(), resultadoActualizar.getId());
         assertEquals(resultado.getNombre(), resultadoActualizar.getNombre());
         assertEquals(resultado.getApellido(), resultadoActualizar.getApellido());
         assertEquals(resultado.getEmail(), resultadoActualizar.getEmail());
