@@ -26,7 +26,7 @@ public class PersonaController {
 
     private final PersonaServicioPuerto personaService;
 
-    //inyectamos el servicio de personaService
+    //inyectamos interface
     public PersonaController(PersonaServicioPuerto servicio) {
         this.personaService = servicio;
 
