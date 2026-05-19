@@ -10,7 +10,7 @@ import co.com.ceiba.adnceiba.domain.Persona;
 import co.com.ceiba.adnceiba.dto.PersonaDTO;
 import static co.com.ceiba.adnceiba.testdatabuilder.PersonaTestDataBuilder.unaPersona;
 
-class MapeadorPersonaTest {
+class MapeadorPersonaADTOTest {
 
     private PersonaMapeador personaMapeador;
 
