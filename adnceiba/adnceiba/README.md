@@ -19,8 +19,6 @@ Durante el desarrollo del proyecto se trabajó aplicando buenas prácticas de pr
 - MockMvc
 ---
 
-## Estructura del Proyecto 
-
 ## Cómo ejecutar el proyecto
 
 ### Prerrequisitos
