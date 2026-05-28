@@ -13,6 +13,8 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import static org.mockito.ArgumentMatchers.any;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
+import static org.mockito.Mockito.doNothing;
+import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 import org.mockito.junit.jupiter.MockitoExtension;
@@ -25,6 +27,7 @@ import co.com.ceiba.adnceiba.exception.EmailException;
 import co.com.ceiba.adnceiba.mapeador.PersonaMapeador;
 import co.com.ceiba.adnceiba.repository.PersonaRepository;
 import static co.com.ceiba.adnceiba.testdatabuilder.PersonaTestDataBuilder.unaPersona;
+import co.com.ceiba.adnceiba.validador.PersonaValidador;
 
 @ExtendWith(MockitoExtension.class)
 class PersonaServiceTest {
@@ -33,12 +36,15 @@ class PersonaServiceTest {
     private PersonaRepository personaRepository;
     @Mock
     private PersonaMapeador personaMapeador;
+    @Mock
+    private PersonaValidador personaValidador;
     @InjectMocks
     private PersonaService personaService;
 
     private static final long ID_INEXISTENTE = 999L;
     private static final long ID_EXISTENTE = 1L;
     private static final String GMAIL = "juan.garcia@ceiba.com.co";
+    private static final String MENSAJE_EMAIL_DUPLICADO = "El Email ya esta en uso";
 
     private PersonaDTO dtoPersona(){
         return unaPersona().buildDTO();
@@ -147,7 +153,7 @@ class PersonaServiceTest {
         PersonaDTO dtoEntrada = unaPersona().conId(ID_EXISTENTE).buildDTO();
         Persona buscarPersonaBD = unaPersona().conId(ID_EXISTENTE).conEmail("juan.garcia@ceiba.com.co").build();
         when(personaRepository.findById(ID_EXISTENTE)).thenReturn(Optional.of(buscarPersonaBD));
-        when(personaRepository.existsByEmailAndIdNot(any(), any())).thenReturn(false);
+        doNothing().when(personaValidador).validarEmailUnico(any(), any());
 
         when(personaRepository.save(any(Persona.class))).thenReturn(buscarPersonaBD);
         when(personaMapeador.convertirADTO(buscarPersonaBD)).thenReturn(dtoEntrada);
@@ -178,7 +184,7 @@ class PersonaServiceTest {
         PersonaDTO dtoEntrada = unaPersona().conId(ID_EXISTENTE).conEmail(GMAIL).buildDTO();
         Persona buscarPersonaBD = unaPersona().conId(ID_EXISTENTE).conEmail(GMAIL).build();
         when(personaRepository.findById(ID_EXISTENTE)).thenReturn(Optional.of(buscarPersonaBD));
-        when(personaRepository.existsByEmailAndIdNot(any(), any())).thenReturn(true);
+        doThrow(new EmailException(MENSAJE_EMAIL_DUPLICADO)).when(personaValidador).validarEmailUnico(any(), any());
 
         EmailException Exception = assertThrows(
             EmailException.class,
