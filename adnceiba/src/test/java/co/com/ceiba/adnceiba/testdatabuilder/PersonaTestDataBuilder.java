@@ -4,6 +4,7 @@ import java.time.LocalDate;
 
 import co.com.ceiba.adnceiba.domain.model.Persona;
 import co.com.ceiba.adnceiba.infrastructure.adapter.in.rest.PersonaDTO;
+import co.com.ceiba.adnceiba.infrastructure.adapter.out.persistence.PersonaEntidad;
 
 public class PersonaTestDataBuilder {
 
@@ -44,6 +45,10 @@ public class PersonaTestDataBuilder {
 
     public PersonaDTO buildDTO() {
         return new PersonaDTO(id, nombre, apellido, email, fechaNacimiento);
+    }
+
+    public PersonaEntidad buildEntidad() {
+        return new PersonaEntidad(id, nombre, apellido, email, fechaNacimiento);
     }
 
     public static PersonaTestDataBuilder unaPersona() {

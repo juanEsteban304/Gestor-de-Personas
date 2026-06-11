@@ -12,9 +12,6 @@ public class Persona {
     private String email;
     private LocalDate fechaNacimiento;
 
-    public Persona() {
-    }
-
     public Persona(Long id, String nombre, String apellido, String email, LocalDate fechaNacimiento) {
         this.id = id;
         this.nombre = nombre;

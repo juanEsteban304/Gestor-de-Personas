@@ -3,6 +3,7 @@ package co.com.ceiba.adnceiba.infrastructure.config;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
+import co.com.ceiba.adnceiba.application.mapeador.PersonaMapeador;
 import co.com.ceiba.adnceiba.application.service.PersonaComandoServicio;
 import co.com.ceiba.adnceiba.application.service.PersonaConsultaServicio;
 import co.com.ceiba.adnceiba.application.service.PersonaValidador;
@@ -26,9 +27,15 @@ public class PersonaBeanConfiguration {
 
     @Bean
     public PersonaComandoPuerto personaComandoPuerto(
-            PersonaRepositorioConsultaPuerto repositorioConsulta,
+            PersonaConsultaServicio personaConsultaServicio,
             PersonaRepositorioComandoPuerto repositorioComando,
-            PersonaValidador personaValidador) {
-        return new PersonaComandoServicio(repositorioConsulta, repositorioComando, personaValidador);
+            PersonaValidador personaValidador,
+            PersonaMapeador personaMapeador) {
+        return new PersonaComandoServicio(personaConsultaServicio,repositorioComando, personaValidador, personaMapeador);
+    }
+
+    @Bean
+    public PersonaMapeador personaMapeador() {
+        return new PersonaMapeador();
     }
 }

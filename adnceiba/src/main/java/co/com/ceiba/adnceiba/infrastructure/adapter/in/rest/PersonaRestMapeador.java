@@ -7,7 +7,6 @@ import co.com.ceiba.adnceiba.domain.model.Persona;
 @Component
 public class PersonaRestMapeador {
 
-    //crear nueva persona
     public Persona convertirAEntidad(PersonaDTO dto) {
         return new Persona(
             null,
@@ -18,7 +17,6 @@ public class PersonaRestMapeador {
         );
     }
 
-    // Retorna al cliente DTO
     public PersonaDTO convertirADTO(Persona persona) {
         return new PersonaDTO(
             persona.getId(),
@@ -27,13 +25,5 @@ public class PersonaRestMapeador {
             persona.getEmail(),
             persona.getFechaNacimiento()
         );
-    }
-
-    public void actualizarEntidadDesdeDTO(
-            Persona persona, PersonaDTO dto) {
-        persona.setNombre(dto.getNombre());
-        persona.setApellido(dto.getApellido());
-        persona.setEmail(dto.getEmail());
-        persona.setFechaNacimiento(dto.getFechaNacimiento());
     }
 }

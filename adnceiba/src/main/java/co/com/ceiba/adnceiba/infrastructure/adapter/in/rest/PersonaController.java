@@ -22,8 +22,8 @@ import jakarta.validation.Valid;
 @RequestMapping("/api/personas")
 public class PersonaController {
 
-    private final PersonaConsultaPuerto consultaService;  // ← GET endpoints
-    private final PersonaComandoPuerto comandoService;    // ← POST, PUT, DELETE endpoints
+    private final PersonaConsultaPuerto consultaService;  
+    private final PersonaComandoPuerto comandoService;    
     private final PersonaRestMapeador mapeador;
 
     public PersonaController(PersonaConsultaPuerto consultaService,
