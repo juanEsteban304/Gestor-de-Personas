@@ -7,7 +7,6 @@ import co.com.ceiba.adnceiba.domain.model.Persona;
 @Component
 public class PersonaEntidadMapeador {
 
-    //crear nueva persona
     public PersonaEntidad convertirAEntidad(Persona persona) {
         return new PersonaEntidad(
                 persona.getId(),
@@ -18,7 +17,6 @@ public class PersonaEntidadMapeador {
         );
     }
 
-    // Retorna a DTO
     public Persona convertirADTO(PersonaEntidad entidad) {
         return new Persona(
                 entidad.getId(),

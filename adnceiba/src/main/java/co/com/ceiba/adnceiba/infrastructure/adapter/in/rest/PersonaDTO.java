@@ -5,7 +5,7 @@ import java.time.LocalDate;
 import com.fasterxml.jackson.annotation.JsonFormat;
 
 import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.Past;
+import jakarta.validation.constraints.PastOrPresent;
 import jakarta.validation.constraints.Pattern;
 public class PersonaDTO {
 
@@ -29,12 +29,9 @@ public class PersonaDTO {
         message = "El email debe tener un formato válido y sin caracteres especiales")
     private String email;
 
-    @Past(message = "La fecha de nacimiento no puede ser futura")
+    @PastOrPresent(message = "La fecha de nacimiento no puede ser futura")
     @JsonFormat(pattern= "yyyy-MM-dd")
     private LocalDate fechaNacimiento;
-
-    public PersonaDTO() {
-    }
 
     public PersonaDTO(Long id, String nombre, String apellido, String email, LocalDate fechaNacimiento) {
         this.id = id;

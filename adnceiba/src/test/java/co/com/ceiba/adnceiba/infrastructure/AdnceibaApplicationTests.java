@@ -1,4 +1,4 @@
-package co.com.ceiba.adnceiba;
+package co.com.ceiba.adnceiba.infrastructure;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;

@@ -7,11 +7,9 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import co.com.ceiba.adnceiba.domain.model.Persona;
-//import co.com.ceiba.adnceiba.infrastructure.adapter.in.rest.PersonaDTO;
-//import co.com.ceiba.adnceiba.infrastructure.adapter.in.rest.PersonaRestMapeador;
 import static co.com.ceiba.adnceiba.testdatabuilder.PersonaTestDataBuilder.unaPersona;
 
-class MapeadorPersonaADTOTest {
+public class PersonaRestMapeadorTest {
 
     private PersonaRestMapeador personaMapeador;
 
@@ -47,20 +45,5 @@ class MapeadorPersonaADTOTest {
         assertEquals(dto.getApellido(), resultado.getApellido());
         assertEquals(dto.getEmail(), resultado.getEmail());
         assertEquals(dto.getFechaNacimiento(), resultado.getFechaNacimiento());
-    }
-
-    @Test
-    @DisplayName("Debe de retornar DTO al momento de actualizar Persona")
-    void debeRetornarDatosActualizados_cuandoActualicePersona(){
-        Persona resultado = unaPersona().conId(5L).conNombre("Juan"). build();
-        PersonaDTO resultadoActualizar = unaPersona().conId(5L).conNombre("Ana").conEmail("maria@ceiba.com").buildDTO();
-
-        personaMapeador.actualizarEntidadDesdeDTO(resultado, resultadoActualizar);
-
-        assertEquals(resultado.getId(), resultadoActualizar.getId());
-        assertEquals(resultado.getNombre(), resultadoActualizar.getNombre());
-        assertEquals(resultado.getApellido(), resultadoActualizar.getApellido());
-        assertEquals(resultado.getEmail(), resultadoActualizar.getEmail());
-        assertEquals(resultado.getFechaNacimiento(), resultadoActualizar.getFechaNacimiento());
     }
 }

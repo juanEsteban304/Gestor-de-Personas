@@ -1,7 +1,5 @@
 package co.com.ceiba.adnceiba.application.service;
 
-import java.util.Optional;
-
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import org.junit.jupiter.api.DisplayName;
@@ -13,40 +11,45 @@ import static org.mockito.ArgumentMatchers.anyString;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import static org.mockito.Mockito.doNothing;
+import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 import org.mockito.junit.jupiter.MockitoExtension;
 
+import co.com.ceiba.adnceiba.application.mapeador.PersonaMapeador;
 import co.com.ceiba.adnceiba.domain.exception.DataNotFoundException;
 import co.com.ceiba.adnceiba.domain.exception.EmailException;
 import co.com.ceiba.adnceiba.domain.model.Persona;
 import co.com.ceiba.adnceiba.domain.port.out.PersonaRepositorioComandoPuerto;
-import co.com.ceiba.adnceiba.domain.port.out.PersonaRepositorioConsultaPuerto;
 import static co.com.ceiba.adnceiba.testdatabuilder.PersonaTestDataBuilder.unaPersona;
 
 @ExtendWith(MockitoExtension.class)
 class PersonaComandoServicioTest {
 
     @Mock
-    private PersonaRepositorioConsultaPuerto repositorioConsulta;
+    @SuppressWarnings("unused")
+    private PersonaMapeador personaMapeador;
     @Mock
     private PersonaValidador personaValidador;
     @Mock
     private PersonaRepositorioComandoPuerto repositorioComando;
+    @Mock
+    private PersonaConsultaServicio personaConsultaServicio;
     @InjectMocks
     private PersonaComandoServicio personaComandoServicio;
-
+    
     private static final long ID_INEXISTENTE = 999L;
     private static final long ID_EXISTENTE = 1L;
-    private static final String GMAIL = "juan.garcia@ceiba.com.co";
+    private static final String EMAIL = "juan.garcia@ceiba.com.co";
     private static final String MENSAJE_EMAIL_DUPLICADO = "El Email ya esta en uso";
+    private static final String PERSONA_NO_ENCONTRADA = "Persona no encontrada con el ID ingresado: ";
     
     private Persona persona(){
         return unaPersona().build();
     }
 
     private void cuandoElIdNoExisteBD() {
-        when(repositorioConsulta.buscarPorId(ID_INEXISTENTE)).thenReturn(Optional.empty());
+        when(personaConsultaServicio.buscarPersonaPorId(ID_INEXISTENTE)).thenThrow(new DataNotFoundException(PERSONA_NO_ENCONTRADA + ID_INEXISTENTE));
     }
 
     private void debeContenerMensajePersonaNoEncontrada (DataNotFoundException ex){
@@ -65,7 +68,6 @@ class PersonaComandoServicioTest {
     @DisplayName("Debe crear una persona, guardarla en la BD y retornarla")
     void debeCrearPersona_cuandoDatosSonValidos (){
         Persona persona = persona();
-        
         doNothing().when(personaValidador).validarEmailUnico(anyString(), anyLong());
         when(repositorioComando.guardar(any(Persona.class))).thenReturn(persona);
         
@@ -79,21 +81,17 @@ class PersonaComandoServicioTest {
     @Test
     @DisplayName("Debe de actualizar persona y validar si el gmail existe en algun otro usuario")
     void debeActualizarPersona_cuandoValideEmailInexistente(){
-        Persona buscarPersonaBD = unaPersona().conId(ID_EXISTENTE).conEmail("juan.garcia@ceiba.com.co").build();
-        when(repositorioConsulta.buscarPorId(ID_EXISTENTE)).thenReturn(Optional.of(buscarPersonaBD));
-        when(repositorioConsulta.existeEmailParaOtroId(anyString(), anyLong())).thenReturn(false);
-
+        Persona buscarPersonaBD = unaPersona().conId(ID_EXISTENTE).conEmail(EMAIL).build();
+        when(personaConsultaServicio.buscarPersonaPorId(ID_EXISTENTE)).thenReturn(buscarPersonaBD);
+        doNothing().when(personaValidador).validarEmailUnico(anyString(), anyLong());
         when(repositorioComando.guardar(any(Persona.class))).thenReturn(buscarPersonaBD);
         
         Persona resultado = personaComandoServicio.actualizarPersona(ID_EXISTENTE, buscarPersonaBD);
 
-        assertEquals(buscarPersonaBD.getNombre(),resultado.getNombre());
-        assertEquals(buscarPersonaBD.getApellido(),resultado.getApellido());
-        assertEquals(buscarPersonaBD.getEmail(),resultado.getEmail());
-        assertEquals(buscarPersonaBD.getFechaNacimiento(),resultado.getFechaNacimiento());
+        compararResultados(buscarPersonaBD, resultado);
 
-        verify(repositorioConsulta).buscarPorId(ID_EXISTENTE);
-        verify(repositorioConsulta).existeEmailParaOtroId(anyString(), anyLong());
+        verify(personaConsultaServicio).buscarPersonaPorId(ID_EXISTENTE);
+        verify(personaValidador).validarEmailUnico(EMAIL, ID_EXISTENTE);
         verify(repositorioComando).guardar(any(Persona.class));
     }
 
@@ -106,16 +104,15 @@ class PersonaComandoServicioTest {
             () -> personaComandoServicio.actualizarPersona(ID_INEXISTENTE, unaPersona().build())
         );
         debeContenerMensajePersonaNoEncontrada(exception);
-        
     }
 
     @Test
     @DisplayName("Debe lanzar DataNotFoundException cuando el Gmail lo tiene otra persona con difrente ID")
     void debeLanzarExcepcion_cuandoGmailEstaDuplicado(){
 
-        Persona buscarPersonaBD = unaPersona().conId(ID_EXISTENTE).conEmail(GMAIL).build();
-        when(repositorioConsulta.buscarPorId(ID_EXISTENTE)).thenReturn(Optional.of(buscarPersonaBD));
-        when(repositorioConsulta.existeEmailParaOtroId(GMAIL, ID_EXISTENTE)).thenReturn(true);
+        Persona buscarPersonaBD = unaPersona().conId(ID_EXISTENTE).conEmail(EMAIL).build();
+        when(personaConsultaServicio.buscarPersonaPorId(ID_EXISTENTE)).thenReturn(buscarPersonaBD);
+        doThrow(new EmailException(MENSAJE_EMAIL_DUPLICADO)).when(personaValidador).validarEmailUnico(EMAIL, ID_EXISTENTE);
         
         EmailException Exception = assertThrows(
             EmailException.class,
@@ -128,7 +125,7 @@ class PersonaComandoServicioTest {
     @DisplayName("Debe eliminar Persona si esta existe")
     void debeEliminarPersona_cuadoPersonaExiste(){
         Persona eliminarPersona = unaPersona().conId(ID_EXISTENTE).build();
-        when(repositorioConsulta.buscarPorId(ID_EXISTENTE)).thenReturn(Optional.of(eliminarPersona));
+        when(personaConsultaServicio.buscarPersonaPorId(ID_EXISTENTE)).thenReturn((eliminarPersona));
 
         personaComandoServicio.eliminarPersona(ID_EXISTENTE);
         verify(repositorioComando).eliminar(ID_EXISTENTE);

@@ -80,7 +80,7 @@ class PersonaControllerTest {
         verify(consultaPuerto).buscarPersonaPorId(ID);
     }
 
-    @SuppressWarnings("null")
+    //@SuppressWarnings("null")
     @Test
     @DisplayName("Debe retornar 201 y el JSON de la persona cuando se crea exitosamente")
     void debeRetornarPersona_cuandoSeCreeExitosamente() throws Exception {
@@ -100,7 +100,7 @@ class PersonaControllerTest {
         verify(comandoPuerto).crearPersona(any());
     }
 
-    @SuppressWarnings("null")
+    //@SuppressWarnings("null")
     @Test
     @DisplayName("Debe retornar 200 y el JSON de la persona cuando se actualiza exitosamente")
     void debeRetornarPersona_cuandoSeActualice() throws Exception {
@@ -171,7 +171,7 @@ class PersonaControllerTest {
         verify(consultaPuerto).buscarPersonaPorId(ID);
     }
 
-    @SuppressWarnings("null")
+    //@SuppressWarnings("null")
     @Test
     @DisplayName("Debe retornar 409 cuando el email ya está en uso al actualizar")
     void debeRetornar409_cuandoEmailDuplicadoEnUpdate() throws Exception {

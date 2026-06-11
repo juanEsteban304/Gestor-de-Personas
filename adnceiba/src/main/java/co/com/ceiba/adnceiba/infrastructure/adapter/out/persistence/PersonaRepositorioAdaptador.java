@@ -34,7 +34,6 @@ public class PersonaRepositorioAdaptador
                 .toList();
     }
 
-    @SuppressWarnings("null")
     @Override
     public Optional<Persona> buscarPorId(Long id) {
         return personaJpaRepositorio.findById(id).map(mapeador::convertirADTO);
@@ -45,8 +44,6 @@ public class PersonaRepositorioAdaptador
         return personaJpaRepositorio.existsByEmailAndIdNot(email, idExcluido);
     }
 
-
-    @SuppressWarnings("null")
     @Override
     public Persona guardar(Persona persona) {
         PersonaEntidad entidad = mapeador.convertirAEntidad(persona);
@@ -54,7 +51,6 @@ public class PersonaRepositorioAdaptador
         return mapeador.convertirADTO(guardada);
     }
 
-    @SuppressWarnings("null")
     @Override
     public void eliminar(Long id) {
         personaJpaRepositorio.deleteById(id);
