@@ -1,68 +1,460 @@
 # ADN Ceiba - API Gestión de Personas
+
 ---
 
-## Descripción
-Este proyecto consiste en una API REST desarrollada con Spring Boot para gestionar personas.  
-Permite crear, listar, buscar, actualizar y eliminar personas mediante diferentes endpoints HTTP.
+# Descripción
 
-Durante el desarrollo del proyecto se trabajó aplicando buenas prácticas de programación, pruebas unitarias, pruebas de integración y principios SOLID para tener un código más organizado y mantenible.
+Este proyecto consiste en una API REST desarrollada con Spring Boot para gestionar personas.
+
+La aplicación permite realizar operaciones CRUD (Crear, Consultar, Actualizar y Eliminar) sobre personas mediante endpoints HTTP, implementando reglas de negocio, validaciones y manejo de excepciones personalizadas.
+
+Durante las primeras etapas del desarrollo, el proyecto estuvo organizado mediante una arquitectura por capas tradicional (Controller → Service → Repository). Posteriormente se realizó una refactorización completa hacia una **Arquitectura Hexagonal (Ports & Adapters)** con el objetivo de mejorar la mantenibilidad, escalabilidad, desacoplamiento y facilidad para realizar pruebas unitarias.
+
+Además, durante el proceso se aplicaron principios SOLID, pruebas unitarias con Mockito y JUnit 5, y una clara separación entre lógica de negocio, infraestructura y puntos de entrada al sistema.
+
 ---
 
-## Tecnologías
+# Tecnologías utilizadas
+
 - Java 17
 - Spring Boot
 - Maven
 - PostgreSQL
 - Spring Data JPA
-- Junit 5
+- JUnit 5
 - Mockito
 - MockMvc
+- MapStruct
+- Lombok
+
 ---
 
-## Cómo ejecutar el proyecto
+# Cómo ejecutar el proyecto
 
-### Prerrequisitos
+## Prerrequisitos
 
-- Tener instalado Java 17
-- Tener instalado Maven
-- Tener PostgreSQL configurado
+- Java 17 instalado
+- Maven instalado
+- PostgreSQL configurado
+- Git instalado
 
-La API estará disponible en `http://localhost:8080`
+---
 
-### Clonar el proyecto
-
-```bash
-git clone <https://github.com/jonathan-munoz_ceiba/mentoriaceiba.git>
-```
-
-### Ejecutar la aplicación
+## Clonar el proyecto
 
 ```bash
-mvn spring-boot:run
+git clone https://github.com/jonatnmg/mentoriaceiba.git
+```
+---
+
+La aplicación quedará disponible en:
+
+```text
+http://localhost:8080
 ```
 
-### Ejecutar tests
+---
+
+## Ejecutar pruebas
 
 ```bash
 mvn test
 ```
+
 ---
 
-## Endpoints Disponibles
-| Método | Ruta | Descripción |
-|--------|------|-------------|
-| GET | /api/health | Health check de la API |
+# Endpoints disponibles
+
+| Método | Endpoint | Descripción |
+|----------|----------|-------------|
+| GET | /api/health | Verificar estado de la API |
 | GET | /api/welcome/{nombre} | Saludo personalizado |
-| GET | /api/personas | Crear persona |
-| GET | /api/personas | Listar peronas |
+| POST | /api/personas | Crear persona |
+| GET | /api/personas | Listar personas |
 | GET | /api/personas/{id} | Buscar persona por ID |
 | PUT | /api/personas/{id} | Actualizar persona |
 | DELETE | /api/personas/{id} | Eliminar persona |
+
 ---
 
-## Arquitectura y decisiones de diseño
+# Arquitectura actual del proyecto
 
-El proyecto está organizado por capas para separar responsabilidades y facilitar el mantenimiento del código.
+## Arquitectura Hexagonal (Ports & Adapters)
+
+Actualmente el proyecto se encuentra implementado siguiendo el patrón de **Arquitectura Hexagonal**, también conocido como **Ports and Adapters**.
+
+Esta arquitectura tiene como objetivo principal desacoplar la lógica de negocio de cualquier tecnología externa, permitiendo que la aplicación sea más flexible, testeable y fácil de mantener.
+
+La idea central es que el dominio no conozca detalles de implementación como:
+
+- Spring Boot
+- JPA
+- PostgreSQL
+- Controladores REST
+- Frameworks externos
+
+La lógica de negocio debe permanecer independiente de la infraestructura.
+
+---
+
+## Estructura general
+
+```text
+                     ┌─────────────────────┐
+                     │     Controller      │
+                     │ (Adapter Inbound)   │
+                     └──────────┬──────────┘
+                                │
+                                ▼
+                     ┌─────────────────────┐
+                     │   Puerto de Entrada │
+                     │      (Port In)      │
+                     └──────────┬──────────┘
+                                │
+                                ▼
+                     ┌─────────────────────┐
+                     │      Application    │
+                     │      Services       │
+                     └──────────┬──────────┘
+                                │
+                                ▼
+                     ┌─────────────────────┐
+                     │      Dominio        │
+                     └──────────┬──────────┘
+                                │
+                                ▼
+                     ┌─────────────────────┐
+                     │   Puerto de Salida  │
+                     │     (Port Out)      │
+                     └──────────┬──────────┘
+                                │
+                                ▼
+                     ┌─────────────────────┐
+                     │ Repositorios / DB   │
+                     │ (Adapter Outbound)  │
+                     └─────────────────────┘
+```
+
+---
+
+# Organización del proyecto
+
+## Domain
+
+Contiene el núcleo del negocio.
+
+```text
+domain
+├── model
+├── exception
+├── port
+│   ├── in
+│   └── out
+```
+
+### Responsabilidades
+
+- Entidades del dominio.
+- Excepciones de negocio.
+- Contratos (puertos).
+- Reglas de negocio independientes de frameworks.
+
+---
+
+## Application
+
+Contiene los casos de uso del sistema.
+
+```text
+application
+└── service
+```
+
+### Responsabilidades
+
+- Implementar los puertos de entrada.
+- Ejecutar reglas de negocio.
+- Coordinar operaciones entre dominio e infraestructura.
+- Mantener la lógica de aplicación desacoplada.
+
+Clases principales:
+
+```text
+PersonaConsultaServicio
+PersonaComandoServicio
+PersonaValidador
+```
+
+---
+
+## Infrastructure
+
+Contiene las implementaciones técnicas.
+
+```text
+infrastructure
+├── adapter
+│   ├── in
+│   └── out
+```
+
+### Adapter In
+
+Recibe peticiones externas.
+
+Ejemplos:
+
+```text
+PersonaController
+HealthController
+```
+
+---
+
+### Adapter Out
+
+Implementa los puertos de salida definidos por el dominio.
+
+Ejemplos:
+
+```text
+PersonaRepositorioAdaptador
+PersonaJpaRepository
+```
+
+Estos adaptadores son los únicos que conocen detalles de:
+
+- Spring Data JPA
+- PostgreSQL
+- Consultas SQL
+
+---
+
+# Refactorización realizada
+
+Originalmente el proyecto tenía una única clase:
+
+```text
+PersonaService
+```
+
+Esta clase concentraba múltiples responsabilidades:
+
+- Crear personas
+- Consultar personas
+- Actualizar personas
+- Eliminar personas
+- Validar emails
+- Comunicarse con repositorios
+
+Esto generaba un alto acoplamiento y dificultaba las pruebas.
+
+Posteriormente se realizó una separación siguiendo Arquitectura Hexagonal:
+
+## Antes
+
+```text
+PersonaController
+        ↓
+PersonaService
+        ↓
+PersonaRepository
+```
+
+## Después
+
+```text
+PersonaController
+        ↓
+Puertos de Entrada
+        ↓
+Servicios de Aplicación
+        ↓
+Puertos de Salida
+        ↓
+Adaptadores
+        ↓
+Base de Datos
+```
+
+---
+
+# Beneficios obtenidos
+
+Con la implementación de Arquitectura Hexagonal se lograron las siguientes mejoras:
+
+### Menor acoplamiento
+
+La lógica de negocio no depende de Spring Boot ni de JPA.
+
+### Mayor facilidad para pruebas
+
+Los servicios pueden probarse utilizando mocks de los puertos sin necesidad de conectarse a la base de datos.
+
+### Mejor mantenibilidad
+
+Cada componente tiene una responsabilidad específica.
+
+### Mayor escalabilidad
+
+Es posible cambiar la tecnología de persistencia sin modificar el dominio.
+
+Por ejemplo:
+
+- PostgreSQL → MySQL
+- JPA → MongoDB
+- REST → GraphQL
+
+sin afectar la lógica de negocio.
+
+### Mayor reutilización
+
+Los casos de uso pueden ser consumidos por diferentes adaptadores.
+
+Ejemplo:
+
+- API REST
+- Aplicación móvil
+- Aplicación de escritorio
+- Sistema de mensajería
+
+---
+
+# Estrategia de pruebas
+
+Las pruebas fueron separadas según la responsabilidad de cada componente.
+
+## PersonaConsultaServicioTest
+
+Valida:
+
+- Buscar persona por ID.
+- Listar personas.
+- Manejo de ID inexistentes.
+
+---
+
+## PersonaComandoServicioTest
+
+Valida:
+
+- Crear persona.
+- Actualizar persona.
+- Eliminar persona.
+- Validación de email duplicado.
+- Manejo de excepciones.
+
+---
+
+## PersonaValidadorTest
+
+Valida:
+
+- Email disponible.
+- Email duplicado.
+
+---
+
+## PersonaControllerTest
+
+Valida:
+
+- Endpoints REST.
+- Códigos HTTP.
+- Integración del controlador con los casos de uso.
+
+---
+
+# Principios SOLID aplicados
+
+## S - Single Responsibility Principle (SRP)
+
+Cada clase tiene una única responsabilidad.
+
+Ejemplos:
+
+- `PersonaConsultaServicio` → Consultas.
+- `PersonaComandoServicio` → Comandos.
+- `PersonaValidador` → Validaciones.
+- `PersonaController` → Endpoints HTTP.
+
+---
+
+## O - Open/Closed Principle (OCP)
+
+El sistema puede extenderse sin modificar código existente.
+
+Ejemplos:
+
+- `EmailException`
+- `DataNotFoundException`
+
+Nuevas excepciones pueden agregarse sin afectar las actuales.
+
+---
+
+## L - Liskov Substitution Principle (LSP)
+
+Los controladores trabajan contra interfaces y no contra implementaciones concretas.
+
+Ejemplo:
+
+```java
+private final PersonaConsultaPuerto personaConsultaPuerto;
+```
+
+---
+
+## I - Interface Segregation Principle (ISP)
+
+Los puertos contienen únicamente los métodos necesarios.
+
+Ejemplo:
+
+```text
+PersonaConsultaPuerto
+PersonaComandoPuerto
+```
+
+Se evita crear interfaces gigantes con responsabilidades mezcladas.
+
+---
+
+## D - Dependency Inversion Principle (DIP)
+
+Los servicios dependen de abstracciones.
+
+Ejemplo:
+
+```java
+private final PersonaRepositorioConsultaPuerto repositorioConsulta;
+private final PersonaRepositorioComandoPuerto repositorioComando;
+```
+
+No existe dependencia directa hacia implementaciones concretas.
+
+---
+
+# Historia del proyecto
+
+El proyecto inició utilizando una arquitectura tradicional por capas para construir una API REST funcional de gestión de personas.
+
+Posteriormente se realizó una refactorización completa aplicando:
+
+- Arquitectura Hexagonal.
+- Principios SOLID.
+- Separación de responsabilidades.
+- Puertos de entrada y salida.
+- Adaptadores.
+- Pruebas unitarias desacopladas.
+
+Gracias a esta evolución, el proyecto pasó de una estructura monolítica centrada en servicios a una arquitectura moderna orientada al dominio, preparada para crecer y adaptarse a futuros cambios tecnológicos sin afectar la lógica de negocio.
+
+---
+
+# Arquitectura y decisiones de diseño Antiguo
+
+El proyecto estába organizado por capas para separar responsabilidades y facilitar el mantenimiento del código.
 
 - `controller`: recibe las peticiones HTTP.
 - `service`: contiene la lógica de negocio.
