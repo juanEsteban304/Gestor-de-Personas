@@ -3,6 +3,13 @@
     "configurations": [
         {
             "type": "java",
+            "name": "AdnceibaApplication",
+            "request": "launch",
+            "mainClass": "co.com.ceiba.adnceiba.infrastructure.AdnceibaApplication",
+            "projectName": "adnceiba"
+        },
+        {
+            "type": "java",
             "name": "AdnCeiba - Run",
             "request": "launch",
             "mainClass": "co.com.ceiba.adnceiba.AdnceibaApplication",
