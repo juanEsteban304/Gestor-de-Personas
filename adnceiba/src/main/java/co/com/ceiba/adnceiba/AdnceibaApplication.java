@@ -1,4 +1,4 @@
-package co.com.ceiba.adnceiba.infrastructure;
+package co.com.ceiba.adnceiba;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;

@@ -452,6 +452,27 @@ Gracias a esta evolución, el proyecto pasó de una estructura monolítica centr
 
 ---
 
+## 🛡️ Estrategia de Seguridad Perimetral 
+
+En esta iteración se implementó un escudo perimetral en la capa de `infrastructure` para interceptar, analizar y mitigar amenazas comunes descritas en el **OWASP Top 10**, garantizando el aislamiento total de nuestro núcleo de negocio (`domain` y `application`).
+
+### 1. Mitigación de Cross-Site Scripting (XSS) y Sanitización
+
+Para proteger la integridad de los datos de entrada en nuestros controladores REST, combinamos dos estrategias según la naturaleza del requerimiento:
+
+* **Validación Estricta por Lista Blanca (Whitelisting):** Aplicada en campos estructurados cortos como `nombre` y `apellido` en el `PersonaDTO` mediante expresiones regulares estrictas (`@Pattern(regexp = "^[a-zA-ZáéíóúÁÉÍÓÚñÑ ]+$")`). Si el dato contiene un solo carácter no permitido (como `<`, `>`, `/`), la petición se rechaza inmediatamente arrojando un `HTTP 400 Bad Request`.
+* **Sanitización de Datos (Prueba de Concepto - PoC):** Diseñada para campos de texto libre (como `biografia` u `observaciones`) donde no se pueden prohibir caracteres especiales. Se implementó la anotación personalizada `@Sanitized` y su validador `SanitizedValidator` para interceptar de manera dirigida etiquetas HTML peligrosas (ej. `<script>`), impidiendo inyecciones sin castigar el uso legítimo de signos de puntuación.
+
+### 2. Propuesta Conceptual: Esquema de Rate Limiting
+
+Para mitigar ataques de denegación de servicio (DoS), fuerza bruta o abuso automatizado de los endpoints de la API, se propone estructurar una solución de control de tasa basada en el algoritmo **Token Bucket** utilizando la librería **Bucket4j** en conjunto con **Spring MVC Interceptors** o **Spring Cloud Gateway**:
+
+* **Mecanismo de Identificación:** Cada petición entrante será identificada unívocamente en la frontera perimetral mediante la dirección IP del cliente (`X-Forwarded-For` o `HttpServletRequest.getRemoteAddr()`) o por el token JWT si es un usuario autenticado.
+* **Asignación de Cuotas:**
+    * **Endpoints de Lectura (`GET`):** Límite máximo de 100 peticiones por minuto por IP.
+    * **Endpoints de Escritura o Mutación (`POST`, `PUT`, `DELETE`):** Límite más restrictivo de 20 peticiones por minuto por IP para evitar saturación de la base de datos o spam de registros.
+* **Comportamiento del Servidor:** Si un cliente excede su cuota asignada, el interceptor perimetral bloqueará la solicitud inmediatamente, evitando sobrecargar Jackson o las capas de aplicación, y responderá con un código **HTTP 429 Too Many Requests**, incluyendo la cabecera estándar `Retry-After: <seconds>` para indicar cuándo puede reintentar.
+---
 # Arquitectura y decisiones de diseño Antiguo
 
 El proyecto estába organizado por capas para separar responsabilidades y facilitar el mantenimiento del código.

@@ -3,17 +3,24 @@
     "configurations": [
         {
             "type": "java",
-            "name": "AdnceibaApplication",
+            "name": "AdnCeiba - Run (DEV)",
             "request": "launch",
-            "mainClass": "co.com.ceiba.adnceiba.infrastructure.AdnceibaApplication",
-            "projectName": "adnceiba"
+            "mainClass": "co.com.ceiba.adnceiba.AdnceibaApplication",
+            "projectName": "adnceiba",
+            "env": {
+                "SPRING_PROFILES_ACTIVE": "dev"
+            }
         },
         {
             "type": "java",
-            "name": "AdnCeiba - Run",
+            "name": "AdnCeiba - Run (PROD)",
             "request": "launch",
             "mainClass": "co.com.ceiba.adnceiba.AdnceibaApplication",
-            "projectName": "adnceiba"
+            "projectName": "adnceiba",
+            "env": {
+                "SPRING_PROFILES_ACTIVE": "prod",
+                "DB_PASSWORD": "3043341677"
+            }
         },
         {
             "type": "java",
