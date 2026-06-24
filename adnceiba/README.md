@@ -452,26 +452,26 @@ Gracias a esta evolución, el proyecto pasó de una estructura monolítica centr
 
 ---
 
-## 🛡️ Estrategia de Seguridad Perimetral 
+## 🛡️ ¿Cómo cuidamos nuestra API? (Estrategia de Seguridad)
 
-En esta iteración se implementó un escudo perimetral en la capa de `infrastructure` para interceptar, analizar y mitigar amenazas comunes descritas en el **OWASP Top 10**, garantizando el aislamiento total de nuestro núcleo de negocio (`domain` y `application`).
+Para esta entrega, nos enfocamos en construir un **escudo protector en la entrada de la aplicación** (en la capa de infraestructura). La idea es simple: frenar y atajar cualquier intento de ataque o dato malicioso en la "aduana" de la API, asegurando que nuestro código de negocio (el dominio y la aplicación) se mantenga limpio, seguro y concentrado únicamente en lo que sabe hacer.
 
-### 1. Mitigación de Cross-Site Scripting (XSS) y Sanitización
+### 1. Nuestro filtro contra datos maliciosos (XSS)
 
-Para proteger la integridad de los datos de entrada en nuestros controladores REST, combinamos dos estrategias según la naturaleza del requerimiento:
+A nadie le gusta que intenten meter código extraño a través de los formularios. Para cuidar la información que llega a nuestros controladores de personas (`PersonaDTO`), usamos dos filtros diferentes según el tipo de campo:
 
-* **Validación Estricta por Lista Blanca (Whitelisting):** Aplicada en campos estructurados cortos como `nombre` y `apellido` en el `PersonaDTO` mediante expresiones regulares estrictas (`@Pattern(regexp = "^[a-zA-ZáéíóúÁÉÍÓÚñÑ ]+$")`). Si el dato contiene un solo carácter no permitido (como `<`, `>`, `/`), la petición se rechaza inmediatamente arrojando un `HTTP 400 Bad Request`.
-* **Sanitización de Datos (Prueba de Concepto - PoC):** Diseñada para campos de texto libre (como `biografia` u `observaciones`) donde no se pueden prohibir caracteres especiales. Se implementó la anotación personalizada `@Sanitized` y su validador `SanitizedValidator` para interceptar de manera dirigida etiquetas HTML peligrosas (ej. `<script>`), impidiendo inyecciones sin castigar el uso legítimo de signos de puntuación.
+* **Filtro estricto (Lista Blanca):** Para datos cortos y específicos como el `nombre` y el `apellido`, aplicamos una regla clara: *solo se permiten letras y espacios*. Si alguien intenta enviar caracteres extraños (como `< > /`), la API frena la petición de inmediato con un error **HTTP 400 (Bad Request)**.
+* **Filtro inteligente para texto libre (Prueba de Concepto):** Hay campos donde las personas necesitan escribir con total libertad (como comentarios o descripciones). Para esto, creamos una validación propia llamada `@Sanitized`. Este filtro no prohíbe los signos de puntuación, pero si detecta que alguien intenta camuflar una etiqueta HTML peligrosa (como un `<script>`), bloquea la solicitud antes de que pueda causar daño.
 
-### 2. Propuesta Conceptual: Esquema de Rate Limiting
+### 2. ¿Qué planeamos para el futuro? (Control de tráfico / Rate Limiting)
 
-Para mitigar ataques de denegación de servicio (DoS), fuerza bruta o abuso automatizado de los endpoints de la API, se propone estructurar una solución de control de tasa basada en el algoritmo **Token Bucket** utilizando la librería **Bucket4j** en conjunto con **Spring MVC Interceptors** o **Spring Cloud Gateway**:
+Para evitar que usuarios malintencionados o "bots" automatizados saturen nuestra API haciendo miles de peticiones por segundo, diseñamos una propuesta para controlar el tráfico usando un sistema de cuotas por usuario (basado en la librería **Bucket4j**):
 
-* **Mecanismo de Identificación:** Cada petición entrante será identificada unívocamente en la frontera perimetral mediante la dirección IP del cliente (`X-Forwarded-For` o `HttpServletRequest.getRemoteAddr()`) o por el token JWT si es un usuario autenticado.
-* **Asignación de Cuotas:**
-    * **Endpoints de Lectura (`GET`):** Límite máximo de 100 peticiones por minuto por IP.
-    * **Endpoints de Escritura o Mutación (`POST`, `PUT`, `DELETE`):** Límite más restrictivo de 20 peticiones por minuto por IP para evitar saturación de la base de datos o spam de registros.
-* **Comportamiento del Servidor:** Si un cliente excede su cuota asignada, el interceptor perimetral bloqueará la solicitud inmediatamente, evitando sobrecargar Jackson o las capas de aplicación, y responderá con un código **HTTP 429 Too Many Requests**, incluyendo la cabecera estándar `Retry-After: <seconds>` para indicar cuándo puede reintentar.
+* **¿Cómo sabemos quién es quién?:** El sistema revisará la dirección IP del computador que hace la petición o el token de inicio de sesión de cada usuario.
+* **Nuestras cuotas pensadas:**
+    * **Para ver información (`GET`):** Un límite amigable de hasta 100 consultas por minuto.
+    * **Para crear o modificar (`POST`, `PUT`, `DELETE`):** Un límite más cuidadoso de 20 peticiones por minuto, evitando que llenen la base de datos de spam.
+* **¿Qué pasa si alguien se pasa del límite?:** La aplicación no se va a caer ni a saturar. Simplemente, el escudo de la entrada le dirá amablemente: *"Espera un momento"* devolviendo un código **HTTP 429 (Too Many Requests)** y le avisará en cuántos segundos puede volver a intentarlo.
 ---
 # Arquitectura y decisiones de diseño Antiguo
 
