@@ -8,7 +8,16 @@
             "mainClass": "co.com.ceiba.adnceiba.AdnceibaApplication",
             "projectName": "adnceiba",
             "env": {
-                "SPRING_PROFILES_ACTIVE": "dev"
+                "SPRING_PROFILES_ACTIVE": "dev",
+                "DB_PASSWORD": "3043341677",
+                "DB_HOST" : "localhost",
+                "DB_PORT" : "5432",
+                "DB_NAME" : "adnceiba",
+                "DB_USER" : "postgres",
+                "DDL_HIBERNATE" : "validate",
+                "JPA_SHOW_SQL" : false,
+                "LOGGING_LEVEL_ROOT" : "INFO",
+                "LOGGING_LEVEL_PACKAGE" : "WARN"
             }
         },
         {
@@ -19,7 +28,15 @@
             "projectName": "adnceiba",
             "env": {
                 "SPRING_PROFILES_ACTIVE": "prod",
-                "DB_PASSWORD": "3043341677"
+                "DB_PASSWORD": "3043341677",
+                "DB_HOST" : "localhost",
+                "DB_PORT" : "5432",
+                "DB_NAME" : "adnceiba",
+                "DB_USER" : "postgres",
+                "DDL_HIBERNATE" : "validate",
+                "JPA_SHOW_SQL" : false,
+                "LOGGING_LEVEL_ROOT" : "INFO",
+                "LOGGING_LEVEL_PACKAGE" : "WARN"
             }
         },
         {
@@ -30,7 +47,16 @@
             "projectName": "adnceiba",
             "console": "integratedTerminal",
             "env": {
-                "SPRING_PROFILES_ACTIVE": "default"
+                "SPRING_PROFILES_ACTIVE": "default",
+                "DB_PASSWORD": "3043341677",
+                "DB_HOST" : "localhost",
+                "DB_PORT" : "5432",
+                "DB_NAME" : "adnceiba",
+                "DB_USER" : "postgres",
+                "DDL_HIBERNATE" : "validate",
+                "JPA_SHOW_SQL" : false,
+                "LOGGING_LEVEL_ROOT" : "INFO",
+                "LOGGING_LEVEL_PACKAGE" : "WARN"
             }
         }
     ]

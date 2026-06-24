@@ -1,5 +1,6 @@
 package co.com.ceiba.adnceiba.infrastructure.security;
 
+import org.springframework.lang.NonNull;
 import org.springframework.stereotype.Component;
 import org.springframework.web.servlet.HandlerInterceptor;
 
@@ -13,7 +14,7 @@ public class ContentTypeInterceptor implements HandlerInterceptor {
     private static final String APPLICATION_JSON = "application/json";
 
     @Override
-    public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) throws Exception {
+    public boolean preHandle(@NonNull HttpServletRequest request, @NonNull HttpServletResponse response, @NonNull Object handler) throws Exception {
         String metodo = request.getMethod();
         String contentType = request.getContentType();
         if ("POST".equals(metodo) || "PUT".equals(metodo)) {
