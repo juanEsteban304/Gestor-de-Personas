@@ -12,6 +12,7 @@ public class PersonaEntidadMapeadorTest {
 
     private PersonaEntidadMapeador personaEntidadMapeador;
 
+    @SuppressWarnings("unused")
     @BeforeEach
     void setUp() {
         personaEntidadMapeador = new PersonaEntidadMapeador();

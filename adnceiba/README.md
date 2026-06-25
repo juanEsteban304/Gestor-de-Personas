@@ -452,6 +452,27 @@ Gracias a esta evolución, el proyecto pasó de una estructura monolítica centr
 
 ---
 
+## 🛡️ ¿Cómo cuidamos nuestra API? (Estrategia de Seguridad)
+
+Para esta entrega, nos enfocamos en construir un **escudo protector en la entrada de la aplicación** (en la capa de infraestructura). La idea es simple: frenar y atajar cualquier intento de ataque o dato malicioso en la "aduana" de la API, asegurando que nuestro código de negocio (el dominio y la aplicación) se mantenga limpio, seguro y concentrado únicamente en lo que sabe hacer.
+
+### 1. Nuestro filtro contra datos maliciosos (XSS)
+
+A nadie le gusta que intenten meter código extraño a través de los formularios. Para cuidar la información que llega a nuestros controladores de personas (`PersonaDTO`), usamos dos filtros diferentes según el tipo de campo:
+
+* **Filtro estricto (Lista Blanca):** Para datos cortos y específicos como el `nombre` y el `apellido`, aplicamos una regla clara: *solo se permiten letras y espacios*. Si alguien intenta enviar caracteres extraños (como `< > /`), la API frena la petición de inmediato con un error **HTTP 400 (Bad Request)**.
+* **Filtro inteligente para texto libre (Prueba de Concepto):** Hay campos donde las personas necesitan escribir con total libertad (como comentarios o descripciones). Para esto, creamos una validación propia llamada `@Sanitized`. Este filtro no prohíbe los signos de puntuación, pero si detecta que alguien intenta camuflar una etiqueta HTML peligrosa (como un `<script>`), bloquea la solicitud antes de que pueda causar daño.
+
+### 2. ¿Qué planeamos para el futuro? (Control de tráfico / Rate Limiting)
+
+Para evitar que usuarios malintencionados o "bots" automatizados saturen nuestra API haciendo miles de peticiones por segundo, diseñamos una propuesta para controlar el tráfico usando un sistema de cuotas por usuario (basado en la librería **Bucket4j**):
+
+* **¿Cómo sabemos quién es quién?:** El sistema revisará la dirección IP del computador que hace la petición o el token de inicio de sesión de cada usuario.
+* **Nuestras cuotas pensadas:**
+    * **Para ver información (`GET`):** Un límite amigable de hasta 100 consultas por minuto.
+    * **Para crear o modificar (`POST`, `PUT`, `DELETE`):** Un límite más cuidadoso de 20 peticiones por minuto, evitando que llenen la base de datos de spam.
+* **¿Qué pasa si alguien se pasa del límite?:** La aplicación no se va a caer ni a saturar. Simplemente, el escudo de la entrada le dirá amablemente: *"Espera un momento"* devolviendo un código **HTTP 429 (Too Many Requests)** y le avisará en cuántos segundos puede volver a intentarlo.
+---
 # Arquitectura y decisiones de diseño Antiguo
 
 El proyecto estába organizado por capas para separar responsabilidades y facilitar el mantenimiento del código.
