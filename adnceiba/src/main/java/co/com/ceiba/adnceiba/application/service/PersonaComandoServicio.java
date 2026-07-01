@@ -11,11 +11,12 @@ public class PersonaComandoServicio implements PersonaComandoPuerto {
     private final PersonaRepositorioComandoPuerto repositorioComando;   
     private final PersonaValidador personaValidador;
     private final PersonaMapeador personaMapeador;
+    //private final LogginRepository logginRepository;
 
     public PersonaComandoServicio(PersonaConsultaServicio personaConsultaServicio,
                                   PersonaRepositorioComandoPuerto repositorioComando,
                                   PersonaValidador personaValidador,
-                                  PersonaMapeador personaMapeador) {
+                                  PersonaMapeador personaMapeador) { //se inyecta loggin repository
         this.personaConsultaServicio = personaConsultaServicio;
         this.repositorioComando = repositorioComando;
         this.personaValidador = personaValidador;
@@ -24,6 +25,7 @@ public class PersonaComandoServicio implements PersonaComandoPuerto {
 
     @Override
     public Persona crearPersona(Persona persona) {
+       // logginRepository.info("creando la persona",persona.toString());
         personaValidador.validarEmailUnico(persona.getEmail(), 0L);
         return repositorioComando.guardar(persona);
     }
