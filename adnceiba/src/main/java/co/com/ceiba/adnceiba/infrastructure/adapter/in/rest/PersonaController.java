@@ -2,6 +2,8 @@ package co.com.ceiba.adnceiba.infrastructure.adapter.in.rest;
 
 import java.util.List;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -11,9 +13,11 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import co.com.ceiba.adnceiba.domain.model.Persona;
+import co.com.ceiba.adnceiba.domain.port.in.PersonaBusquedaPuerto;
 import co.com.ceiba.adnceiba.domain.port.in.PersonaComandoPuerto;
 import co.com.ceiba.adnceiba.domain.port.in.PersonaConsultaPuerto;
 import jakarta.validation.Valid;
@@ -25,13 +29,16 @@ public class PersonaController {
     private final PersonaConsultaPuerto consultaService;  
     private final PersonaComandoPuerto comandoService;    
     private final PersonaRestMapeador mapeador;
+    private final PersonaBusquedaPuerto busquedaService;
 
     public PersonaController(PersonaConsultaPuerto consultaService,
                               PersonaComandoPuerto comandoService,
-                              PersonaRestMapeador mapeador) {
+                              PersonaRestMapeador mapeador,
+                              PersonaBusquedaPuerto busquedaService) {
         this.consultaService = consultaService;
         this.comandoService = comandoService;
         this.mapeador = mapeador;
+        this.busquedaService = busquedaService;
     }
 
     @PostMapping
@@ -61,5 +68,19 @@ public class PersonaController {
     public ResponseEntity<Void> eliminarPersona(@PathVariable Long id) {
         comandoService.eliminarPersona(id);
         return ResponseEntity.noContent().build();
+    }
+
+    @GetMapping("/search")
+    public ResponseEntity<Page<PersonaDTO>> busquedaAvanzada(
+            @RequestParam(required = false) String nombre,
+            @RequestParam(required = false) String apellido,
+            @RequestParam(required = false) Integer edad,
+            Pageable pageable) {
+
+        Page<PersonaDTO> resultado = busquedaService
+            .busquedaAvanzada(nombre, apellido, edad, pageable)
+            .map(mapeador::convertirADTO);
+
+        return ResponseEntity.ok(resultado);
     }
 }

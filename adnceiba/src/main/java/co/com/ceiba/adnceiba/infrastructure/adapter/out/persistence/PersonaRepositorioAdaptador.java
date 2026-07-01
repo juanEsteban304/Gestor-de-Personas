@@ -3,6 +3,8 @@ package co.com.ceiba.adnceiba.infrastructure.adapter.out.persistence;
 import java.util.List;
 import java.util.Optional;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Component;
 
@@ -48,11 +50,19 @@ public class PersonaRepositorioAdaptador
     public Persona guardar(Persona persona) {
         PersonaEntidad entidad = mapeador.convertirAEntidad(persona);
         PersonaEntidad guardada = personaJpaRepositorio.save(entidad);
+        //loggingRepository.info("Persona guardad correctamente");
         return mapeador.convertirADTO(guardada);
     }
 
     @Override
     public void eliminar(Long id) {
         personaJpaRepositorio.deleteById(id);
+    }
+
+    @Override
+    public Page<Persona> busquedaAvanzada(String nombre,String apellido,Integer edad,Pageable pageable) {
+        Page<PersonaEntidad> resultado = personaJpaRepositorio
+                .findAll(PersonaSpecification.busquedaAvanzada(nombre,apellido,edad),pageable);
+        return resultado.map(mapeador::convertirADTO);
     }
 }
