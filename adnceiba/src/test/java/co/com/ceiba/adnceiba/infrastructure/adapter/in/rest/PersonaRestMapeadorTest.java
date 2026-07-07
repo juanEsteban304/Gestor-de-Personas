@@ -5,8 +5,10 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import static org.mockito.Mockito.mock;
 
 import co.com.ceiba.adnceiba.domain.model.Persona;
+import co.com.ceiba.adnceiba.domain.port.out.LogginRepositoryPuerto;
 import static co.com.ceiba.adnceiba.testdatabuilder.PersonaTestDataBuilder.unaPersona;
 
 public class PersonaRestMapeadorTest {
@@ -14,10 +16,14 @@ public class PersonaRestMapeadorTest {
     private PersonaRestMapeador personaMapeador;
 
     @SuppressWarnings("unused")
+    private LogginRepositoryPuerto logginRepositoryPuerto;
+
+    @SuppressWarnings("unused")
     @BeforeEach
     void setUp() {
-        personaMapeador = new PersonaRestMapeador();
-    }
+        logginRepositoryPuerto = mock(LogginRepositoryPuerto.class);
+        personaMapeador = new PersonaRestMapeador(logginRepositoryPuerto);
+}
 
     @Test
     @DisplayName("Debe convertir Entidad a DTO con todos los campos correctos")

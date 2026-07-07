@@ -11,8 +11,10 @@ import co.com.ceiba.adnceiba.application.service.PersonaValidador;
 import co.com.ceiba.adnceiba.domain.port.in.PersonaBusquedaPuerto;
 import co.com.ceiba.adnceiba.domain.port.in.PersonaComandoPuerto;
 import co.com.ceiba.adnceiba.domain.port.in.PersonaConsultaPuerto;
+import co.com.ceiba.adnceiba.domain.port.out.LogginRepositoryPuerto;
 import co.com.ceiba.adnceiba.domain.port.out.PersonaRepositorioComandoPuerto;
 import co.com.ceiba.adnceiba.domain.port.out.PersonaRepositorioConsultaPuerto;
+import co.com.ceiba.adnceiba.infrastructure.adapter.out.logging.ConsoleLoggingAdapter;
 
 @Configuration 
 public class PersonaBeanConfiguration {
@@ -32,17 +34,23 @@ public class PersonaBeanConfiguration {
             PersonaConsultaServicio personaConsultaServicio,
             PersonaRepositorioComandoPuerto repositorioComando,
             PersonaValidador personaValidador,
-            PersonaMapeador personaMapeador) {
-        return new PersonaComandoServicio(personaConsultaServicio,repositorioComando, personaValidador, personaMapeador);
+            PersonaMapeador personaMapeador,
+            LogginRepositoryPuerto logginRepositoryPuerto) {
+        return new PersonaComandoServicio(personaConsultaServicio,repositorioComando, personaValidador, personaMapeador, logginRepositoryPuerto);
     }
 
     @Bean
-    public PersonaMapeador personaMapeador() {
-        return new PersonaMapeador();
+    public PersonaMapeador personaMapeador(LogginRepositoryPuerto logginRepositoryPuerto) {
+        return new PersonaMapeador(logginRepositoryPuerto);
     }
 
     @Bean
-    public PersonaBusquedaPuerto personaBusquedaPuerto( PersonaRepositorioConsultaPuerto repositorioConsulta) {
-        return new PersonaBusquedaServicio(repositorioConsulta);
+    public PersonaBusquedaPuerto personaBusquedaPuerto( PersonaRepositorioConsultaPuerto repositorioConsulta, PersonaMapeador personaMapeador) {
+        return new PersonaBusquedaServicio(repositorioConsulta, personaMapeador);
+    }
+
+    @Bean
+    public LogginRepositoryPuerto logginRepositoryPuerto(){
+        return new ConsoleLoggingAdapter();
     }
 }
