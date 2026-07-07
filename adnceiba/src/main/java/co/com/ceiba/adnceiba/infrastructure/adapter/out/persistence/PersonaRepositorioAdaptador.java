@@ -9,8 +9,11 @@ import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Component;
 
 import co.com.ceiba.adnceiba.domain.model.Persona;
+import co.com.ceiba.adnceiba.domain.model.PersonaBusquedaAvanzada;
+import co.com.ceiba.adnceiba.domain.port.out.LogginRepositoryPuerto;
 import co.com.ceiba.adnceiba.domain.port.out.PersonaRepositorioComandoPuerto;
 import co.com.ceiba.adnceiba.domain.port.out.PersonaRepositorioConsultaPuerto;
+import co.com.ceiba.adnceiba.infrastructure.utilidades.MensajesLogInfra;
 
 @Component
 public class PersonaRepositorioAdaptador
@@ -20,15 +23,19 @@ public class PersonaRepositorioAdaptador
 
     private final PersonaJpaRepositorio personaJpaRepositorio;
     private final PersonaEntidadMapeador mapeador;
+    private final LogginRepositoryPuerto logginRepositoryPuerto;
 
     public PersonaRepositorioAdaptador(PersonaJpaRepositorio personaJpaRepositorio,
-                                       PersonaEntidadMapeador mapeador) {
+                                       PersonaEntidadMapeador mapeador,
+                                       LogginRepositoryPuerto logginRepositoryPuerto) {
         this.personaJpaRepositorio = personaJpaRepositorio;
         this.mapeador = mapeador;
+        this.logginRepositoryPuerto = logginRepositoryPuerto;
     }
 
     @Override
     public List<Persona> listarOrdenadosPorApellido() {
+        logginRepositoryPuerto.info(MensajesLogInfra.LISTAR_PERSONA);
         return personaJpaRepositorio
                 .findAll(Sort.by(Sort.Direction.ASC, SORTEAR_POR_APELLIDO))
                 .stream()
@@ -38,11 +45,13 @@ public class PersonaRepositorioAdaptador
 
     @Override
     public Optional<Persona> buscarPorId(Long id) {
+        logginRepositoryPuerto.info(MensajesLogInfra.BUACANDO_PERSONA_ID);
         return personaJpaRepositorio.findById(id).map(mapeador::convertirADTO);
     }
 
     @Override
     public boolean existeEmailParaOtroId(String email, Long idExcluido) {
+        logginRepositoryPuerto.info(MensajesLogInfra.CONFIRMANDO_EMAIL);
         return personaJpaRepositorio.existsByEmailAndIdNot(email, idExcluido);
     }
 
@@ -50,19 +59,21 @@ public class PersonaRepositorioAdaptador
     public Persona guardar(Persona persona) {
         PersonaEntidad entidad = mapeador.convertirAEntidad(persona);
         PersonaEntidad guardada = personaJpaRepositorio.save(entidad);
-        //loggingRepository.info("Persona guardad correctamente");
+        logginRepositoryPuerto.info(MensajesLogInfra.PERSISTENCIA_PERSONA,persona.toString());
         return mapeador.convertirADTO(guardada);
     }
 
     @Override
     public void eliminar(Long id) {
+        logginRepositoryPuerto.info(MensajesLogInfra.ELIMINAR_PERSONA);
         personaJpaRepositorio.deleteById(id);
     }
 
     @Override
-    public Page<Persona> busquedaAvanzada(String nombre,String apellido,Integer edad,Pageable pageable) {
+    public Page<Persona> busquedaAvanzada(PersonaBusquedaAvanzada personaBusquedaAvanzada,Pageable pageable) {
+        logginRepositoryPuerto.info(MensajesLogInfra.BUSQUEDA);
         Page<PersonaEntidad> resultado = personaJpaRepositorio
-                .findAll(PersonaSpecification.busquedaAvanzada(nombre,apellido,edad),pageable);
+                .findAll(PersonaSpecification.busquedaAvanzada(personaBusquedaAvanzada),pageable);
         return resultado.map(mapeador::convertirADTO);
     }
 }

@@ -7,6 +7,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
 import co.com.ceiba.adnceiba.domain.model.Persona;
+import co.com.ceiba.adnceiba.domain.model.PersonaBusquedaAvanzada;
 
 public interface PersonaRepositorioConsultaPuerto {
 
@@ -16,5 +17,5 @@ public interface PersonaRepositorioConsultaPuerto {
 
     boolean existeEmailParaOtroId(String email, Long idExcluido);
 
-    Page<Persona> busquedaAvanzada(String nombre, String apellido, Integer edad, Pageable pageable);
+    Page<Persona> busquedaAvanzada(PersonaBusquedaAvanzada personaBusquedaAvanzada, Pageable pageable);
 }

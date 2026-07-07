@@ -4,8 +4,10 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import static org.mockito.Mockito.mock;
 
 import co.com.ceiba.adnceiba.domain.model.Persona;
+import co.com.ceiba.adnceiba.domain.port.out.LogginRepositoryPuerto;
 import static co.com.ceiba.adnceiba.testdatabuilder.PersonaTestDataBuilder.unaPersona;
 
 public class PersonaEntidadMapeadorTest {
@@ -13,10 +15,14 @@ public class PersonaEntidadMapeadorTest {
     private PersonaEntidadMapeador personaEntidadMapeador;
 
     @SuppressWarnings("unused")
+    private LogginRepositoryPuerto logginRepositoryPuerto;
+
+    @SuppressWarnings("unused")
     @BeforeEach
     void setUp() {
-        personaEntidadMapeador = new PersonaEntidadMapeador();
-    }
+        logginRepositoryPuerto = mock(LogginRepositoryPuerto.class);
+        personaEntidadMapeador = new PersonaEntidadMapeador(logginRepositoryPuerto);
+}
 
     private void comparar (Persona persona,PersonaEntidad personaEntidad){
 

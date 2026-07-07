@@ -20,6 +20,8 @@ import co.com.ceiba.adnceiba.domain.model.Persona;
 import co.com.ceiba.adnceiba.domain.port.in.PersonaBusquedaPuerto;
 import co.com.ceiba.adnceiba.domain.port.in.PersonaComandoPuerto;
 import co.com.ceiba.adnceiba.domain.port.in.PersonaConsultaPuerto;
+import co.com.ceiba.adnceiba.domain.port.out.LogginRepositoryPuerto;
+import co.com.ceiba.adnceiba.infrastructure.utilidades.MensajesLogInfra;
 import jakarta.validation.Valid;
 
 @RestController
@@ -30,43 +32,54 @@ public class PersonaController {
     private final PersonaComandoPuerto comandoService;    
     private final PersonaRestMapeador mapeador;
     private final PersonaBusquedaPuerto busquedaService;
+    private final LogginRepositoryPuerto logginRepositoryPuerto;
 
     public PersonaController(PersonaConsultaPuerto consultaService,
                               PersonaComandoPuerto comandoService,
                               PersonaRestMapeador mapeador,
-                              PersonaBusquedaPuerto busquedaService) {
+                              PersonaBusquedaPuerto busquedaService,
+                              LogginRepositoryPuerto loggingRepositoryPuerto) {
         this.consultaService = consultaService;
         this.comandoService = comandoService;
         this.mapeador = mapeador;
         this.busquedaService = busquedaService;
+        this.logginRepositoryPuerto = loggingRepositoryPuerto;
     }
 
     @PostMapping
     public ResponseEntity<PersonaDTO> crearPersona(@Valid @RequestBody PersonaDTO personaDTO) {
+        logginRepositoryPuerto.info(MensajesLogInfra.CREANDO_PERSONA);
         Persona creada = comandoService.crearPersona(mapeador.convertirAEntidad(personaDTO));
+        logginRepositoryPuerto.info(MensajesLogInfra.PERSONA_CREADA);
         return new ResponseEntity<>(mapeador.convertirADTO(creada), HttpStatus.CREATED);
     }
 
     @GetMapping
     public ResponseEntity<List<PersonaDTO>> listarPersonas() {
+        logginRepositoryPuerto.info(MensajesLogInfra.LISTAR_PERSONA);
         return ResponseEntity.ok(consultaService.listarPersonas().stream().map(mapeador::convertirADTO).toList());
     }
 
     @GetMapping("/{id}")
     public ResponseEntity<PersonaDTO> buscarPersonaPorId(@PathVariable Long id) {
+        logginRepositoryPuerto.info(MensajesLogInfra.BUACANDO_PERSONA);
         return ResponseEntity.ok(mapeador.convertirADTO(consultaService.buscarPersonaPorId(id)));
     }
 
     @PutMapping("/{id}")
     public ResponseEntity<PersonaDTO> actualizarPersona(@PathVariable Long id,
                                                         @Valid @RequestBody PersonaDTO personaDTO) {
+        logginRepositoryPuerto.info(MensajesLogInfra.ACTUALIZANDO_PERSONA);
         Persona actualizada = comandoService.actualizarPersona(id, mapeador.convertirAEntidad(personaDTO));
+        logginRepositoryPuerto.info(MensajesLogInfra.PERSONA_ACTUALIZADA);
         return ResponseEntity.ok(mapeador.convertirADTO(actualizada));
     }
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> eliminarPersona(@PathVariable Long id) {
+        logginRepositoryPuerto.info(MensajesLogInfra.ELIMINANDO_PERSONAS);
         comandoService.eliminarPersona(id);
+        logginRepositoryPuerto.info(MensajesLogInfra.PERSONA_ELIMINADA);
         return ResponseEntity.noContent().build();
     }
 
@@ -76,6 +89,8 @@ public class PersonaController {
             @RequestParam(required = false) String apellido,
             @RequestParam(required = false) Integer edad,
             Pageable pageable) {
+        
+        logginRepositoryPuerto.info(MensajesLogInfra.BUACANDO_PERSONA);
 
         Page<PersonaDTO> resultado = busquedaService
             .busquedaAvanzada(nombre, apellido, edad, pageable)
