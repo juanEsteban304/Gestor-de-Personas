@@ -3,11 +3,20 @@ package co.com.ceiba.adnceiba.infrastructure.adapter.in.rest;
 import org.springframework.stereotype.Component;
 
 import co.com.ceiba.adnceiba.domain.model.Persona;
+import co.com.ceiba.adnceiba.domain.port.out.LogginRepositoryPuerto;
+import co.com.ceiba.adnceiba.infrastructure.utilidades.MensajesLogInfra;
 
 @Component
 public class PersonaRestMapeador {
 
+    private final LogginRepositoryPuerto logginRepositoryPuerto;
+
+    public PersonaRestMapeador(LogginRepositoryPuerto logginRepositoryPuerto){
+        this.logginRepositoryPuerto = logginRepositoryPuerto;
+    }
+
     public Persona convertirAEntidad(PersonaDTO dto) {
+        logginRepositoryPuerto.info(MensajesLogInfra.CONVIRTIENDO_PERSONA_A_ENTIDAD);
         return new Persona(
             null,
             dto.getNombre(),
@@ -18,6 +27,7 @@ public class PersonaRestMapeador {
     }
 
     public PersonaDTO convertirADTO(Persona persona) {
+        logginRepositoryPuerto.info(MensajesLogInfra.CONVIRTIENDO_PERSONA_A_DTO);
         return new PersonaDTO(
             persona.getId(),
             persona.getNombre(),
