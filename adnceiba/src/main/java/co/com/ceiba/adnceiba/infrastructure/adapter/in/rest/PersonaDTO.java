@@ -4,31 +4,56 @@ import java.time.LocalDate;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
 
+import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.PastOrPresent;
 import jakarta.validation.constraints.Pattern;
+
+@Schema(
+    name = "Persona",
+    description = "Representa la información de una persona del sistema.")
 public class PersonaDTO {
 
+    @Schema(
+        description = "Identificador único de la persona.",
+        example = "1",
+        accessMode = Schema.AccessMode.READ_ONLY)
     private Long id;
 
+    @Schema(
+        description = "Nombre de la persona.",
+        example = "Juan Esteban",
+        requiredMode = Schema.RequiredMode.REQUIRED)
     @NotBlank(message = "El nombre es obligatorio")
     @Pattern(
         regexp = "^[a-zA-ZáéíóúÁÉÍÓÚñÑ ]+$",
         message = "El nombre solo puede contener letras (a-z, A-z)")
     private String nombre;
 
+    @Schema(
+        description = "Apellido de la persona.",
+        example = "García Castro",
+        requiredMode = Schema.RequiredMode.REQUIRED)
     @NotBlank(message = "El apellido es obligatorio")
     @Pattern(
         regexp = "^[a-zA-ZáéíóúÁÉÍÓÚñÑ ]+$",
         message = "El apellido solo puede contener letras (a-z, A-Z)")
     private String apellido;
 
+    @Schema(
+        description = "Correo electrónico de la persona.",
+        example = "juan.garcia@correo.com",
+        requiredMode = Schema.RequiredMode.REQUIRED)
     @NotBlank(message = "El email no puede estar vacío")
     @Pattern(
         regexp = "^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$",
         message = "El email debe tener un formato válido y sin caracteres especiales")
     private String email;
 
+    @Schema(
+        description = "Fecha de nacimiento de la persona.",
+        example = "2000-05-15",
+        requiredMode = Schema.RequiredMode.REQUIRED)
     @PastOrPresent(message = "La fecha de nacimiento no puede ser futura")
     @JsonFormat(pattern= "yyyy-MM-dd")
     private LocalDate fechaNacimiento;
