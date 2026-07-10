@@ -105,4 +105,10 @@ public class PersonaDTO {
     public void setFechaNacimiento(LocalDate fechaNacimiento) {
         this.fechaNacimiento = fechaNacimiento;
     }
+
+    @Override
+    public String toString() {
+        return "PersonaDTO [id=" + id + ", nombre=" + nombre + ", apellido=" + apellido + ", email=" + email
+                + ", fechaNacimiento=" + fechaNacimiento + "]";
+    }
 }

@@ -15,19 +15,54 @@ public class OpenApiConfiguration {
     private static final String API_VERSION = "1.0.0";
     private static final String API_DESCRIPCION = """
             API REST desarrollada como evidencia del ADN Ceiba.
-            
-            Esta API permite realizar operaciones CRUD sobre personas,
-            búsquedas avanzadas, paginación, ordenamiento y filtros dinámicos
+
+            ---
+            Esta API permite realizar operaciones CRUD sobre personas,búsquedas avanzadas, paginación, ordenamiento y filtros dinámicos
             implementando Arquitectura Hexagonal.
+
+            ---
+            ## Características principales:
+        
+            -> Operaciones CRUD de Personas.
+
+            -> Búsqueda avanzada con filtros dinámicos.
+
+            -> Paginación y ordenamiento.
+
+            -> Arquitectura Hexagonal (Ports & Adapters).
+
+            -> Validaciones de datos.
+
+            -> Documentación interactiva con OpenAPI 3 / Swagger.
+
+            ---
+            ## Tecnologías utilizadas:
+            
+            -> Spring Boot 3.5.11
+
+            -> Spring Web
+
+            -> Spring Data JPA
+
+            -> Jakarta Validation
+
+            -> PostgreSQL
+
+            -> H2 Database (Pruebas)
+
+            -> SpringDoc OpenAPI 2.8.9
+
+            -> SLF4J
+
+            -> JaCoCo 0.8.12
+
+            -> Maven
             """;
 
-    private static final String NOMBRE_CONTACTO = "Juan Esteban García Castro";
+    private static final String NOMBRE_CONTACTO = " Juan Esteban García Castro";
     private static final String EMAIL_CONTACTO = "juan.garcia@ceiba.com";
 
-    private static final String FRAMEWORK = "framework -> spring boot (v3.5.11)";
-    private static final String BD = "postgreSQL";
-    private static final String JAVA = "JAVA 17";
-    private static final String JACOCO = "jacoco-maven-plugin (0.8.12)";
+    private static final String LICENSE = " Software propietario - Uso interno";
 
     @Bean
     public OpenAPI customOpenAPI() {
@@ -37,10 +72,7 @@ public class OpenApiConfiguration {
                 .email(EMAIL_CONTACTO);
 
         License license = new License()
-                .name(FRAMEWORK)
-                .name(BD)
-                .name(JAVA)
-                .name(JACOCO);
+                .name(LICENSE);
 
         Info info = new Info()
                 .title(API_TITULO)

@@ -25,8 +25,8 @@ public class PersonaBeanConfiguration {
     }
 
     @Bean
-    public PersonaConsultaPuerto personaConsultaPuerto(PersonaRepositorioConsultaPuerto repositorioConsulta) {
-        return new PersonaConsultaServicio(repositorioConsulta);
+    public PersonaConsultaPuerto personaConsultaPuerto(PersonaRepositorioConsultaPuerto repositorioConsulta, LogginRepositoryPuerto logging) {
+        return new PersonaConsultaServicio(repositorioConsulta, logging);
     }
 
     @Bean

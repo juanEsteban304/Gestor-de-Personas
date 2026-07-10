@@ -17,7 +17,7 @@ public class PersonaMapeador {
 
     public void actualizarEntidadDesdeDTO(
             Persona personaexistente, Persona personaactualizada) {
-                logginRepositoryPuerto.info(MensajesLogDominio.ACTUALIZANDO_PERSONA_ENTIDAD);
+                logginRepositoryPuerto.info(MensajesLogDominio.ACTUALIZANDO_PERSONA_ENTIDAD,personaactualizada.toString());
         personaexistente.setNombre(personaactualizada.getNombre());
         personaexistente.setApellido(personaactualizada.getApellido());
         personaexistente.setEmail(personaactualizada.getEmail());

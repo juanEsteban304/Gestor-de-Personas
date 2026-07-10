@@ -16,7 +16,7 @@ public class PersonaRestMapeador {
     }
 
     public Persona convertirAEntidad(PersonaDTO dto) {
-        logginRepositoryPuerto.info(MensajesLogInfra.CONVIRTIENDO_PERSONA_A_ENTIDAD);
+        logginRepositoryPuerto.info(MensajesLogInfra.CONVIRTIENDO_PERSONA_A_ENTIDAD, dto.toString());
         return new Persona(
             null,
             dto.getNombre(),
@@ -27,7 +27,7 @@ public class PersonaRestMapeador {
     }
 
     public PersonaDTO convertirADTO(Persona persona) {
-        logginRepositoryPuerto.info(MensajesLogInfra.CONVIRTIENDO_PERSONA_A_DTO);
+        logginRepositoryPuerto.info(MensajesLogInfra.CONVIRTIENDO_PERSONA_A_DTO,persona.toString());
         return new PersonaDTO(
             persona.getId(),
             persona.getNombre(),
