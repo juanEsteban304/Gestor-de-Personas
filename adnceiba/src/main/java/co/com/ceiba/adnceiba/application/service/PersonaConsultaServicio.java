@@ -29,6 +29,7 @@ public class PersonaConsultaServicio implements PersonaConsultaPuerto {
 
     @Override
     public Persona buscarPersonaPorId(Long id) {
+        logging.info(MensajesLogDominio.BUSCANDO_PERSONA_ID, id);
         return repositorioConsulta.buscarPorId(id)
                 .orElseThrow(() -> new DataNotFoundException(MENSAJE_ERROR + id));
     }

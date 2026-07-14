@@ -51,7 +51,7 @@ public class PersonaController implements PersonasAPI {
         this.busquedaService = busquedaService;
         this.logginRepositoryPuerto = loggingRepositoryPuerto;
     }
-    //listo
+    
     @PostMapping
     @Override
     public ResponseEntity<PersonaDTO> crearPersona(@Valid @RequestBody PersonaDTO personaDTO) {
@@ -60,14 +60,14 @@ public class PersonaController implements PersonasAPI {
         logginRepositoryPuerto.info(MensajesLogInfra.PERSONA_CREADA);
         return new ResponseEntity<>(mapeador.convertirADTO(creada), HttpStatus.CREATED);
     }
-    //listo
+    
     @GetMapping
     @Override
     public ResponseEntity<List<PersonaDTO>> listarPersonas() {
         logginRepositoryPuerto.info(MensajesLogInfra.LISTAR_PERSONA_CONTROLADOR);
         return ResponseEntity.ok(consultaService.listarPersonas().stream().map(mapeador::convertirADTO).toList());
     }
-    //listo
+    
     @GetMapping("/{id}")
     @Override
     public ResponseEntity<PersonaDTO> buscarPersonaPorId(@Parameter(description = "Identificador único de la persona",
@@ -75,7 +75,7 @@ public class PersonaController implements PersonasAPI {
         logginRepositoryPuerto.info(MensajesLogInfra.BUACANDO_PERSONA);
         return ResponseEntity.ok(mapeador.convertirADTO(consultaService.buscarPersonaPorId(id)));
     }
-    //listo
+    
     @PutMapping("/{id}")
     @Override
     public ResponseEntity<PersonaDTO> actualizarPersona(@Parameter(description = "Identificador único de la persona",
@@ -87,7 +87,7 @@ public class PersonaController implements PersonasAPI {
         logginRepositoryPuerto.info(MensajesLogInfra.PERSONA_ACTUALIZADA);
         return ResponseEntity.ok(mapeador.convertirADTO(actualizada));
     }
-    //listo
+    
     @DeleteMapping("/{id}")
     @Override
     public ResponseEntity<Void> eliminarPersona(@Parameter(description = "Identificador único de la persona",
@@ -97,7 +97,7 @@ public class PersonaController implements PersonasAPI {
         logginRepositoryPuerto.info(MensajesLogInfra.PERSONA_ELIMINADA);
         return ResponseEntity.noContent().build();
     }
-    //listo
+    
     @GetMapping("/search")
     @Override
     public ResponseEntity<Page<PersonaDTO>> busquedaAvanzada(

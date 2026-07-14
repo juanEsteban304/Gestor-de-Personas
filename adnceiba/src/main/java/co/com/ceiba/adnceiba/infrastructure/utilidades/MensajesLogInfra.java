@@ -8,7 +8,7 @@ public class MensajesLogInfra {
     public static final String PERSONA_CREADA = "Controlador Persona Creada Exitosamente";
     public static final String LISTAR_PERSONA_CONTROLADOR = "Controlador Lista de Personas";
     public static final String LISTAR_PERSONA = "Buscando Lista de Personas";
-    public static final String BUACANDO_PERSONA_ID = "Buscando Persona por ID ";
+    public static final String BUACANDO_PERSONA_ID = "Buscando Persona por ID";
     public static final String BUACANDO_PERSONA = "Controlador Buscando Persona";
     public static final String ACTUALIZANDO_PERSONA = "Controlador Actualizando Persona";
     public static final String PERSONA_ACTUALIZADA = "Controlador Persona Actualizada Correctamente";

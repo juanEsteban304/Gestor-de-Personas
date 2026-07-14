@@ -11,6 +11,7 @@ public class MensajesLogDominio {
     public static final String PERSONA_ELIMINADA = "Persona Eliminada Exitosamente";
     public static final String SERVICIO_LISTAR_PERSONA = "Servicio Listar Personas";
     public static final String ERROR_PERSONA_NO_ENCONTRADA = "Sin Resultados al Buscar la Persona";
+    public static final String BUSCANDO_PERSONA_ID = "Buscando Persona por ID ";
 
     private MensajesLogDominio() {
     }

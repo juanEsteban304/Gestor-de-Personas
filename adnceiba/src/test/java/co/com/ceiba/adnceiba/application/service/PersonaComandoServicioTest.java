@@ -20,7 +20,9 @@ import co.com.ceiba.adnceiba.application.mapeador.PersonaMapeador;
 import co.com.ceiba.adnceiba.domain.exception.DataNotFoundException;
 import co.com.ceiba.adnceiba.domain.exception.EmailException;
 import co.com.ceiba.adnceiba.domain.model.Persona;
+import co.com.ceiba.adnceiba.domain.port.out.LogginRepositoryPuerto;
 import co.com.ceiba.adnceiba.domain.port.out.PersonaRepositorioComandoPuerto;
+import co.com.ceiba.adnceiba.domain.utilidades.MensajesLogDominio;
 import static co.com.ceiba.adnceiba.testdatabuilder.PersonaTestDataBuilder.unaPersona;
 
 @ExtendWith(MockitoExtension.class)
@@ -35,6 +37,8 @@ class PersonaComandoServicioTest {
     private PersonaRepositorioComandoPuerto repositorioComando;
     @Mock
     private PersonaConsultaServicio personaConsultaServicio;
+    @Mock
+    private LogginRepositoryPuerto logginRepositoryPuerto;
     @InjectMocks
     private PersonaComandoServicio personaComandoServicio;
     
@@ -74,6 +78,7 @@ class PersonaComandoServicioTest {
         Persona resultado = personaComandoServicio.crearPersona(persona);
 
         compararResultados(persona, resultado);
+        verify(logginRepositoryPuerto).info(MensajesLogDominio.CREANDO_PERSONA,persona.toString());
         verify(repositorioComando).guardar(any(Persona.class));
         verify(personaValidador).validarEmailUnico(anyString(), anyLong());
     }
@@ -90,6 +95,7 @@ class PersonaComandoServicioTest {
 
         compararResultados(buscarPersonaBD, resultado);
 
+        verify(logginRepositoryPuerto).info(MensajesLogDominio.ACTUALIZANDO_PERSONA, ID_EXISTENTE);
         verify(personaConsultaServicio).buscarPersonaPorId(ID_EXISTENTE);
         verify(personaValidador).validarEmailUnico(EMAIL, ID_EXISTENTE);
         verify(repositorioComando).guardar(any(Persona.class));
@@ -128,6 +134,7 @@ class PersonaComandoServicioTest {
         when(personaConsultaServicio.buscarPersonaPorId(ID_EXISTENTE)).thenReturn((eliminarPersona));
 
         personaComandoServicio.eliminarPersona(ID_EXISTENTE);
+        verify(logginRepositoryPuerto).info(MensajesLogDominio.ELIMINANDO_PERSONA, ID_EXISTENTE);
         verify(repositorioComando).eliminar(ID_EXISTENTE);
     }
     

@@ -47,13 +47,13 @@ public class PersonaRepositorioAdaptador
 
     @Override
     public Optional<Persona> buscarPorId(Long id) {
-        logginRepositoryPuerto.info(MensajesLogInfra.BUACANDO_PERSONA_ID + id);
+        logginRepositoryPuerto.info(MensajesLogInfra.BUACANDO_PERSONA_ID, id);
         return personaJpaRepositorio.findById(id).map(mapeador::convertirADTO);
     }
 
     @Override
     public boolean existeEmailParaOtroId(String email, Long idExcluido) {
-        logginRepositoryPuerto.info(MensajesLogInfra.CONFIRMANDO_EMAIL + email);
+        logginRepositoryPuerto.info(MensajesLogInfra.CONFIRMANDO_EMAIL, email);
         return personaJpaRepositorio.existsByEmailAndIdNot(email, idExcluido);
     }
 
@@ -67,7 +67,7 @@ public class PersonaRepositorioAdaptador
 
     @Override
     public void eliminar(Long id) {
-        logginRepositoryPuerto.info(MensajesLogInfra.ELIMINAR_PERSONA + id);
+        logginRepositoryPuerto.info(MensajesLogInfra.ELIMINAR_PERSONA, id);
         personaJpaRepositorio.deleteById(id);
     }
 
