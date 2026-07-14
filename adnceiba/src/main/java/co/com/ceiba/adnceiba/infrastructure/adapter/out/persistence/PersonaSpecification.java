@@ -29,7 +29,9 @@ public class PersonaSpecification {
                         "%" + personaBusquedaAvanzada.getApellido().toLowerCase() + "%"));
             }
 
+            if (personaBusquedaAvanzada.getFechaInicio() != null && personaBusquedaAvanzada.getFechaFinal() != null){
             predicates.add(builder.between(root.get("fechaNacimiento"), personaBusquedaAvanzada.getFechaInicio(), personaBusquedaAvanzada.getFechaFinal()));
+            }
 
             return builder.and(predicates.toArray(Predicate[]::new));
         };

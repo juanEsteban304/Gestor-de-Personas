@@ -11,13 +11,11 @@ public class ConsoleLoggingAdapter implements LogginRepositoryPuerto {
 
     @Override
     public void info(String mensaje){
-        //System.out.println(mensaje);
         LOGGER.info(mensaje);
     }
 
     @Override
     public void info(String mensaje, String object){
-        //System.out.println(mensaje + object);
         LOGGER.info("{}: {}", mensaje, object);
     }
 

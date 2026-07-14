@@ -33,18 +33,6 @@ public class PersonaRepositorioAdaptador
         this.logginRepositoryPuerto = logginRepositoryPuerto;
     }
 
-    /*
-     * @Override
-     * public List<Persona> listarOrdenadosPorApellido() {
-     * logginRepositoryPuerto.info(MensajesLogInfra.LISTAR_PERSONA);
-     * return personaJpaRepositorio
-     * .findAll(Sort.by(Sort.Direction.ASC, SORTEAR_POR_APELLIDO))
-     * .stream()
-     * .map(mapeador::convertirADTO)
-     * .toList();
-     * }
-     */
-
     @Override
     public List<Persona> listarOrdenadosPorApellido() {
         logginRepositoryPuerto.info(MensajesLogInfra.LISTAR_PERSONA);

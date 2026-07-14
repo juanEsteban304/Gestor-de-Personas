@@ -47,7 +47,16 @@ public class PersonaBusquedaAvanzada {
     public void setFechaFinal(LocalDate fechaFinal) {
         this.fechaFinal = fechaFinal;
     }
-    
-    
-    
+
+    @Override
+    public String toString() {
+        StringBuilder persona = new StringBuilder();
+        persona.append("PersonaBusquedaAvanzada{");
+        persona.append("nombre=").append(nombre);
+        persona.append(", apellido=").append(apellido);
+        persona.append(", fechaInicio=").append(fechaInicio);
+        persona.append(", fechaFinal=").append(fechaFinal);
+        persona.append('}');
+        return persona.toString();
+    }
 }
