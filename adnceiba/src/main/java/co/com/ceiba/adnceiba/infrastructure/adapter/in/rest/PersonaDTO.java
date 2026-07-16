@@ -5,7 +5,9 @@ import java.time.LocalDate;
 import com.fasterxml.jackson.annotation.JsonFormat;
 
 import io.swagger.v3.oas.annotations.media.Schema;
+import jakarta.validation.constraints.AssertTrue;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.PastOrPresent;
 import jakarta.validation.constraints.Pattern;
 
@@ -54,6 +56,10 @@ public class PersonaDTO {
         description = "Fecha de nacimiento de la persona.",
         example = "2000-05-15",
         requiredMode = Schema.RequiredMode.REQUIRED)
+    @AssertTrue(message = "La persona no puede tener más de 100 años") 
+    public boolean isFechaNacimientoValida() { 
+        return fechaNacimiento == null || fechaNacimiento.isAfter(LocalDate.now().minusYears(100));}
+    @NotNull(message = "La fecha de nacimiento es obligatoria")
     @PastOrPresent(message = "La fecha de nacimiento no puede ser futura")
     @JsonFormat(pattern= "yyyy-MM-dd")
     private LocalDate fechaNacimiento;
