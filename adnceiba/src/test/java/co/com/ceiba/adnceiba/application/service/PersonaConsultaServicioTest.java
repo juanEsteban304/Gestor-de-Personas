@@ -18,7 +18,9 @@ import org.mockito.junit.jupiter.MockitoExtension;
 
 import co.com.ceiba.adnceiba.domain.exception.DataNotFoundException;
 import co.com.ceiba.adnceiba.domain.model.Persona;
+import co.com.ceiba.adnceiba.domain.port.out.LogginRepositoryPuerto;
 import co.com.ceiba.adnceiba.domain.port.out.PersonaRepositorioConsultaPuerto;
+import co.com.ceiba.adnceiba.domain.utilidades.MensajesLogDominio;
 import static co.com.ceiba.adnceiba.testdatabuilder.PersonaTestDataBuilder.unaPersona;
 
 @ExtendWith(MockitoExtension.class)
@@ -26,6 +28,8 @@ class PersonaConsultaServicioTest {
 
     @Mock
     private PersonaRepositorioConsultaPuerto repositorioConsulta;
+    @Mock
+    private LogginRepositoryPuerto logginRepositoryPuerto;
     
     @InjectMocks
     private PersonaConsultaServicio personaConsultaServicio;
@@ -62,6 +66,7 @@ class PersonaConsultaServicioTest {
         
         Persona resultado = personaConsultaServicio.buscarPersonaPorId(ID_EXISTENTE);
 
+        verify(logginRepositoryPuerto).info(MensajesLogDominio.BUSCANDO_PERSONA_ID, ID_EXISTENTE);
         compararResultados(personaEsperada, resultado);
     }
 
@@ -86,6 +91,7 @@ class PersonaConsultaServicioTest {
 
         assertNotNull(resultado);
         assertEquals(listaPersona.size(), resultado.size());
+        verify(logginRepositoryPuerto).info(MensajesLogDominio.SERVICIO_LISTAR_PERSONA);
         verify(repositorioConsulta).listarOrdenadosPorApellido();
     }
 
@@ -98,6 +104,7 @@ class PersonaConsultaServicioTest {
         List<Persona> resultado = personaConsultaServicio.listarPersonas();
 
         assertTrue(resultado.isEmpty());
+        verify(logginRepositoryPuerto).info(MensajesLogDominio.SERVICIO_LISTAR_PERSONA);
         verify(repositorioConsulta).listarOrdenadosPorApellido();
     }
 }

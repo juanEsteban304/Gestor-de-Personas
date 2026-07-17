@@ -9,15 +9,25 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.eq;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
+import org.springframework.data.jpa.domain.Specification;
 
 import co.com.ceiba.adnceiba.domain.model.Persona;
+import co.com.ceiba.adnceiba.domain.model.PersonaBusquedaAvanzada;
+import co.com.ceiba.adnceiba.domain.port.out.LogginRepositoryPuerto;
+import co.com.ceiba.adnceiba.infrastructure.utilidades.MensajesLogInfra;
+import static co.com.ceiba.adnceiba.testdatabuilder.PersonaBusquedaAvanzadaTestDataBuilder.unaPersonaBusquedaAvanzada;
 import static co.com.ceiba.adnceiba.testdatabuilder.PersonaTestDataBuilder.unaPersona;
 
 @ExtendWith(MockitoExtension.class)
@@ -27,6 +37,8 @@ public class PersonaRepositorioAdaptadorTest {
     private PersonaJpaRepositorio personaJpaRepositorio;
     @Mock
     private PersonaEntidadMapeador personaEntidadMapeador;
+    @Mock
+    private LogginRepositoryPuerto logginRepositoryPuerto;
     @InjectMocks
     private PersonaRepositorioAdaptador personaRepositorioAdaptador;
 
@@ -55,6 +67,7 @@ public class PersonaRepositorioAdaptadorTest {
         compararResultados(listarPersona.get(0), resultado.get(0));
         compararResultados(listarPersona.get(1), resultado.get(1));
 
+        verify(logginRepositoryPuerto).info(MensajesLogInfra.LISTAR_PERSONA);
         verify(personaJpaRepositorio).findAll(Sort.by(Sort.Direction.ASC, "apellido"));
         verify(personaEntidadMapeador, times(2)).convertirADTO(any(PersonaEntidad.class));
     }
@@ -72,6 +85,7 @@ public class PersonaRepositorioAdaptadorTest {
 
         compararResultados(personaEnBD, resultado.get());
 
+        verify(logginRepositoryPuerto).info(MensajesLogInfra.BUACANDO_PERSONA_ID, ID_EXISTENTE);
         verify(personaJpaRepositorio).findById(ID_EXISTENTE);
         verify(personaEntidadMapeador).convertirADTO(personaEntidad);
     }
@@ -85,6 +99,7 @@ public class PersonaRepositorioAdaptadorTest {
 
         assertTrue(resultado);
 
+        verify(logginRepositoryPuerto).info(MensajesLogInfra.CONFIRMANDO_EMAIL, EMAIL);
         verify(personaJpaRepositorio).existsByEmailAndIdNot(EMAIL, ID_EXISTENTE);
 
     }
@@ -105,6 +120,7 @@ public class PersonaRepositorioAdaptadorTest {
 
         compararResultados(personaGuardada, resultado);
 
+        verify(logginRepositoryPuerto).info(MensajesLogInfra.PERSISTENCIA_PERSONA, persona.toString());
         verify(personaEntidadMapeador).convertirAEntidad(persona);
         verify(personaJpaRepositorio).save(entidad);
         verify(personaEntidadMapeador).convertirADTO(entidadGuardada);
@@ -115,6 +131,29 @@ public class PersonaRepositorioAdaptadorTest {
     void debeEliminarPersona(){
         personaRepositorioAdaptador.eliminar(ID_EXISTENTE);
 
+        verify(logginRepositoryPuerto).info(MensajesLogInfra.ELIMINAR_PERSONA, ID_EXISTENTE);
         verify(personaJpaRepositorio).deleteById(ID_EXISTENTE);
+    }
+
+    @Test
+    @DisplayName("Debe de retornar Busqueda Avanzada Cuando se busque por parametro")
+    void debeRetornarBusquedaAvanzada_CuandoSeSolicite (){
+        PersonaBusquedaAvanzada busqueda = unaPersonaBusquedaAvanzada().build();
+        PersonaEntidad entidad = unaPersona().buildEntidad();
+        Persona persona = unaPersona().build();
+        Pageable pageable = PageRequest.of(0, 10);
+        Page<PersonaEntidad> paginaEntidad = new PageImpl<>(List.of(entidad), pageable, 1);
+
+        when(personaJpaRepositorio.findAll(any(Specification.class), eq(pageable))).thenReturn(paginaEntidad);
+        when(personaEntidadMapeador.convertirADTO(entidad)).thenReturn(persona);
+
+        Page<Persona> resultado = personaRepositorioAdaptador.busquedaAvanzada(busqueda, pageable);
+
+        assertEquals(1, resultado.getTotalElements());
+        verify(logginRepositoryPuerto).info(MensajesLogInfra.BUSQUEDA);
+
+        verify(personaJpaRepositorio).findAll(any(Specification.class), eq(pageable));
+
+        verify(personaEntidadMapeador).convertirADTO(entidad);
     }
 }

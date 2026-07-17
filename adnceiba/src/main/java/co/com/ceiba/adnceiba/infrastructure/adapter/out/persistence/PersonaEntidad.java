@@ -78,4 +78,10 @@ public class PersonaEntidad {
     public void setFechaNacimiento(LocalDate fechaNacimiento) {
         this.fechaNacimiento = fechaNacimiento;
     }
+
+    @Override
+    public String toString() {
+        return "PersonaEntidad [id=" + id + ", nombre=" + nombre + ", apellido=" + apellido + ", email=" + email
+                + ", fechaNacimiento=" + fechaNacimiento + "]";
+    }
 }

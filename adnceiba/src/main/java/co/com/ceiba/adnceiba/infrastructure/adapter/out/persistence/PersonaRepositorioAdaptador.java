@@ -26,8 +26,8 @@ public class PersonaRepositorioAdaptador
     private final LogginRepositoryPuerto logginRepositoryPuerto;
 
     public PersonaRepositorioAdaptador(PersonaJpaRepositorio personaJpaRepositorio,
-                                       PersonaEntidadMapeador mapeador,
-                                       LogginRepositoryPuerto logginRepositoryPuerto) {
+            PersonaEntidadMapeador mapeador,
+            LogginRepositoryPuerto logginRepositoryPuerto) {
         this.personaJpaRepositorio = personaJpaRepositorio;
         this.mapeador = mapeador;
         this.logginRepositoryPuerto = logginRepositoryPuerto;
@@ -36,22 +36,24 @@ public class PersonaRepositorioAdaptador
     @Override
     public List<Persona> listarOrdenadosPorApellido() {
         logginRepositoryPuerto.info(MensajesLogInfra.LISTAR_PERSONA);
-        return personaJpaRepositorio
+        List<Persona> personasEncontradas = personaJpaRepositorio
                 .findAll(Sort.by(Sort.Direction.ASC, SORTEAR_POR_APELLIDO))
                 .stream()
                 .map(mapeador::convertirADTO)
                 .toList();
+        logginRepositoryPuerto.info(MensajesLogInfra.TOTAL_PERSONAS + personasEncontradas.size());
+        return personasEncontradas;
     }
 
     @Override
     public Optional<Persona> buscarPorId(Long id) {
-        logginRepositoryPuerto.info(MensajesLogInfra.BUACANDO_PERSONA_ID);
+        logginRepositoryPuerto.info(MensajesLogInfra.BUACANDO_PERSONA_ID, id);
         return personaJpaRepositorio.findById(id).map(mapeador::convertirADTO);
     }
 
     @Override
     public boolean existeEmailParaOtroId(String email, Long idExcluido) {
-        logginRepositoryPuerto.info(MensajesLogInfra.CONFIRMANDO_EMAIL);
+        logginRepositoryPuerto.info(MensajesLogInfra.CONFIRMANDO_EMAIL, email);
         return personaJpaRepositorio.existsByEmailAndIdNot(email, idExcluido);
     }
 
@@ -59,21 +61,21 @@ public class PersonaRepositorioAdaptador
     public Persona guardar(Persona persona) {
         PersonaEntidad entidad = mapeador.convertirAEntidad(persona);
         PersonaEntidad guardada = personaJpaRepositorio.save(entidad);
-        logginRepositoryPuerto.info(MensajesLogInfra.PERSISTENCIA_PERSONA,persona.toString());
+        logginRepositoryPuerto.info(MensajesLogInfra.PERSISTENCIA_PERSONA, persona.toString());
         return mapeador.convertirADTO(guardada);
     }
 
     @Override
     public void eliminar(Long id) {
-        logginRepositoryPuerto.info(MensajesLogInfra.ELIMINAR_PERSONA);
+        logginRepositoryPuerto.info(MensajesLogInfra.ELIMINAR_PERSONA, id);
         personaJpaRepositorio.deleteById(id);
     }
 
     @Override
-    public Page<Persona> busquedaAvanzada(PersonaBusquedaAvanzada personaBusquedaAvanzada,Pageable pageable) {
+    public Page<Persona> busquedaAvanzada(PersonaBusquedaAvanzada personaBusquedaAvanzada, Pageable pageable) {
         logginRepositoryPuerto.info(MensajesLogInfra.BUSQUEDA);
         Page<PersonaEntidad> resultado = personaJpaRepositorio
-                .findAll(PersonaSpecification.busquedaAvanzada(personaBusquedaAvanzada),pageable);
+                .findAll(PersonaSpecification.busquedaAvanzada(personaBusquedaAvanzada), pageable);
         return resultado.map(mapeador::convertirADTO);
     }
 }

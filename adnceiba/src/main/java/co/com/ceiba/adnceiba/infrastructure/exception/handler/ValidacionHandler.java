@@ -10,7 +10,6 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 import co.com.ceiba.adnceiba.domain.port.out.LogginRepositoryPuerto;
-import co.com.ceiba.adnceiba.infrastructure.utilidades.MensajesLogInfra;
 
 @RestControllerAdvice
 public class ValidacionHandler {
@@ -29,7 +28,7 @@ public class ValidacionHandler {
         ex.getBindingResult().getFieldErrors()
             .forEach(e -> errores.put(
                 e.getField(), e.getDefaultMessage()));
-            logginRepositoryPuerto.error(MensajesLogInfra.ERROR_CON_LA_PETICION);
+            logginRepositoryPuerto.error(ex.getMessage(), ex);
         return ResponseEntity.status(HttpStatus.BAD_REQUEST)
             .body(errores);
     }

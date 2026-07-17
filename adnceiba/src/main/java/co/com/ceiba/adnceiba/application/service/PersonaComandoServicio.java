@@ -32,7 +32,7 @@ public class PersonaComandoServicio implements PersonaComandoPuerto {
         logginRepositoryPuerto.info(MensajesLogDominio.CREANDO_PERSONA,persona.toString());
         personaValidador.validarEmailUnico(persona.getEmail(), 0L);
         Persona personaGuardada = repositorioComando.guardar(persona);
-        logginRepositoryPuerto.info(MensajesLogDominio.PERSONA_CREADA, personaGuardada);
+        logginRepositoryPuerto.info(MensajesLogDominio.PERSONA_CREADA, personaGuardada.toString());
         return personaGuardada;
     }
 
@@ -43,7 +43,7 @@ public class PersonaComandoServicio implements PersonaComandoPuerto {
         personaValidador.validarEmailUnico(personaActualizada.getEmail(), id);
         personaMapeador.actualizarEntidadDesdeDTO(personaExistente , personaActualizada);
         Persona personaGuardada = repositorioComando.guardar(personaExistente);
-        logginRepositoryPuerto.info(MensajesLogDominio.PERSONA_ACTUALIZADA, personaGuardada);
+        logginRepositoryPuerto.info(MensajesLogDominio.PERSONA_ACTUALIZADA, personaGuardada.toString());
         return personaGuardada;
     }
 
