@@ -43,6 +43,7 @@ public class PersonaSpecificationTest {
     private Path<LocalDate> fechaNacimientoPath;
     private static final Integer EDAD = 20;
 
+    @SuppressWarnings({"null","unchecked"})
     @Test
     @DisplayName("Debe construir la especificación cuando solo se envía el nombre")
     void debeConstruirSpecification_CuandoSoloEnvieNombre() {
@@ -67,6 +68,7 @@ public class PersonaSpecificationTest {
         verify(builder).and((Predicate[]) any(Predicate[].class));
     }
 
+    @SuppressWarnings({"null","unchecked"})
     @Test
     @DisplayName("Debe construir la especificación cuando solo se envía el apellido")
     void debeConstruirSpecification_CuandoSoloEnvieApellido() {
@@ -91,6 +93,7 @@ public class PersonaSpecificationTest {
         verify(builder).and((Predicate[]) any(Predicate[].class));
     }
 
+    @SuppressWarnings({"null","unchecked"})
     @Test
     @DisplayName("Debe construir la especificación cuando solo se envía la edad")
     void debeConstruirSpecification_CuandoSoloEnvieEdad() {

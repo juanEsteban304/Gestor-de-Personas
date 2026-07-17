@@ -35,6 +35,8 @@ public class PersonaBusquedaServicioTest {
         private PersonaBusquedaServicio personaBusquedaServicio;
 
         private static final Integer EDAD = 20;
+
+        @SuppressWarnings("null")
         @Test
         @DisplayName("Debe realizar la búsqueda avanzada cuando la edad es nula")
         void debeRealizarBusquedaAvanzada_CuandoEdadEsNula() {
@@ -53,7 +55,7 @@ public class PersonaBusquedaServicioTest {
                 verify(personaRepositorioConsultaPuerto).busquedaAvanzada(busqueda, pageable);
         }
 
-        
+        @SuppressWarnings("null")
         @Test
         @DisplayName("Debe realizar la búsqueda avanzada cuando envie la edad")
         void debeRealizarBusquedaAvanzada_CuandoRecibaEdad() {

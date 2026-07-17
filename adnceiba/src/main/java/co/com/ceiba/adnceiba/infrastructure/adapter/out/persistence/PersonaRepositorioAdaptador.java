@@ -45,6 +45,7 @@ public class PersonaRepositorioAdaptador
         return personasEncontradas;
     }
 
+    @SuppressWarnings("null")
     @Override
     public Optional<Persona> buscarPorId(Long id) {
         logginRepositoryPuerto.info(MensajesLogInfra.BUACANDO_PERSONA_ID, id);
@@ -57,6 +58,7 @@ public class PersonaRepositorioAdaptador
         return personaJpaRepositorio.existsByEmailAndIdNot(email, idExcluido);
     }
 
+    @SuppressWarnings("null")
     @Override
     public Persona guardar(Persona persona) {
         PersonaEntidad entidad = mapeador.convertirAEntidad(persona);
@@ -65,12 +67,14 @@ public class PersonaRepositorioAdaptador
         return mapeador.convertirADTO(guardada);
     }
 
+    @SuppressWarnings("null")
     @Override
     public void eliminar(Long id) {
         logginRepositoryPuerto.info(MensajesLogInfra.ELIMINAR_PERSONA, id);
         personaJpaRepositorio.deleteById(id);
     }
 
+    @SuppressWarnings("null")
     @Override
     public Page<Persona> busquedaAvanzada(PersonaBusquedaAvanzada personaBusquedaAvanzada, Pageable pageable) {
         logginRepositoryPuerto.info(MensajesLogInfra.BUSQUEDA);

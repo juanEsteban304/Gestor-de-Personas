@@ -17,6 +17,7 @@ public abstract class BaseExceptionHandler {
         this.logginRepositoryPuerto = logginRepositoryPuerto;
     }
 
+    @SuppressWarnings("null")
     protected ResponseEntity<Map<String, String>>
             construirRespuestaError(
                 String mensaje, HttpStatus status) {
