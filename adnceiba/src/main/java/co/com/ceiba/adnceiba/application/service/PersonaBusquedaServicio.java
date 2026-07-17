@@ -16,7 +16,8 @@ public class PersonaBusquedaServicio implements PersonaBusquedaPuerto {
     private final PersonaRepositorioConsultaPuerto repositorioConsulta;
     private final PersonaMapeador personaMapeador;
 
-    public PersonaBusquedaServicio(PersonaRepositorioConsultaPuerto repositorioConsulta,PersonaMapeador personaMapeador) {
+    public PersonaBusquedaServicio(PersonaRepositorioConsultaPuerto repositorioConsulta,
+            PersonaMapeador personaMapeador) {
         this.repositorioConsulta = repositorioConsulta;
         this.personaMapeador = personaMapeador;
     }
@@ -30,12 +31,19 @@ public class PersonaBusquedaServicio implements PersonaBusquedaPuerto {
     }
 
     private PersonaBusquedaAvanzada getPersonaBusquedaAvanzada(String nombre, String apellido, Integer edad) {
-        LocalDate fechaActul = LocalDate.now();
-        int anoNacimiento = fechaActul.getYear() - edad;
-        LocalDate fechaInicial = LocalDate.of(anoNacimiento, 01, 01);
-        LocalDate fechaFinal = LocalDate.of(anoNacimiento, fechaActul.getMonthValue(), fechaActul.getDayOfMonth());
 
-        PersonaBusquedaAvanzada personaBusquedaAvanzada = personaMapeador.mapearPersonaBusquedaAvanzada(nombre, apellido, fechaInicial, fechaFinal);
+        LocalDate fechaInicial = null;
+        LocalDate fechaFinal = null;
+
+        if (edad != null) {
+            LocalDate fechaActual = LocalDate.now();
+            int anoNacimiento = fechaActual.getYear() - edad; //2006
+            fechaInicial = LocalDate.of(anoNacimiento - 1, fechaActual.getMonthValue(), fechaActual.getDayOfMonth());// 2006-1 año -> 2005, 2005-07-10
+            fechaFinal = LocalDate.of(anoNacimiento, fechaActual.getMonthValue(), fechaActual.getDayOfMonth());// 2006-07-10
+        }
+
+        PersonaBusquedaAvanzada personaBusquedaAvanzada = personaMapeador.mapearPersonaBusquedaAvanzada(nombre,
+                apellido, fechaInicial, fechaFinal);
         return personaBusquedaAvanzada;
     }
 }

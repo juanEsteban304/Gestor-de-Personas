@@ -7,7 +7,6 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 
 import co.com.ceiba.adnceiba.domain.port.out.LogginRepositoryPuerto;
-import co.com.ceiba.adnceiba.infrastructure.utilidades.MensajesLogInfra;
 
 public abstract class BaseExceptionHandler {
 
@@ -23,7 +22,7 @@ public abstract class BaseExceptionHandler {
                 String mensaje, HttpStatus status) {
         Map<String, String> error = new HashMap<>();
         error.put(CLAVE_ERROR, mensaje);
-        logginRepositoryPuerto.error(MensajesLogInfra.ERROR_CON_LA_PETICION);
+        logginRepositoryPuerto.error(mensaje);
         return ResponseEntity.status(status).body(error);
     }
 }

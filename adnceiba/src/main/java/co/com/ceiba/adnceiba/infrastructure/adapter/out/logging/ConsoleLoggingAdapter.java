@@ -15,7 +15,12 @@ public class ConsoleLoggingAdapter implements LogginRepositoryPuerto {
     }
 
     @Override
-    public void info(String mensaje, Object object){
+    public void info(String mensaje, String object){
+        LOGGER.info("{}: {}", mensaje, object);
+    }
+
+     @Override
+    public void info(String mensaje, Long object){
         LOGGER.info("{}: {}", mensaje, object);
     }
 

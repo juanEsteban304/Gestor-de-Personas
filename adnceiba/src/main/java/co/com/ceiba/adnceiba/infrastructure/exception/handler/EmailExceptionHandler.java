@@ -9,7 +9,6 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 import co.com.ceiba.adnceiba.domain.exception.EmailException;
 import co.com.ceiba.adnceiba.domain.port.out.LogginRepositoryPuerto;
-import co.com.ceiba.adnceiba.infrastructure.utilidades.MensajesLogInfra;
 
 @RestControllerAdvice
 public class EmailExceptionHandler
@@ -22,7 +21,7 @@ public class EmailExceptionHandler
     @ExceptionHandler(EmailException.class)
     public ResponseEntity<Map<String, String>>
             manejar(EmailException ex) {
-                logginRepositoryPuerto.error(MensajesLogInfra.ERROR_CON_LA_PETICION);
+                logginRepositoryPuerto.error(ex.getMessage(), ex);
         return construirRespuestaError(
             ex.getMessage(), HttpStatus.CONFLICT);
     }

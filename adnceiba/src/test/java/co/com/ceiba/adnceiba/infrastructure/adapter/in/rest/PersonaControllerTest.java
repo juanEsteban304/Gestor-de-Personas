@@ -11,6 +11,9 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.MediaType;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
@@ -27,8 +30,11 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import co.com.ceiba.adnceiba.domain.exception.DataNotFoundException;
 import co.com.ceiba.adnceiba.domain.exception.EmailException;
 import co.com.ceiba.adnceiba.domain.model.Persona;
+import co.com.ceiba.adnceiba.domain.port.in.PersonaBusquedaPuerto;
 import co.com.ceiba.adnceiba.domain.port.in.PersonaComandoPuerto;
 import co.com.ceiba.adnceiba.domain.port.in.PersonaConsultaPuerto;
+import co.com.ceiba.adnceiba.domain.port.out.LogginRepositoryPuerto;
+import co.com.ceiba.adnceiba.infrastructure.utilidades.MensajesLogInfra;
 import co.com.ceiba.adnceiba.testdatabuilder.PersonaTestDataBuilder;
 
 @WebMvcTest(PersonaController.class)
@@ -36,19 +42,20 @@ class PersonaControllerTest {
 
     @Autowired
     private MockMvc mockMvc;
-
     @Autowired
     private ObjectMapper objectMapper;
-
     @MockitoBean
     private PersonaConsultaPuerto consultaPuerto;
-
     @MockitoBean
     private PersonaComandoPuerto comandoPuerto;
-
+    @MockitoBean
+    private LogginRepositoryPuerto logginRepositoryPuerto;
+    @MockitoBean
+    private PersonaBusquedaPuerto personaBusquedaPuerto;
     @MockitoBean
     private PersonaRestMapeador mapeador;
 
+    private static final String API_BUSQUEDA_AVANZADA = "/api/personas/search";
     private static final String URL_PERSONAS = "/api/personas";
     private static final String URL_PERSONASID = "/api/personas/{id}";
     private static final Long ID = 1L;
@@ -77,10 +84,10 @@ class PersonaControllerTest {
         response.andExpect(status().isOk());
         validarPersonaDTO(response);
 
+        verify(logginRepositoryPuerto).info(MensajesLogInfra.BUACANDO_PERSONA);
         verify(consultaPuerto).buscarPersonaPorId(ID);
     }
 
-    //@SuppressWarnings("null")
     @Test
     @DisplayName("Debe retornar 201 y el JSON de la persona cuando se crea exitosamente")
     void debeRetornarPersona_cuandoSeCreeExitosamente() throws Exception {
@@ -97,10 +104,10 @@ class PersonaControllerTest {
         response.andExpect(status().isCreated());
         validarPersonaDTO(response);
 
+        verify(logginRepositoryPuerto).info(MensajesLogInfra.PERSONA_CREADA);
         verify(comandoPuerto).crearPersona(any());
     }
 
-    //@SuppressWarnings("null")
     @Test
     @DisplayName("Debe retornar 200 y el JSON de la persona cuando se actualiza exitosamente")
     void debeRetornarPersona_cuandoSeActualice() throws Exception {
@@ -117,6 +124,7 @@ class PersonaControllerTest {
         response.andExpect(status().isOk());
         validarPersonaDTO(response);
 
+        verify(logginRepositoryPuerto).info(MensajesLogInfra.ACTUALIZANDO_PERSONA);
         verify(comandoPuerto).actualizarPersona(eq(ID), any(Persona.class));
     }
 
@@ -145,6 +153,7 @@ class PersonaControllerTest {
         response.andExpect(jsonPath("$[1].id").value(2));
         response.andExpect(jsonPath("$[1].nombre").value("Pedro"));
 
+        verify(logginRepositoryPuerto).info(MensajesLogInfra.LISTAR_PERSONA_CONTROLADOR);
         verify(consultaPuerto).listarPersonas();
     }
 
@@ -156,6 +165,7 @@ class PersonaControllerTest {
         ResultActions response = mockMvc.perform(delete(URL_PERSONASID, ID));
         response.andExpect(status().isNoContent());
 
+        verify(logginRepositoryPuerto).info(MensajesLogInfra.ELIMINANDO_PERSONAS);
         verify(comandoPuerto).eliminarPersona(ID);
     }
 
@@ -171,7 +181,6 @@ class PersonaControllerTest {
         verify(consultaPuerto).buscarPersonaPorId(ID);
     }
 
-    //@SuppressWarnings("null")
     @Test
     @DisplayName("Debe retornar 409 cuando el email ya está en uso al actualizar")
     void debeRetornar409_cuandoEmailDuplicadoEnUpdate() throws Exception {
@@ -191,4 +200,42 @@ class PersonaControllerTest {
 
         verify(comandoPuerto).actualizarPersona(eq(ID), any(Persona.class));
     }
+
+    @Test
+    @DisplayName("Debe retornar 200 y la página de personas cuando la búsqueda avanzada es exitosa")
+    void debeRetornarPagina_cuandoBusquedaAvanzadaEsExitosa() throws Exception {
+        Persona persona = PersonaTestDataBuilder.unaPersona().build();
+        PersonaDTO personaDTO = PersonaTestDataBuilder.unaPersona().buildDTO();
+        Page<Persona> pagina = new PageImpl<>(List.of(persona));
+
+        when(personaBusquedaPuerto.busquedaAvanzada(
+                any(),
+                any(),
+                any(),
+                any(Pageable.class)))
+            .thenReturn(pagina);
+
+        when(mapeador.convertirADTO(persona)).thenReturn(personaDTO);
+
+        ResultActions response = mockMvc.perform(get(API_BUSQUEDA_AVANZADA)
+                    .param("nombre", "Juan")
+                    .param("apellido", "García")
+                    .param("edad", "26"));
+
+        response.andExpect(status().isOk())
+                .andExpect(jsonPath("$.content[0].id").value(1))
+                .andExpect(jsonPath("$.content[0].nombre").value("Juan"))
+                .andExpect(jsonPath("$.content[0].apellido").value("García"))
+                .andExpect(jsonPath("$.content[0].email").value("juan.garcia@ceiba.com.co"))
+                .andExpect(jsonPath("$.totalElements").value(1));
+
+        verify(personaBusquedaPuerto).busquedaAvanzada(
+                any(),
+                any(),
+                any(),
+                any(Pageable.class));
+
+        verify(logginRepositoryPuerto)
+                .info(MensajesLogInfra.BUACANDO_PERSONA);
+}
 }
