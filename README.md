@@ -19,7 +19,7 @@
 - [Arquitectura actual del proyecto](#arquitectura-actual-del-proyecto)
 - [Organización del proyecto](#organización-del-proyecto)
 - [Estructura general](#Estructura-general)
-- [Estructura general](#Diagrama-de-flujo)
+- [Diagrama de flujo](#Diagrama-de-flujo)
 - [Refactorización realizada](#refactorización-realizada)
 - [estrategia de prueba](#estrategia-de-pruebas)
 - [Principios SOLID aplicados](#principios-solid-aplicados)
