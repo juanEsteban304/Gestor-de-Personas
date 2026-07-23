@@ -28,7 +28,6 @@ public class ExcepcionGlobalHandlerTest {
 
     private ExcepcionGlobalHandler excepcionGlobalHandler;
 
-    @SuppressWarnings("unused")
     @BeforeEach
     void setUp() { excepcionGlobalHandler = new ExcepcionGlobalHandler(env, logginRepositoryPuerto);
     }

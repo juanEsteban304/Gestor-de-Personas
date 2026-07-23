@@ -14,10 +14,8 @@ public class PersonaEntidadMapeadorTest {
 
     private PersonaEntidadMapeador personaEntidadMapeador;
 
-    @SuppressWarnings("unused")
     private LogginRepositoryPuerto logginRepositoryPuerto;
 
-    @SuppressWarnings("unused")
     @BeforeEach
     void setUp() {
         logginRepositoryPuerto = mock(LogginRepositoryPuerto.class);

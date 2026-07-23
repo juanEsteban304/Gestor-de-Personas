@@ -104,7 +104,6 @@ public class PersonaRepositorioAdaptadorTest {
 
     }
 
-    @SuppressWarnings("null")
     @Test
     @DisplayName("Debe de guardar persona, cuando se cree")
     void debeGuardarPersona_CuandoSeCree (){

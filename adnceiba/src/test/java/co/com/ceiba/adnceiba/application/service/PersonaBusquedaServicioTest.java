@@ -16,6 +16,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 
 import co.com.ceiba.adnceiba.application.mapeador.PersonaMapeador;
 import co.com.ceiba.adnceiba.domain.model.Persona;
@@ -36,11 +37,10 @@ public class PersonaBusquedaServicioTest {
 
         private static final Integer EDAD = 20;
 
-        @SuppressWarnings("null")
         @Test
         @DisplayName("Debe realizar la búsqueda avanzada cuando la edad es nula")
         void debeRealizarBusquedaAvanzada_CuandoEdadEsNula() {
-                Pageable pageable = PageRequest.of(0, 10);
+                Pageable pageable = PageRequest.of(0, 2, Sort.by("apellido").ascending()) ;
                 PersonaBusquedaAvanzada busqueda = unaPersonaBusquedaAvanzada().build() ;
                 Persona persona = unaPersona().build();
                 Page<Persona> paginaEsperada = new PageImpl<>(List.of(persona));
@@ -48,18 +48,17 @@ public class PersonaBusquedaServicioTest {
                 when(personaMapeador.mapearPersonaBusquedaAvanzada(busqueda.getNombre(),busqueda.getApellido(),busqueda.getFechaInicio(),busqueda.getFechaFinal())).thenReturn(busqueda);
                 when(personaRepositorioConsultaPuerto.busquedaAvanzada(busqueda, pageable)).thenReturn(paginaEsperada);
 
-                Page<Persona> resultado = personaBusquedaServicio.busquedaAvanzada(busqueda.getNombre(),busqueda.getApellido(),null, pageable);
+                Page<Persona> resultado = personaBusquedaServicio.busquedaAvanzada(busqueda.getNombre(),busqueda.getApellido(),null, 0,2,"apellido,asc");
 
                 assertEquals(paginaEsperada, resultado);
                 verify(personaMapeador).mapearPersonaBusquedaAvanzada(busqueda.getNombre(),busqueda.getApellido(),busqueda.getFechaInicio(),busqueda.getFechaFinal());
                 verify(personaRepositorioConsultaPuerto).busquedaAvanzada(busqueda, pageable);
         }
 
-        @SuppressWarnings("null")
         @Test
         @DisplayName("Debe realizar la búsqueda avanzada cuando envie la edad")
         void debeRealizarBusquedaAvanzada_CuandoRecibaEdad() {
-                Pageable pageable = PageRequest.of(0, 10);
+                Pageable pageable = PageRequest.of(0, 2,Sort.by(Sort.Direction.ASC, "apellido"));
                 Persona persona = unaPersona().build();
                 LocalDate fechaActual = LocalDate.now();
                 int anoNacimiento = fechaActual.getYear() - EDAD;
@@ -71,7 +70,7 @@ public class PersonaBusquedaServicioTest {
                 when(personaMapeador.mapearPersonaBusquedaAvanzada(personaBusquedaAvanzada.getNombre(), personaBusquedaAvanzada.getApellido(), fechaInicial, fechaFinal)).thenReturn(personaBusquedaAvanzada);
                 when(personaRepositorioConsultaPuerto.busquedaAvanzada(personaBusquedaAvanzada, pageable)).thenReturn(paginaEsperada);
 
-                Page<Persona> resultado = personaBusquedaServicio.busquedaAvanzada(personaBusquedaAvanzada.getNombre(),personaBusquedaAvanzada.getApellido(),EDAD,pageable);
+                Page<Persona> resultado = personaBusquedaServicio.busquedaAvanzada(personaBusquedaAvanzada.getNombre(),personaBusquedaAvanzada.getApellido(),EDAD,0,2,"apellido,asc");
                 
                 assertEquals(paginaEsperada, resultado);
                 verify(personaMapeador).mapearPersonaBusquedaAvanzada(personaBusquedaAvanzada.getNombre(), personaBusquedaAvanzada.getApellido(), fechaInicial, fechaFinal);

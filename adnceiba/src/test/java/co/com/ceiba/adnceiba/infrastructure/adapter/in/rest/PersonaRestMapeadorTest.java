@@ -14,11 +14,8 @@ import static co.com.ceiba.adnceiba.testdatabuilder.PersonaTestDataBuilder.unaPe
 public class PersonaRestMapeadorTest {
 
     private PersonaRestMapeador personaMapeador;
-
-    @SuppressWarnings("unused")
     private LogginRepositoryPuerto logginRepositoryPuerto;
 
-    @SuppressWarnings("unused")
     @BeforeEach
     void setUp() {
         logginRepositoryPuerto = mock(LogginRepositoryPuerto.class);

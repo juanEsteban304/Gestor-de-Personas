@@ -11,6 +11,7 @@ import co.com.ceiba.adnceiba.domain.port.out.LogginRepositoryPuerto;
 
 public class ExcepcionGlobalHandler {
 
+    private static final String ERROR = "error";
     private static final String ERROR_INTERNO = "Ha ocurrido un error interno del sistema";
     private static final String PROD = "prod";
     private final Environment env;
@@ -31,7 +32,7 @@ public class ExcepcionGlobalHandler {
         }
         
         Map<String, String> error = new java.util.HashMap<>();
-        error.put("error", mensajeRespuesta);
+        error.put(ERROR, mensajeRespuesta);
         logginRepositoryPuerto.error(ex.getMessage(), ex);
         return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(error);
     }

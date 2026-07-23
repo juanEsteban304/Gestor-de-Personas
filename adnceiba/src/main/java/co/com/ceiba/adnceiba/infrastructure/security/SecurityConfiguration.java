@@ -22,7 +22,6 @@ public class SecurityConfiguration {
         this.contentTypeInterceptor = contentTypeInterceptor;
     }
 
-    @SuppressWarnings("null")
     @Bean
     public WebMvcConfigurer corsAndHeadersConfigurer() {
         return new WebMvcConfigurer() {

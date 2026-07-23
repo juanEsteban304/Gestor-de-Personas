@@ -24,7 +24,6 @@ class ContentTypeInterceptorTest {
     private Object handler;
     private PrintWriter printWriter;
 
-    @SuppressWarnings("unused")
     @BeforeEach
     void setUp() throws Exception {
         interceptor = new ContentTypeInterceptor();
@@ -36,7 +35,6 @@ class ContentTypeInterceptorTest {
         printWriter = new PrintWriter(stringWriter);
     }
 
-    @SuppressWarnings("null")
     @Test
     void debePermitirPeticionesGetSinValidarContentType() throws Exception {
         when(request.getMethod()).thenReturn("GET");
@@ -46,7 +44,6 @@ class ContentTypeInterceptorTest {
         assertTrue(resultado, LAS_PETICIONES_GET);
     }
 
-    @SuppressWarnings("null")
     @Test
     void debePermitirPeticionPostConContentTypeJsonValido() throws Exception {
         
@@ -59,7 +56,6 @@ class ContentTypeInterceptorTest {
         assertTrue(resultado, POST_JSON_VALIDO_PASAR);
     }
 
-    @SuppressWarnings("null")
     @Test
     void debeRechazarPeticionPostConContentTypeInvalido() throws Exception {
         when(request.getMethod()).thenReturn("POST");
