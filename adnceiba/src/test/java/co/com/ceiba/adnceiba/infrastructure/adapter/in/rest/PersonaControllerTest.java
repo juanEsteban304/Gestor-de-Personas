@@ -13,7 +13,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
-import org.springframework.data.domain.Pageable;
 import org.springframework.http.MediaType;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
@@ -212,7 +211,9 @@ class PersonaControllerTest {
                 any(),
                 any(),
                 any(),
-                any(Pageable.class)))
+                any(),
+                any(),
+                any()))
             .thenReturn(pagina);
 
         when(mapeador.convertirADTO(persona)).thenReturn(personaDTO);
@@ -220,7 +221,11 @@ class PersonaControllerTest {
         ResultActions response = mockMvc.perform(get(API_BUSQUEDA_AVANZADA)
                     .param("nombre", "Juan")
                     .param("apellido", "García")
-                    .param("edad", "26"));
+                    .param("edad", "26")
+                    .param("page", "0")
+                    .param("size", "2")
+                    .param("sort", "apellido"));
+                    
 
         response.andExpect(status().isOk())
                 .andExpect(jsonPath("$.content[0].id").value(1))
@@ -233,7 +238,9 @@ class PersonaControllerTest {
                 any(),
                 any(),
                 any(),
-                any(Pageable.class));
+                any(),
+                any(),
+                any());
 
         verify(logginRepositoryPuerto)
                 .info(MensajesLogInfra.BUACANDO_PERSONA);

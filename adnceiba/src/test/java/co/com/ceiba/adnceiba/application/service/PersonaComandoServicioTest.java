@@ -29,7 +29,7 @@ import static co.com.ceiba.adnceiba.testdatabuilder.PersonaTestDataBuilder.unaPe
 class PersonaComandoServicioTest {
 
     @Mock
-    @SuppressWarnings("unused")
+    //@SuppressWarnings("unused")
     private PersonaMapeador personaMapeador;
     @Mock
     private PersonaValidador personaValidador;

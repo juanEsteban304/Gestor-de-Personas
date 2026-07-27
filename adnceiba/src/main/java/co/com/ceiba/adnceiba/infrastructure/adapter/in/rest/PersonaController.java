@@ -2,9 +2,7 @@ package co.com.ceiba.adnceiba.infrastructure.adapter.in.rest;
 
 import java.util.List;
 
-import org.springdoc.core.annotations.ParameterObject;
 import org.springframework.data.domain.Page;
-import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -101,18 +99,17 @@ public class PersonaController implements PersonasAPI {
     @GetMapping("/search")
     @Override
     public ResponseEntity<Page<PersonaDTO>> busquedaAvanzada(
-            @Parameter(description = "Filtro por nombre de la persona",example = "Juan")
             @RequestParam(required = false) String nombre,
-            @Parameter(description = "Filtro por apellido de la persona",example = "García")
             @RequestParam(required = false) String apellido,
-            @Parameter(description = "Filtro por edad",example = "30")
-            @RequestParam(required = false) Integer edad,
-            @ParameterObject Pageable pageable) {
+            @RequestParam Integer edad,
+            @RequestParam Integer page,
+            @RequestParam Integer size,
+            @RequestParam String sort){
         
         logginRepositoryPuerto.info(MensajesLogInfra.BUACANDO_PERSONA);
 
         Page<PersonaDTO> resultado = busquedaService
-            .busquedaAvanzada(nombre, apellido, edad, pageable)
+            .busquedaAvanzada(nombre, apellido, edad, page, size, sort)
             .map(mapeador::convertirADTO);
 
         return ResponseEntity.ok(resultado);

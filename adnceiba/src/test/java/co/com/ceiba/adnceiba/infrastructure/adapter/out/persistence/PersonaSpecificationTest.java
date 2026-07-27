@@ -10,6 +10,7 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyString;
 import org.mockito.Mock;
 import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 import org.mockito.junit.jupiter.MockitoExtension;
@@ -41,64 +42,166 @@ public class PersonaSpecificationTest {
     private Path<Object> path;
     @Mock
     private Path<LocalDate> fechaNacimientoPath;
+    
     private static final Integer EDAD = 20;
+    private LocalDate fechaActual = LocalDate.now();
+    private int anoNacimiento = fechaActual.getYear() - EDAD;
+    private LocalDate fechaInicial = LocalDate.of(anoNacimiento -1, fechaActual.getMonthValue(), fechaActual.getDayOfMonth());
+    private LocalDate fechaFinal = LocalDate.of(anoNacimiento, fechaActual.getMonthValue(), fechaActual.getDayOfMonth());
 
+
+    @SuppressWarnings({"null","unchecked", "rawtypes"})
     @Test
-    @DisplayName("Debe construir la especificación cuando solo se envía el nombre")
-    void debeConstruirSpecification_CuandoSoloEnvieNombre() {
+    @DisplayName("Debe construir la especificación cuando se envía el nombre, apellido y edad")
+    void debeConstruirSpecification_CuandoEnvieNombreApellidoEdad() {
         PersonaBusquedaAvanzada busqueda = unaPersonaBusquedaAvanzada()
-                .conApellido(null)
-                .conFechaInicial(null)
-                .conFechaFinal(null)
+                .conFechaInicial(fechaInicial)
+                .conFechaFinal(fechaFinal)
                 .build();
 
         when(root.get("nombre")).thenReturn(path);
+        when(root.get("apellido")).thenReturn(path);
+        when(root.get("fechaNacimiento")).thenReturn((Path) fechaNacimientoPath);
         when(builder.lower(any(Expression.class))).thenReturn(expression);
         when(builder.like(expression, "%" + busqueda.getNombre().toLowerCase() + "%")).thenReturn(predicate);
+        when(builder.like(expression, "%" + busqueda.getApellido().toLowerCase() + "%")).thenReturn(predicate);
+        when(builder.between(fechaNacimientoPath, fechaInicial, fechaFinal)).thenReturn(predicate);
         when(builder.and((Predicate[]) any(Predicate[].class))).thenReturn(predicate);
 
         Specification<PersonaEntidad> specification = PersonaSpecification.busquedaAvanzada(busqueda);
 
-        specification.toPredicate(root, query, builder);
+        Predicate resultado = specification.toPredicate(root, query, builder);
 
+        assertEquals(predicate, resultado);
         verify(root).get("nombre");
-        verify(builder).lower(any(Expression.class));
+        verify(root).get("apellido");
+        verify(root).get("fechaNacimiento");
+        verify(builder, times(2)).lower(any(Expression.class));
         verify(builder).like(expression,"%" + busqueda.getNombre().toLowerCase() + "%");
+        verify(builder).like(expression,"%" + busqueda.getApellido().toLowerCase() + "%");
+        verify(builder).between(fechaNacimientoPath,fechaInicial, fechaFinal);
         verify(builder).and((Predicate[]) any(Predicate[].class));
     }
 
+    @SuppressWarnings({"null","unchecked", "rawtypes"})
     @Test
-    @DisplayName("Debe construir la especificación cuando solo se envía el apellido")
-    void debeConstruirSpecification_CuandoSoloEnvieApellido() {
+    @DisplayName("Debe construir la especificación cuando solo se envía el nombre y edad")
+    void debeConstruirSpecification_CuandoSoloEnvieNombreYEdad() {
+        PersonaBusquedaAvanzada busqueda = unaPersonaBusquedaAvanzada()
+                .conApellido(null)
+                .conFechaInicial(fechaInicial)
+                .conFechaFinal(fechaFinal)
+                .build();
+
+        when(root.get("nombre")).thenReturn(path);
+        when(root.get("fechaNacimiento")).thenReturn((Path) fechaNacimientoPath);
+        when(builder.lower(any(Expression.class))).thenReturn(expression);
+        when(builder.like(expression, "%" + busqueda.getNombre().toLowerCase() + "%")).thenReturn(predicate);
+        when(builder.between(fechaNacimientoPath, fechaInicial, fechaFinal)).thenReturn(predicate);
+        when(builder.and((Predicate[]) any(Predicate[].class))).thenReturn(predicate);
+
+        Specification<PersonaEntidad> specification = PersonaSpecification.busquedaAvanzada(busqueda);
+
+        Predicate resultado = specification.toPredicate(root, query, builder);
+
+        assertEquals(predicate, resultado);
+        verify(root).get("nombre");
+        verify(root).get("fechaNacimiento");
+        verify(builder).lower(any(Expression.class));
+        verify(builder).like(expression,"%" + busqueda.getNombre().toLowerCase() + "%");
+        verify(builder).between(fechaNacimientoPath,fechaInicial, fechaFinal);
+        verify(builder).and((Predicate[]) any(Predicate[].class));
+    }
+
+    @SuppressWarnings({"null","unchecked", "rawtypes"})
+    @Test
+    @DisplayName("No debe agregar el filtro de nombre cuando el nombre está vacío")
+    void noDebeAgregarFiltroNombre_CuandoNombreEstaVacio() {
+        PersonaBusquedaAvanzada busqueda = unaPersonaBusquedaAvanzada()
+                .conNombre("")
+                .conApellido(null)
+                .conFechaInicial(fechaInicial)
+                .conFechaFinal(fechaFinal)
+                .build();
+
+        when(root.get("fechaNacimiento")).thenReturn((Path) fechaNacimientoPath);
+        when(builder.between(fechaNacimientoPath, fechaInicial, fechaFinal)).thenReturn(predicate);
+        when(builder.and((Predicate[]) any(Predicate[].class))).thenReturn(predicate);
+
+        Specification<PersonaEntidad> specification = PersonaSpecification.busquedaAvanzada(busqueda);
+
+        Predicate resultado = specification.toPredicate(root, query, builder);
+
+        assertEquals(predicate, resultado);
+        verify(root, never()).get("nombre");
+        verify(root).get("fechaNacimiento");
+        verify(builder, never()).like(expression,"%" + busqueda.getNombre().toLowerCase() + "%");
+        verify(builder).between(fechaNacimientoPath,fechaInicial, fechaFinal);
+        verify(builder).and((Predicate[]) any(Predicate[].class));
+    }
+
+
+    @SuppressWarnings({"null","unchecked", "rawtypes"})
+    @Test
+    @DisplayName("Debe construir la especificación cuando solo se envía el apellido y edad")
+    void debeConstruirSpecification_CuandoSoloEnvieApellidoYEdad() {
         PersonaBusquedaAvanzada busqueda = unaPersonaBusquedaAvanzada()
                 .conNombre(null)
-                .conFechaInicial(null)
-                .conFechaFinal(null)
+                .conFechaInicial(fechaInicial)
+                .conFechaFinal(fechaFinal)
                 .build();
 
         when(root.get("apellido")).thenReturn(path);
+        when(root.get("fechaNacimiento")).thenReturn((Path) fechaNacimientoPath);
         when(builder.lower(any(Expression.class))).thenReturn(expression);
         when(builder.like(expression, "%" + busqueda.getApellido().toLowerCase() + "%")).thenReturn(predicate);
+        when(builder.between(fechaNacimientoPath, fechaInicial, fechaFinal)).thenReturn(predicate);
         when(builder.and((Predicate[]) any(Predicate[].class))).thenReturn(predicate);
 
         Specification<PersonaEntidad> specification = PersonaSpecification.busquedaAvanzada(busqueda);
 
-        specification.toPredicate(root, query, builder);
+        Predicate resultado = specification.toPredicate(root, query, builder);
 
+        assertEquals(predicate, resultado);
         verify(root).get("apellido");
+        verify(root).get("fechaNacimiento");
         verify(builder).lower(any(Expression.class));
         verify(builder).like(expression,"%" + busqueda.getApellido().toLowerCase() + "%");
+        verify(builder).between(fechaNacimientoPath,fechaInicial, fechaFinal);
         verify(builder).and((Predicate[]) any(Predicate[].class));
     }
 
+    @SuppressWarnings({"null","unchecked", "rawtypes"})
+    @Test
+    @DisplayName("No debe agregar el filtro de apellido cuando el apellido está vacío")
+    void noDebeAgregarFiltroApellido_CuandoApellidoEstaVacio() {
+        PersonaBusquedaAvanzada busqueda = unaPersonaBusquedaAvanzada()
+                .conNombre(null)
+                .conApellido("")
+                .conFechaInicial(fechaInicial)
+                .conFechaFinal(fechaFinal)
+                .build();
+
+        when(root.get("fechaNacimiento")).thenReturn((Path) fechaNacimientoPath);
+        when(builder.between(fechaNacimientoPath, fechaInicial, fechaFinal)).thenReturn(predicate);
+        when(builder.and((Predicate[]) any(Predicate[].class))).thenReturn(predicate);
+
+        Specification<PersonaEntidad> specification = PersonaSpecification.busquedaAvanzada(busqueda);
+
+        Predicate resultado = specification.toPredicate(root, query, builder);
+
+        assertEquals(predicate, resultado);
+        verify(root, never()).get("apellido");
+        verify(root).get("fechaNacimiento");
+        verify(builder, never()).like(expression,"%" + busqueda.getApellido().toLowerCase() + "%");
+        verify(builder).between(fechaNacimientoPath,fechaInicial, fechaFinal);
+        verify(builder).and((Predicate[]) any(Predicate[].class));
+    }
+
+    @SuppressWarnings({"null","unchecked", "rawtypes"})
     @Test
     @DisplayName("Debe construir la especificación cuando solo se envía la edad")
     void debeConstruirSpecification_CuandoSoloEnvieEdad() {
-
-        LocalDate fechaActual = LocalDate.now();
-        int anoNacimiento = fechaActual.getYear() - EDAD;
-        LocalDate fechaInicial = LocalDate.of(anoNacimiento -1, fechaActual.getMonthValue(), fechaActual.getDayOfMonth());
-        LocalDate fechaFinal = LocalDate.of(anoNacimiento, fechaActual.getMonthValue(), fechaActual.getDayOfMonth());
         PersonaBusquedaAvanzada busqueda = unaPersonaBusquedaAvanzada()
                 .conApellido(null)
                 .conNombre(null)
@@ -119,5 +222,47 @@ public class PersonaSpecificationTest {
         verify(builder).between(fechaNacimientoPath, fechaInicial, fechaFinal);
         verify(builder).and(any(Predicate[].class));
         verify(builder, never()).like(any(), anyString());
+    }
+
+    @Test
+    @DisplayName("No debe agregar el filtro de edad cuando la fecha inicial es nula")
+    void noDebeAgregarFiltroEdad_CuandoFechaInicialEsNula() {
+
+        PersonaBusquedaAvanzada busqueda = unaPersonaBusquedaAvanzada()
+                .conFechaInicial(null)
+                .conFechaFinal(fechaFinal)
+                .build();
+
+        when(builder.and((Predicate[]) any(Predicate[].class))).thenReturn(predicate);
+
+        Specification<PersonaEntidad> specification = PersonaSpecification.busquedaAvanzada(busqueda);
+
+        Predicate resultado = specification.toPredicate(root, query, builder);
+
+        assertEquals(predicate, resultado);
+        verify(root, never()).get("fechaNacimiento");
+        verify(builder, never()).between(fechaNacimientoPath,fechaInicial, fechaFinal);
+        verify(builder).and((Predicate[]) any(Predicate[].class));
+    }
+
+    @Test
+    @DisplayName("No debe agregar el filtro de edad cuando la fecha final es nula")
+    void noDebeAgregarFiltroEdad_CuandoFechaFinalEsNula() {
+
+        PersonaBusquedaAvanzada busqueda = unaPersonaBusquedaAvanzada()
+                .conFechaInicial(fechaInicial)
+                .conFechaFinal(null)
+                .build();
+
+        when(builder.and((Predicate[]) any(Predicate[].class))).thenReturn(predicate);
+
+        Specification<PersonaEntidad> specification = PersonaSpecification.busquedaAvanzada(busqueda);
+
+        Predicate resultado = specification.toPredicate(root, query, builder);
+
+        assertEquals(predicate, resultado);
+        verify(root, never()).get("fechaNacimiento");
+        verify(builder, never()).between(fechaNacimientoPath,fechaInicial, fechaFinal);
+        verify(builder).and((Predicate[]) any(Predicate[].class));
     }
 }

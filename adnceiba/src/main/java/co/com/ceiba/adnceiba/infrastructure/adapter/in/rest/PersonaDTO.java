@@ -3,6 +3,7 @@ package co.com.ceiba.adnceiba.infrastructure.adapter.in.rest;
 import java.time.LocalDate;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.AssertTrue;
@@ -56,7 +57,8 @@ public class PersonaDTO {
         description = "Fecha de nacimiento de la persona.",
         example = "2000-05-15",
         requiredMode = Schema.RequiredMode.REQUIRED)
-    @AssertTrue(message = "La persona no puede tener más de 100 años") 
+    @AssertTrue(message = "La persona no puede tener más de 100 años")
+    @JsonIgnore
     public boolean isFechaNacimientoValida() { 
         return fechaNacimiento == null || fechaNacimiento.isAfter(LocalDate.now().minusYears(100));}
     @NotNull(message = "La fecha de nacimiento es obligatoria")
