@@ -1,11 +1,10 @@
 <p align="center">
-  <img src="https://private-user-images.githubusercontent.com/233952072/622898237-7a246a5a-a2cc-4693-b493-f5b0963e5b8e.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3ODQyMzQwOTgsIm5iZiI6MTc4NDIzMzc5OCwicGF0aCI6Ii8yMzM5NTIwNzIvNjIyODk4MjM3LTdhMjQ2YTVhLWEyY2MtNDY5My1iNDkzLWY1YjA5NjNlNWI4ZS5wbmc_WC1BbXotQWxnb3JpdGhtPUFXUzQtSE1BQy1TSEEyNTYmWC1BbXotQ3JlZGVudGlhbD1BS0lBVkNPRFlMU0E1M1BRSzRaQSUyRjIwMjYwNzE2JTJGdXMtZWFzdC0xJTJGczMlMkZhd3M0X3JlcXVlc3QmWC1BbXotRGF0ZT0yMDI2MDcxNlQyMDI5NThaJlgtQW16LUV4cGlyZXM9MzAwJlgtQW16LVNpZ25hdHVyZT04ZjM1MGM0ZmMwZmNhZmU5ODViZTg0OWM2NTY3NDVlMjcwNWIzNjhkZmMyYTgyYWExNzM1ZDQ1YTc1NzJhNzhkJlgtQW16LVNpZ25lZEhlYWRlcnM9aG9zdCZyZXNwb25zZS1jb250ZW50LXR5cGU9aW1hZ2UlMkZwbmcifQ.c4W9swGvspOcqiztjs1JOLgAwsl1irqoaIHhRi659OA" width="100%">
+  <img src="https://private-user-images.githubusercontent.com/233952072/622898237-7a246a5a-a2cc-4693-b493-f5b0963e5b8e.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3ODQ4NTAwNDUsIm5iZiI6MTc4NDg0OTc0NSwicGF0aCI6Ii8yMzM5NTIwNzIvNjIyODk4MjM3LTdhMjQ2YTVhLWEyY2MtNDY5My1iNDkzLWY1YjA5NjNlNWI4ZS5wbmc_WC1BbXotQWxnb3JpdGhtPUFXUzQtSE1BQy1TSEEyNTYmWC1BbXotQ3JlZGVudGlhbD1BS0lBVkNPRFlMU0E1M1BRSzRaQSUyRjIwMjYwNzIzJTJGdXMtZWFzdC0xJTJGczMlMkZhd3M0X3JlcXVlc3QmWC1BbXotRGF0ZT0yMDI2MDcyM1QyMzM1NDVaJlgtQW16LUV4cGlyZXM9MzAwJlgtQW16LVNpZ25hdHVyZT0xYmU1ZDFhOWIyZWRiMzkzOWE1ZmMyYTZlMGM4ZTVkYzVlYmI1MmY1NWJiYzZlY2QyY2U3ZTQzMzcwNjY0YWRjJlgtQW16LVNpZ25lZEhlYWRlcnM9aG9zdCZyZXNwb25zZS1jb250ZW50LXR5cGU9aW1hZ2UlMkZwbmcifQ.5bLc21VeFn0v_nuC5Lt01pB8LZStrVUhEM7Y1Byysm8" width="100%">
 </p>
 
 ---
 # ADN Ceiba - API Gestión de Personas
 
----
 
 # Índice
 
@@ -19,9 +18,12 @@
 - [Logging](#logging)
 - [Arquitectura actual del proyecto](#arquitectura-actual-del-proyecto)
 - [Organización del proyecto](#organización-del-proyecto)
+- [Estructura general](#Estructura-general)
+- [Diagrama de flujo](#Diagrama-de-flujo)
 - [Refactorización realizada](#refactorización-realizada)
 - [estrategia de prueba](#estrategia-de-pruebas)
 - [Principios SOLID aplicados](#principios-solid-aplicados)
+- [Ejecución con Docker y Arquitectura de Red](#-ejecución-con-docker-y-arquitectura-de-red)
 - [Historia del proyecto](#historia-del-proyecto)
 - [Estrategia de Seguridad](#estrategia-de-seguridad)
 - [Arquitectura y decisiones de diseño Antiguo](#arquitectura-y-decisiones-de-diseño-antiguo)
@@ -34,9 +36,9 @@ Este proyecto consiste en una API REST desarrollada con Spring Boot para gestion
 
 La aplicación permite realizar operaciones CRUD (Crear, Consultar, Actualizar y Eliminar) sobre personas mediante endpoints HTTP, implementando reglas de negocio, validaciones, búsqueda avanzada, documentación de la API y manejo centralizado de excepciones.
 
-Durante las primeras etapas del desarrollo, el proyecto estuvo organizado mediante una arquitectura por capas tradicional (Controller → Service → Repository). Posteriormente se realizó una Migración completa hacia una **Arquitectura Hexagonal (Ports & Adapters)** con el objetivo de mejorar la mantenibilidad, escalabilidad, desacoplamiento y facilidad para realizar pruebas unitarias.
+Durante las primeras etapas del desarrollo, el proyecto estuvo organizado mediante una arquitectura por N capas tradicional (Controller → Service → Repository). Posteriormente se realizó una Migración completa hacia una **Arquitectura Hexagonal (Ports & Adapters)** con el objetivo de mejorar la mantenibilidad, escalabilidad, desacoplamiento y facilidad para realizar pruebas unitarias.
 
-Como parte de la evolución del proyecto también se incorporaron mecanismos de seguridad y calidad del software, aplicando validaciones mediante **Jakarta Bean Validation**, sanitización de datos para prevenir ataques **XSS**, una estrategia global de manejo de excepciones con registro de errores (Logging), consultas dinámicas utilizando **Spring Data JPA Specifications**, documentación interactiva mediante **Swagger/OpenAPI** y una estrategia de pruebas unitarias con **JUnit 5** y **Mockito**, alcanzando una cobertura superior al **85%**.
+Como parte de la evolución del proyecto también se incorporaron mecanismos de seguridad y calidad del software, aplicando validaciones mediante **Jakarta Bean Validation**, sanitización de datos para prevenir ataques **XSS**, una estrategia global de manejo de excepciones con registro de errores (Logging), consultas dinámicas utilizando **Spring Data JPA Specifications**, documentación interactiva mediante **Swagger/OpenAPI** y una estrategia de pruebas unitarias con **JUnit 5** y **Mockito**.
 
 Además, durante todo el desarrollo se aplicaron principios **SOLID**, una clara separación entre la lógica de negocio, la infraestructura y los puntos de entrada del sistema, siguiendo buenas prácticas de diseño orientadas a construir una aplicación desacoplada, mantenible y preparada para futuros cambios tecnológicos.
 
@@ -50,7 +52,7 @@ Además, durante todo el desarrollo se aplicaron principios **SOLID**, una clara
 
 ## Framework
 
-- Spring Boot 3
+- Spring Boot (v3.5.11)
 - Spring Web
 - Spring Data JPA
 - Jakarta Bean Validation
@@ -62,6 +64,11 @@ Además, durante todo el desarrollo se aplicaron principios **SOLID**, una clara
 
 - PostgreSQL
 - H2
+
+## Contenedorización y Despliegue
+
+- **Docker:** Para el empaquetamiento y aislamiento de la aplicación en contenedores ligeros mediante imágenes Multi-Stage Build.
+- **Docker Compose:** Para la orquestación, gestión de dependencias entre servicios (App + PostgreSQL), volúmenes persistentes y redes virtuales.
 
 ## Documentación de la API
 
@@ -93,6 +100,7 @@ Además, durante todo el desarrollo se aplicaron principios **SOLID**, una clara
 - Maven instalado
 - PostgreSQL configurado
 - Git instalado
+- Docker instalado (con integración WSL 2 activa)
 
 ---
 
@@ -105,8 +113,14 @@ git clone https://github.com/jonatnmg/mentoriaceiba.git
 
 La aplicación quedará disponible en:
 
+IDE (VSCode)
 ```text
 http://localhost:8080
+```
+
+Docker
+```text
+http://localhost:8081
 ```
 
 ---
@@ -171,7 +185,10 @@ Actualmente se soportan los siguientes filtros:
 
 - Nombre.
 - Apellido.
-- Edad.
+- Edad (Obligatorio).
+- page (Obligatorio).
+- size (Obligatorio).
+- sort (Obligatorio).
 
 Esta implementación facilita la escalabilidad del proyecto, ya que nuevos criterios de búsqueda pueden incorporarse sin modificar la estructura principal de las consultas.
 
@@ -208,6 +225,7 @@ El sistema registra automáticamente los principales eventos de la aplicación, 
 - Registro de excepciones y errores inesperados.
 
 La implementación mediante un **Puerto de Salida (Output Port)** permite sustituir fácilmente la tecnología de logging sin afectar la lógica de negocio, favoreciendo el desacoplamiento, la mantenibilidad y el cumplimiento de los principios SOLID.
+
 ---
 
 # Arquitectura actual del proyecto
@@ -279,47 +297,560 @@ La adopción de esta arquitectura permitió:
 
 ---
 
-## Estructura general
+# Estructura general
+
+## Diagrama de flujo
+
+<p align="center">
+  <img src="https://private-user-images.githubusercontent.com/233952072/626005511-f48fa956-76ad-4d79-a3db-0d78c910fea8.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3ODQ4NDkxMzgsIm5iZiI6MTc4NDg0ODgzOCwicGF0aCI6Ii8yMzM5NTIwNzIvNjI2MDA1NTExLWY0OGZhOTU2LTc2YWQtNGQ3OS1hM2RiLTBkNzhjOTEwZmVhOC5wbmc_WC1BbXotQWxnb3JpdGhtPUFXUzQtSE1BQy1TSEEyNTYmWC1BbXotQ3JlZGVudGlhbD1BS0lBVkNPRFlMU0E1M1BRSzRaQSUyRjIwMjYwNzIzJTJGdXMtZWFzdC0xJTJGczMlMkZhd3M0X3JlcXVlc3QmWC1BbXotRGF0ZT0yMDI2MDcyM1QyMzIwMzhaJlgtQW16LUV4cGlyZXM9MzAwJlgtQW16LVNpZ25hdHVyZT1lMDRiZjEyNzEyMDgyNmJiNzcyNzZkOGFkNjExN2RkNGNmYjU3MjFhYjYwMTQyNWE5YTYzNTAyOGRjNmUwYzcxJlgtQW16LVNpZ25lZEhlYWRlcnM9aG9zdCZyZXNwb25zZS1jb250ZW50LXR5cGU9aW1hZ2UlMkZwbmcifQ.2szVTiV1ZQS6BxzXbizY9jiaKyrn3H42mt4PmNNj6JI" width="100%">
+
+</p>
+
+---
+
+## Flujo general de una petición
+
+La aplicación implementa una arquitectura hexagonal basada en el patrón **Ports and Adapters**, separando claramente la lógica de negocio, los casos de uso y los detalles externos como HTTP, JPA y PostgreSQL.
+
+El flujo general de una petición es el siguiente:
 
 ```text
-                           Cliente
-                              │
-                              ▼
-                  ┌────────────────────────┐
-                  │      Controller        │
-                  │ (Adaptador de entrada) │
-                  └───────────┬────────────┘
-                              │
-                              ▼
-                  ┌────────────────────────┐
-                  │    Puerto de Entrada   │
-                  │      (Input Port)      │
-                  └───────────┬────────────┘
-                              │
-                              ▼
-                  ┌────────────────────────┐
-                  │  Servicio Aplicación   │
-                  │   (Application Layer)  │
-                  └───────────┬────────────┘
-                              │
-                 ┌────────────┴────────────┐
-                 ▼                         ▼
-        ┌─────────────────┐      ┌─────────────────┐
-        │     Dominio     │      │ Puerto Salida   │
-        │ (Models/Rules)  │      │ (Output Port)   │
-        └─────────────────┘      └────────┬────────┘
-                                          │
-                                          ▼
-                             ┌────────────────────────┐
-                             │ Adaptador Persistencia │
-                             │  (Adapter Outbound)    │
-                             └───────────┬────────────┘
-                                         │
-                                         ▼
-                                 ┌────────────────┐
-                                 │ PostgreSQL/JPA │
-                                 └────────────────┘
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                              CLIENTE                                         │
+│                   Frontend / Postman / Swagger                       │
+└──────────────────────────────────┬───────────────────────────────────────────┘
+                                   │
+                                   │ HTTP Request
+                                   ▼
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                    ADAPTADOR DE ENTRADA - REST                               │
+│                                                                              │
+│  PersonaController                                                           │
+│  ├── Recibe la petición HTTP                                                │
+│  ├── Obtiene los parámetros de la solicitud                                 │
+│  ├── Valida los datos de entrada                                            │
+│  └── Convierte DTOs a modelos de dominio                                    │
+└──────────────────────────────────┬───────────────────────────────────────────┘
+                                   │
+                                   ▼
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                              INPUT PORT                                      │
+│                                                                              │
+│  PersonaComandoPuerto                                                       │
+│  ├── Crear persona                                                          │
+│  ├── Actualizar persona                                                     │
+│  └── Eliminar persona                                                       │
+│                                                                              │
+│  PersonaConsultaPuerto                                                      │
+│  ├── Buscar persona por ID                                                  │
+│  ├── Listar personas                                                        │
+│  └── Realizar búsqueda avanzada                                             │
+└──────────────────────────────────┬───────────────────────────────────────────┘
+                                   │
+                                   ▼
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                                 Servicios                                    │
+│                                                                              │
+│  PersonaComandoServicio                                                     │
+│  PersonaConsultaServicio                                                    │
+│                                                                              │
+│  Responsabilidades:                                                         │
+│  ├── Ejecutar los casos de uso                                              │
+│  ├── Aplicar reglas de negocio                                              │
+│  ├── Coordinar validaciones                                                 │
+│  ├── Utilizar mapeadores                                                     │
+│  └── Comunicarse únicamente mediante puertos                                │
+└──────────────────────────────┬───────────────────────────────────────────────┘
+                               │
+                 ┌─────────────┴─────────────┐
+                 │                           │
+                 ▼                           ▼
+┌──────────────────────────────┐   ┌───────────────────────────────────────────┐
+│           DOMAIN             │   │              OUTPUT PORTS                  │
+│                              │   │                                           │
+│  Persona                     │   │ PersonaRepositorioConsultaPuerto         │
+│  PersonaBusquedaAvanzada     │   │ ├── Buscar por ID                        │
+│                              │   │ ├── Listar personas                      │
+│  Reglas de negocio           │   │ └── Buscar por filtros                   │
+│  Excepciones de dominio      │   │                                           │
+│                              │   │ PersonaRepositorioComandoPuerto          │
+│                              │   │ ├── Guardar                               │
+│                              │   │ ├── Actualizar                            │
+│                              │   │ └── Eliminar                             │
+└──────────────────────────────┘   └──────────────────┬────────────────────────┘
+                                                       │
+                                                       ▼
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                  ADAPTADORES DE SALIDA - PERSISTENCIA                        │
+│                                                                              │
+│  PersonaRepositorioAdaptador                                                │
+│  ├── Implementa los puertos de salida                                       │
+│  ├── Convierte modelos de dominio a entidades JPA                           │
+│  ├── Utiliza PersonaJpaRepositorio                                          │
+│  ├── Utiliza PersonaSpecification para búsquedas avanzadas                  │
+│  └── Convierte entidades JPA nuevamente a modelos de dominio                │
+└──────────────────────────────────┬───────────────────────────────────────────┘
+                                   │
+                                   ▼
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                              JPA / ORM                                       │
+│                                                                              │
+│  PersonaJpaRepositorio                                                      │
+│  PersonaEntidad                                                             │
+│                                                                              │
+│  Responsable de la comunicación con la base de datos                        │
+└──────────────────────────────────┬───────────────────────────────────────────┘
+                                   │
+                                   ▼
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                              PostgreSQL                                      │
+└──────────────────────────────────────────────────────────────────────────────┘
 ```
+---
+
+### Flujo detallado
+
+#### 1. El cliente realiza una petición
+
+El cliente realiza una petición HTTP a uno de los endpoints expuestos por `PersonaController`.
+
+Ejemplo:
+
+```text
+POST /personas
+GET  /personas/{id}
+GET  /personas
+PUT  /personas/{id}
+DELETE /personas/{id}
+```
+
+---
+
+#### 2. El Controller recibe la petición
+
+El `PersonaController` funciona como un **adaptador de entrada**.
+
+Su responsabilidad es:
+
+* Recibir la petición HTTP.
+* Obtener los parámetros, DTOs o cuerpos de la solicitud.
+* Delegar la operación al puerto de entrada correspondiente.
+* Convertir la respuesta del dominio al formato HTTP esperado.
+
+El Controller no debe contener la lógica principal del negocio.
+
+```text
+HTTP Request
+     │
+     ▼
+PersonaController
+     │
+     ▼
+Input Port
+```
+
+---
+
+#### 3. Se ejecuta la validación de entrada
+
+Antes de ejecutar el caso de uso, se pueden aplicar validaciones sobre los datos recibidos.
+
+Por ejemplo:
+
+```text
+Request
+   │
+   ▼
+Validaciones de entrada
+   │
+   ├── Datos obligatorios
+   ├── Formato del email
+   ├── Sanitización de datos
+   └── Validaciones Bean Validation
+```
+
+Si ocurre un error, los `Exception Handlers` transforman la excepción en una respuesta HTTP adecuada.
+
+```text
+Excepción
+    │
+    ▼
+Exception Handler
+    │
+    ▼
+ResponseEntity
+    │
+    ▼
+HTTP 400 / 404 / 409 / 500
+```
+
+---
+
+#### 4. El Controller utiliza un Input Port
+
+El Controller no conoce directamente la implementación concreta del servicio.
+
+En su lugar, depende de un puerto de entrada:
+
+```text
+PersonaController
+        │
+        ▼
+PersonaComandoPuerto
+        │
+        ▼
+PersonaComandoServicio
+```
+
+Para consultas:
+
+```text
+PersonaController
+        │
+        ▼
+PersonaConsultaPuerto
+        │
+        ▼
+PersonaConsultaServicio
+```
+
+Esto permite mantener desacoplada la capa de entrada de la implementación de los casos de uso.
+
+---
+
+#### 5. La capa de aplicación ejecuta el caso de uso
+
+La capa de aplicación coordina el flujo de la operación.
+
+Por ejemplo, para crear una persona:
+
+```text
+PersonaController
+        │
+        ▼
+PersonaComandoPuerto
+        │
+        ▼
+PersonaComandoServicio
+        │
+        ├── Valida reglas de negocio
+        │
+        ├── PersonaValidador
+        │
+        ├── PersonaMapeador
+        │
+        └── PersonaRepositorioComandoPuerto
+```
+
+La aplicación conoce los puertos, pero no necesita conocer directamente PostgreSQL, Hibernate o los detalles de Spring Data JPA.
+
+---
+
+#### 6. Se aplican las reglas de negocio
+
+Las reglas propias del sistema se ejecutan en la capa de dominio y aplicación.
+
+Por ejemplo:
+
+```text
+Crear Persona
+      │
+      ▼
+¿El email ya está registrado?
+      │
+      ├── Sí ──► EmailException
+      │
+      └── No
+             │
+             ▼
+        Continuar operación
+```
+
+El `PersonaValidador` se encarga de validar reglas como la unicidad del email.
+
+---
+
+#### 7. La aplicación utiliza un Output Port
+
+Cuando la aplicación necesita guardar o consultar información, no accede directamente a PostgreSQL.
+
+Utiliza un puerto de salida:
+
+```text
+PersonaComandoServicio
+        │
+        ▼
+PersonaRepositorioComandoPuerto
+        │
+        ▼
+PersonaRepositorioAdaptador
+```
+
+Para consultas:
+
+```text
+PersonaConsultaServicio
+        │
+        ▼
+PersonaRepositorioConsultaPuerto
+        │
+        ▼
+PersonaRepositorioAdaptador
+```
+
+Esta separación permite aplicar CQRS, separando las operaciones de lectura y escritura.
+
+---
+
+#### 8. El adaptador de persistencia transforma los modelos
+
+El dominio utiliza el modelo:
+
+```text
+Persona
+```
+
+Mientras que la persistencia utiliza:
+
+```text
+PersonaEntidad
+```
+
+Por eso el adaptador de persistencia realiza las conversiones necesarias:
+
+```text
+┌────────────────────┐
+│  Modelo de Dominio │
+│      Persona       │
+└──────────┬─────────┘
+           │
+           │ Mapeo
+           ▼
+┌────────────────────┐
+│  Entidad de JPA    │
+│  PersonaEntidad    │
+└──────────┬─────────┘
+           │
+           ▼
+       PostgreSQL
+```
+
+De esta manera, las anotaciones de JPA permanecen en la infraestructura y no contaminan el modelo de dominio.
+
+---
+
+#### 9. En las búsquedas avanzadas se construyen Specifications
+
+Cuando el usuario realiza una búsqueda avanzada:
+
+```text
+GET /personas?nombre=Juan&apellido=García&fechaInicial=2000-01-01
+```
+
+El flujo es:
+
+```text
+Cliente
+   │
+   ▼
+PersonaController
+   │
+   ▼
+PersonaConsultaServicio
+   │
+   ▼
+PersonaBusquedaAvanzada
+   │
+   ▼
+PersonaRepositorioConsultaPuerto
+   │
+   ▼
+PersonaRepositorioAdaptador
+   │
+   ▼
+PersonaSpecification
+   │
+   ├── Filtro por nombre
+   ├── Filtro por apellido
+   └── Filtro por rango de fechas
+   │
+   ▼
+JPA Specification
+   │
+   ▼
+PostgreSQL
+```
+
+La `PersonaSpecification` construye dinámicamente los filtros que fueron enviados por el usuario.
+
+Por ejemplo:
+
+```text
+nombre enviado       ──► Filtro por nombre
+apellido enviado     ──► Filtro por apellido
+fecha inicial/final  ──► Filtro por rango de fechas
+```
+
+Los filtros que no se envían no se agregan a la consulta si estos no son obligatorios, si lo son da una excepcion.
+
+---
+
+#### 10. La respuesta regresa por el mismo flujo
+
+Una vez que la base de datos devuelve la información:
+
+```text
+PostgreSQL
+    │
+    ▼
+PersonaJpaRepositorio
+    │
+    ▼
+PersonaRepositorioAdaptador
+    │
+    ▼
+PersonaEntidad
+    │
+    │ Mapeo
+    ▼
+Persona
+    │
+    ▼
+Servicio de Aplicación
+    │
+    ▼
+Input Port
+    │
+    ▼
+PersonaController
+    │
+    ▼
+HTTP Response
+    │
+    ▼
+Cliente
+```
+
+---
+
+## Manejo de errores
+
+Los errores son gestionados mediante adaptadores de excepción especializados:
+
+```text
+┌──────────────────────────────────────┐
+│              EXCEPCIÓN               │
+└──────────────────┬───────────────────┘
+                   │
+                   ▼
+        ┌──────────────────────┐
+        │  Exception Handlers  │
+        └──────────┬───────────┘
+                   │
+     ┌─────────────┼─────────────┐
+     ▼             ▼             ▼
+┌──────────┐ ┌───────────┐ ┌──────────────┐
+│ 400      │ │ 404       │ │ 409          │
+│ Bad Req. │ │ Not Found │ │ Conflict     │
+└──────────┘ └───────────┘ └──────────────┘
+```
+
+Entre los handlers se encuentran:
+
+```text
+TipoInvalidoHandler
+        │
+        └── Parámetros con tipo inválido
+
+ValidacionHandler
+        │
+        └── Errores de validación
+
+ParametroFaltanteBusquedaAvanzadaHandler
+        │
+        └── Parámetros obligatorios ausentes
+
+DataNotFoundHandler
+        │
+        └── Recursos no encontrados
+
+EmailExceptionHandler
+        │
+        └── Email duplicado o conflicto de negocio
+
+ExceptionGlobalHandler
+        │
+        └── Excepciones no controladas
+```
+
+---
+
+## Resumen de la arquitectura
+
+```text
+┌─────────────────────────────────────────────────────────────────────┐
+│                         INFRASTRUCTURE                              │
+│                                                                     │
+│  REST Adapter                                                       │
+│  ├── PersonaController                                             │
+│  ├── DTOs                                                          │
+│  ├── Exception Handlers                                             │
+│  └── Validators                                                     │
+│                                                                     │
+│  Persistence Adapter                                                │
+│  ├── PersonaRepositorioAdaptador                                   │
+│  ├── PersonaEntidad                                                │
+│  ├── PersonaJpaRepositorio                                         │
+│  └── PersonaSpecification                                           │
+└──────────────────────────────┬──────────────────────────────────────┘
+                               │
+                               │ Input / Output Ports
+                               ▼
+┌─────────────────────────────────────────────────────────────────────┐
+│                          APPLICATION                                │
+│                                                                     │
+│  PersonaComandoServicio                                            │
+│  PersonaConsultaServicio                                           │
+│  PersonaValidador                                                   │
+│  PersonaMapeador                                                    │
+└──────────────────────────────┬──────────────────────────────────────┘
+                               │
+                               ▼
+┌─────────────────────────────────────────────────────────────────────┐
+│                             DOMAIN                                  │
+│                                                                     │
+│  Models                                                             │
+│  ├── Persona                                                        │
+│  └── PersonaBusquedaAvanzada                                       │
+│                                                                     │
+│  Ports                                                              │
+│  ├── Input Ports                                                    │
+│  └── Output Ports                                                   │
+│                                                                     │
+│  Domain Exceptions                                                  │
+└─────────────────────────────────────────────────────────────────────┘
+```
+
+### Principio principal
+
+La dependencia de la aplicación siempre apunta hacia adentro:
+
+```text
+Infrastructure ─────► Application ─────► Domain
+```
+
+El dominio no conoce:
+
+* Spring Boot.
+* JPA.
+* Hibernate.
+* PostgreSQL.
+* HTTP.
+* Controllers.
+* DTOs.
+
+Los detalles externos pueden cambiar sin afectar la lógica central del negocio.
+
 
 # Organización del proyecto
 
@@ -605,9 +1136,6 @@ Valida:
 
 ---
 
-Gracias a esta estrategia de pruebas se alcanzó una cobertura superior al **85%**, validando tanto la lógica de negocio como los componentes de infraestructura y garantizando un comportamiento consistente del sistema.
----
-
 # Principios SOLID aplicados
 
 Durante el desarrollo del proyecto se aplicaron los principios SOLID con el objetivo de construir una aplicación desacoplada, mantenible y fácil de extender.
@@ -693,6 +1221,47 @@ private final LogginRepositoryPuerto logginRepositoryPuerto;
 Gracias a este principio, la lógica de negocio permanece desacoplada de tecnologías como Spring Boot, JPA, PostgreSQL y Logback, facilitando el mantenimiento, las pruebas unitarias y la sustitución de implementaciones.
 ---
 
+# 🐳 Ejecución con Docker y Arquitectura de Red
+
+El proyecto se encuentra totalmente contenedorizado mediante **Docker** y **Docker Compose**. Esta infraestructura permite empaquetar tanto la API REST (Spring Boot) como el sistema de gestión de base de datos (PostgreSQL) dentro de un entorno aislado, portable y reproducible.
+
+### Requisitos previos
+
+- **Docker Desktop** (con WSL 2 habilitado en Windows).
+- **Docker Compose** V2.
+
+---
+
+### Instrucciones para levantar el entorno
+
+#### 1. Construir e iniciar todos los servicios
+
+Desde la raíz del proyecto, ejecuta:
+
+```bash
+docker compose up -d --build
+```
+---
+
+## 🔌 Estrategia y Arquitectura de Puertos
+
+Para permitir la convivencia armónica entre el entorno de desarrollo local (ejecución directa desde el IDE/VS Code) y el entorno contenedorizado, se implementó una estrategia de **Mapeo de Puertos Diferenciados**.
+
+```text
+ ┌────────────────────────────────────────────────────────────────────────┐
+ │   [VS Code / Local]                                                    │
+ │   ├── App Spring Boot  ──────► http://localhost:8080                   │
+ │   └── PostgreSQL Local ──────► localhost:5432                          │
+ │                                                                        │
+ │   [Docker Network: app-network]                                        │
+ │   ├── Container App    ──────► Mapeado a http://localhost:8081         │
+ │   │                        (Internamente en Docker escucha en 8080)    │
+ │   └── Container DB     ──────► Mapeado a localhost:5433                │
+ │                            (Internamente en Docker escucha en 5432)    │
+ └────────────────────────────────────────────────────────────────────────┘
+```
+---
+
 # Historia del proyecto
 
 El proyecto inició como una API REST desarrollada bajo una **arquitectura tradicional por capas** (Controller → Service → Repository), cuyo objetivo principal era gestionar personas mediante operaciones CRUD.
@@ -710,7 +1279,7 @@ Durante esta evolución se implementaron las siguientes mejoras:
 - Incorporación de validaciones de negocio y validaciones de entrada utilizando **Jakarta Bean Validation**, incluyendo la restricción de edad máxima (100 años) y la prevención de caracteres potencialmente maliciosos.
 - Centralización del manejo de excepciones mediante un manejador global con respuestas diferenciadas para ambientes de desarrollo y producción.
 - Documentación de la API utilizando **OpenAPI (Swagger)**.
-- Implementación de pruebas unitarias desacopladas con **JUnit 5**, **Mockito** y **MockMvc**, alcanzando una cobertura superior al **85%** mediante **JaCoCo**.
+- Implementación de pruebas unitarias desacopladas con **JUnit 5**, **Mockito** y **MockMvc**, alcanzando una cobertura superior al **97%** mediante **JaCoCo**.
 
 ---
 

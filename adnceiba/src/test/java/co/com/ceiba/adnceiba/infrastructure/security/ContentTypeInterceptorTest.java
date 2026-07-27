@@ -24,7 +24,6 @@ class ContentTypeInterceptorTest {
     private Object handler;
     private PrintWriter printWriter;
 
-    @SuppressWarnings("unused")
     @BeforeEach
     void setUp() throws Exception {
         interceptor = new ContentTypeInterceptor();

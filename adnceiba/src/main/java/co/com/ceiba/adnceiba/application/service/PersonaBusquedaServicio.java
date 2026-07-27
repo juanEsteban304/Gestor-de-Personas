@@ -2,7 +2,9 @@ package co.com.ceiba.adnceiba.application.service;
 
 import java.time.LocalDate;
 
+import org.springframework.data.domain.Sort;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 
 import co.com.ceiba.adnceiba.application.mapeador.PersonaMapeador;
@@ -23,9 +25,13 @@ public class PersonaBusquedaServicio implements PersonaBusquedaPuerto {
     }
 
     @Override
-    public Page<Persona> busquedaAvanzada(String nombre, String apellido, Integer edad, Pageable pageable) {
+    public Page<Persona> busquedaAvanzada(String nombre, String apellido, Integer edad, Integer page, Integer size, String sort) {
         PersonaBusquedaAvanzada personaBusquedaAvanzada = getPersonaBusquedaAvanzada(nombre, apellido, edad);
+        String[] separador = sort.split(",");
+        String campo = separador[0];
+        Sort.Direction direccion = Sort.Direction.fromString(separador[1]);
 
+        Pageable pageable = PageRequest.of(page,size,Sort.by(direccion, campo));
         return repositorioConsulta.busquedaAvanzada(personaBusquedaAvanzada, pageable);
 
     }

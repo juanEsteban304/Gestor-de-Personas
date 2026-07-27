@@ -135,6 +135,7 @@ public class PersonaRepositorioAdaptadorTest {
         verify(personaJpaRepositorio).deleteById(ID_EXISTENTE);
     }
 
+    @SuppressWarnings({"null","unchecked"})
     @Test
     @DisplayName("Debe de retornar Busqueda Avanzada Cuando se busque por parametro")
     void debeRetornarBusquedaAvanzada_CuandoSeSolicite (){
