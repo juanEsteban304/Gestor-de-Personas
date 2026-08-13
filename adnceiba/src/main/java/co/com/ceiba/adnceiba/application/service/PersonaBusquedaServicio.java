@@ -8,6 +8,7 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 
 import co.com.ceiba.adnceiba.application.mapeador.PersonaMapeador;
+import co.com.ceiba.adnceiba.domain.model.Pagination;
 import co.com.ceiba.adnceiba.domain.model.Persona;
 import co.com.ceiba.adnceiba.domain.model.PersonaBusquedaAvanzada;
 import co.com.ceiba.adnceiba.domain.port.in.PersonaBusquedaPuerto;
@@ -25,13 +26,14 @@ public class PersonaBusquedaServicio implements PersonaBusquedaPuerto {
     }
 
     @Override
-    public Page<Persona> busquedaAvanzada(String nombre, String apellido, Integer edad, Integer page, Integer size, String sort) {
-        PersonaBusquedaAvanzada personaBusquedaAvanzada = getPersonaBusquedaAvanzada(nombre, apellido, edad);
-        String[] separador = sort.split(",");
+    public Page<Persona> busquedaAvanzada(Pagination pagination) {
+        PersonaBusquedaAvanzada personaBusquedaAvanzada = getPersonaBusquedaAvanzada(pagination.getNombre(),
+                pagination.getApellido(), pagination.getEdad());
+        String[] separador = pagination.getSort().split(",");
         String campo = separador[0];
         Sort.Direction direccion = Sort.Direction.fromString(separador[1]);
 
-        Pageable pageable = PageRequest.of(page,size,Sort.by(direccion, campo));
+        Pageable pageable = PageRequest.of(pagination.getPage(), pagination.getSize(), Sort.by(direccion, campo));
         return repositorioConsulta.busquedaAvanzada(personaBusquedaAvanzada, pageable);
 
     }
@@ -43,8 +45,12 @@ public class PersonaBusquedaServicio implements PersonaBusquedaPuerto {
 
         if (edad != null) {
             LocalDate fechaActual = LocalDate.now();
-            int anoNacimiento = fechaActual.getYear() - edad; //2006
-            fechaInicial = LocalDate.of(anoNacimiento - 1, fechaActual.getMonthValue(), fechaActual.getDayOfMonth());// 2006-1 año -> 2005, 2005-07-10
+            int anoNacimiento = fechaActual.getYear() - edad; // 2006
+            fechaInicial = LocalDate.of(anoNacimiento - 1, fechaActual.getMonthValue(), fechaActual.getDayOfMonth());// 2006-1
+                                                                                                                     // año
+                                                                                                                     // ->
+                                                                                                                     // 2005,
+                                                                                                                     // 2005-07-10
             fechaFinal = LocalDate.of(anoNacimiento, fechaActual.getMonthValue(), fechaActual.getDayOfMonth());// 2006-07-10
         }
 
