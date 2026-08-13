@@ -2,6 +2,7 @@ package co.com.ceiba.adnceiba.infrastructure.adapter.in.rest;
 
 import org.springframework.stereotype.Component;
 
+import co.com.ceiba.adnceiba.domain.model.Pagination;
 import co.com.ceiba.adnceiba.domain.model.Persona;
 import co.com.ceiba.adnceiba.domain.port.out.LogginRepositoryPuerto;
 import co.com.ceiba.adnceiba.infrastructure.utilidades.MensajesLogInfra;
@@ -35,5 +36,9 @@ public class PersonaRestMapeador {
             persona.getEmail(),
             persona.getFechaNacimiento()
         );
+    }
+
+    public Pagination convertirPagination(String nombre, String apellido, Integer edad, Integer page, Integer size, String sort){
+        return new Pagination(nombre, apellido, edad, page, size, sort);
     }
 }

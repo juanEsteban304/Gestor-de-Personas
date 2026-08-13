@@ -109,7 +109,7 @@ public class PersonaController implements PersonasAPI {
         logginRepositoryPuerto.info(MensajesLogInfra.BUACANDO_PERSONA);
 
         Page<PersonaDTO> resultado = busquedaService
-            .busquedaAvanzada(nombre, apellido, edad, page, size, sort)
+            .busquedaAvanzada(mapeador.convertirPagination(nombre, apellido, edad, page, size, sort))
             .map(mapeador::convertirADTO);
 
         return ResponseEntity.ok(resultado);
